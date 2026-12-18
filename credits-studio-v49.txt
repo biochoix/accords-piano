@@ -1,0 +1,16 @@
+Cuivres acoustiques Jazz Companion v49 — trompette ouverte et sourdine Harmon.
+Versilian Studios / Sam Gossner, VS Chamber Orchestra 2 Community Edition.
+Prises d'origine : Brass/Trumpet/susvib et Brass/Trumpet/harmonM-sus.
+Source épinglée : https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Brass/Trumpet
+Licence CC0 1.0 : https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE
+Adaptation : extraits raccourcis et fondus, hauteur native mesurée, 32 kHz mono, atlas MP3. Aucun enregistrement de chanson n'a été réutilisé.
+
+Jazz Companion — Nouveaux arrangements Studio V49
+Tiger Rag, Tin Roof Blues, Dark Eyes et Bill Bailey, Won’t You Please Come Home :
+thèmes et grilles à partir du recueil The Public Domain Song Anthology (David Berger
+et Chuck Israels), DOI 10.18130/V3/C4RD06 (CC0), sélection de chorus comme en V46–V47.
+Nouveaux rendus du thème et du retour avec le moteur du Trio ; fins, nuances et
+accompagnement variés ; les deux solos pré-rendus de V47 restent en place.
+Piano : Salamander Grand Piano, Alexander Holm (CC BY 3.0).
+Batterie : Virtuosity Drums, Versilian Studios / Karoryfer Samples, CC0.
+Autres crédits instrumentaux : credits-sons.txt ; crédits V47 : credits-studio-v47.txt.

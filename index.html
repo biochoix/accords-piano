@@ -78,7 +78,7 @@ body.recording-mode .play-panel{height:100%;padding:8px;overflow:auto!important;
 .club-stage{position:relative;overflow:hidden;padding:12px 10px 8px;margin-bottom:12px;border:1px solid #6f563b;border-radius:12px;background:radial-gradient(ellipse at 50% 0,#513526 0,#211e25 48%,#121619 100%);color:#f5e1bd}
 .club-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px;letter-spacing:1.2px;color:#e3c18a}.club-band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:6px 0}.club-player{text-align:center;position:relative;min-width:0;opacity:.72}.club-player svg{width:100%;max-width:105px;display:block;margin:auto;overflow:visible}.club-player span{display:block;font-size:10px;line-height:1.25;color:#e4d4b8;overflow-wrap:anywhere}.club-player.playing{opacity:1}.club-player.lead{filter:drop-shadow(0 0 9px #cba15388)}.club-player.lead span{color:#ffdc91;font-weight:bold}.club-player.playing .club-body{transform-origin:50% 85%;animation:club-sway calc(var(--club-beat, .6s)*2) ease-in-out infinite alternate}.club-player.playing .club-arm{transform-origin:50% 50%;animation:club-arm var(--club-beat,.6s) ease-in-out infinite alternate}.club-player:nth-child(2) .club-arm{animation-duration:calc(var(--club-beat,.6s)*.5)}@keyframes club-sway{from{transform:rotate(-2deg) translateY(0)}to{transform:rotate(3deg) translateY(-1px)}}@keyframes club-arm{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}.club-break{position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,#171b21,#382a24);padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px}.club-break[hidden]{display:none}.club-break h2{font-size:clamp(15px,3vw,23px);margin:0;color:#ffe0a6}.club-break p{margin:0;font-size:12px;line-height:1.35;color:#e9dfcf}.club-break strong{font-size:10px;color:#d9b477;text-transform:uppercase;letter-spacing:.5px}.club-track{height:3px;background:#645144;border-radius:3px;margin-top:3px}.club-track i{height:100%;display:block;background:#dfb46b;width:0}.club-stage:has(.club-break:not([hidden])){min-height:180px}@media(prefers-reduced-motion:reduce){.club-player.playing .club-body,.club-player.playing .club-arm{animation:none}}
 </style></head><body><main>
-<header><div class="brand"><div class="logo" aria-hidden="true">J♫</div><div><h1>Jazz Companion</h1><p>Apprends les accords en jouant avec le groupe.</p></div></div><span class="pill header-tag">JAZZ CLUB · VERSION 47</span></header>
+<header><div class="brand"><div class="logo" aria-hidden="true">J♫</div><div><h1>Jazz Companion</h1><p>Apprends les accords en jouant avec le groupe.</p></div></div><span class="pill header-tag">JAZZ CLUB · VERSION 48</span></header>
 <div class="layout"><section class="stack"><div class="panel play-panel"><div class="row"><span id="phaseLabel" class="phase-label" data-phase="theme">THÈME D’ENTRÉE</span><span class="pill" id="sessionLabel">Do majeur · Swing</span></div><div class="grid" id="grid" aria-label="Grille d'accords"></div><div id="soloCue" class="solo-cue" hidden aria-live="polite"><strong id="soloCueTitle"></strong><div id="soloCueScale" class="scale-notes"></div><p id="soloCueAdvice"></p></div><div class="hero"><div class="eyebrow" id="barLabel">Prêt à jouer</div><h3 id="currentChord">C</h3><div id="currentDegree" class="degree-hero">I</div><div class="small" id="nextChord" style="color:var(--accent);margin-bottom:5px"></div><div class="hint" id="hint"></div><div class="row" id="voicingControls" hidden style="justify-content:center;gap:6px"><button id="prevVoicing" type="button" style="padding:3px 8px">‹</button><span id="voicingLabel" class="small"></span><button id="nextVoicing" type="button" style="padding:3px 8px">›</button></div><div class="beatline" id="beats" aria-label="Temps de la mesure"><span class="beat"></span><span class="beat"></span><span class="beat"></span><span class="beat"></span></div><div class="feedback" id="feedback" role="status">Connecte ton piano MIDI ou choisis une autre entrée.</div><div class="detected" id="detected" aria-label="Notes reconnues"></div><div class="small" id="rhythmHint">Joue librement pendant la mesure.</div></div><div class="piano-wrap"><div class="row"><span class="small">Clavier Do2–Do7 · notes MIDI en direct</span><label class="check"><input type="checkbox" id="hints" checked> Indices</label></div><div class="piano" id="piano" aria-label="Clavier interactif"></div><div class="row" style="margin-top:5px"><button id="midiPanic" type="button" style="padding:4px 8px;font-size:11px">Libérer les touches MIDI</button><span id="midiWatchStatus" class="small" role="status"></span></div><div class="small test-help" style="margin-top:6px">En mode test : touche une note pour l'ajouter ou la retirer. <button id="clearKeys" style="padding:3px 8px;font-size:11px">Effacer</button></div></div><div class="row" style="margin-top:11px"><span class="small" id="quickStatus">Micro éteint</span><button id="quickConnect" style="font-size:12px;padding:6px 10px">Activer le micro</button></div><div class="transport"><button class="primary" id="start">▶ Jouer</button><button id="stop" disabled>■ Arrêter</button><button id="newGrid" title="Entrée : accord ou grille suivante">Suivant <kbd>↵</kbd></button></div><div class="stats"><div class="stat"><small>Justesse</small><b id="accuracy">—</b></div><div class="stat"><small>Accords réussis</small><b id="hits">0/0</b></div><div class="stat"><small>Placement*</small><b id="rhythm">—</b></div></div><div class="end" id="result" role="status"></div><div class="small play-help">Entrée : accord / grille suivante · * Placement indicatif.</div></div>
 <div class="panel training-panel"><div class="row"><span class="eyebrow">02 / Ton entraînement</span><span class="pill" id="levelName">Triades</span></div><div class="controls" style="margin-top:12px"><label>Niveau (exercices / harmonie adaptée)<select id="level"></select></label><label>Mode<select id="mode"><option value="silent">Accords seuls · sans musique</option><option value="wait">Apprentissage (répéter)</option><option value="time" selected>Temps réel (avec correction)</option><option value="free">Jam libre (sans correction)</option></select></label><label>Tonalité<select id="key"></select></label><label>Style<select id="style"><option value="swing">Swing</option><option value="bossa">Bossa nova</option><option value="ballad">Ballade</option></select></label><label style="grid-column:1/-1">Répertoire<select id="song"></select></label><label>Enchaînement<select id="repeat"><option value="loop">Même morceau en boucle</option><option value="playlist" selected>Playlist continue</option><option value="once">Un chorus puis arrêt</option></select></label><label>Chorus par morceau<select id="chorusCount"><option value="1">1 chorus</option><option value="2" selected>2 chorus</option><option value="4">4 chorus</option><option value="8">8 chorus</option></select></label><label>Tempo en playlist<select id="playlistTempo"><option value="fixed">Garder mon tempo</option><option value="song">Tempo de chaque morceau</option></select></label><label>Harmonie<select id="harmony"><option value="chart">Accords de la grille</option><option value="rich">Accords enrichis</option><option value="level" selected>Adaptée au niveau</option></select></label></div><div class="notice" id="songInfo"></div><details><summary>Importer ta propre grille (accords)</summary><p>Une mesure par | ; deux accords dans une mesure = deux temps chacun. Ex. Cmaj7 | Am7 D7 | Dm7 G7 | Cmaj7</p><textarea id="customChart" rows="3" style="width:100%;background:#13231f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px" placeholder="Dm7 | G7 | Cmaj7 | Cmaj7"></textarea><button id="importChart">Charger la grille</button><span class="small" id="importStatus"></span></details><div class="range-row" style="margin-top:13px"><span>Tempo</span><b id="bpmLabel">80 BPM</b></div><input id="bpm" type="range" min="40" max="200" value="108" step="2" aria-label="Tempo"><label class="check"><input type="checkbox" id="adaptive" checked> Augmenter le niveau après 3 grilles à 90 %</label><p class="small" id="levelDesc" style="margin-bottom:0"></p></div></section>
 <aside class="side"><div class="panel input-panel"><span class="eyebrow">03 / Écoute</span><h2 style="margin-top:8px">Ton piano</h2><label class="field">Entrée<select id="input"><option value="midi" selected>Clavier MIDI</option><option value="mic">Microphone acoustique</option><option value="virtual">Clavier de test</option></select></label><div class="row" style="margin-top:10px"><div class="inputstatus"><span class="dot" id="micDot"></span><span id="micStatus">Micro éteint</span></div><button id="connect" style="font-size:12px">Activer</button></div><label class="field">Sécurité notes MIDI bloquées<select id="midiTimeout"><option value="5">5 secondes</option><option value="8" selected>8 secondes</option><option value="15">15 secondes</option><option value="0">Désactivée</option></select></label><p class="small">Une note sans message de relâchement est oubliée au bout de ce délai. Augmente-le si tu tiens des notes longues.</p><div class="meter"><div id="meter"></div></div><div class="small" id="micLevel">Niveau micro : —</div><div class="small" id="micDevice">Micro : automatique</div><label class="check"><input type="checkbox" id="echo"> Réduction de l'écho du navigateur</label><button id="calibrate" style="width:100%;margin-top:11px" disabled>Calibrer sans casque</button><div class="notice" id="micNotice">Le micro est analysé sur ton appareil. Aucun enregistrement ni envoi de son. Pour calibrer, laisse jouer le trio sans toucher au piano.</div><div class="range-row" style="margin-top:12px"><span>Sensibilité micro</span><b id="sensitivityLabel">Forte</b></div><input id="sensitivity" type="range" min="0" max="2" value="2" step="1" aria-label="Sensibilité micro"><details><summary>Conseils de reconnaissance</summary><p>Teste d’abord une note à la fois, sans lancer le trio. Privilégie Do3–Si5, sans pédale. Rapproche le Mac du piano, baisse la basse et le soliste. Le micro utilise par défaut le signal sans traitement vocal. Essaie la réduction d’écho seulement si le trio perturbe les notes. Recalibre après chaque modification du volume ou de l’écho.</p><p>La détection polyphonique est expérimentale. Le clavier MIDI est plus fiable, si disponible. Le clavier virtuel permet de vérifier les exercices sans microphone.</p></details></div>
@@ -430,7 +430,16 @@ function prepareStudioArrangement(chart){
    const nominal=Math.max(.035,(e.d-swing)*d),gap=original[i+1]?Math.max(.035,(original[i+1].b-e.b-swing)*d):nominal;
    const len=Math.max(.035,Math.min(nominal*ex.art,gap+(ex.linked?.010:0)));
    const vel=ex.vel*(['trumpet','alto'].includes(entry.voice)&&isSolo?.81:1);
-   byCell[cell].push({local:(local+swing)*d+ex.delay,n:e.n,len,vel,linked:ex.linked,phraseEnd:ex.phraseEnd,accent:ex.accent});
+   const natural=['trumpet','muted','sax'].includes(entry.voice)?windPhrasing(e,original[i-1],original[i+1],d,i):null;
+   if(natural&&Number.isFinite(natural.nextGap)){
+    const after=original[i+1], nextSwing=chart.style==='swing'&&Math.abs(after.b%1-.5)<.001?Math.min(ex.swing||.15,chart.bpm>=145?.10:.15):0;
+    natural.nextGap=Math.max(.026,natural.nextGap+(nextSwing-swing)*d);
+   }
+   byCell[cell].push({local:(local+swing)*d+ex.delay+(natural?.offset||0),n:e.n,len,vel,
+      linked:ex.linked,phraseEnd:ex.phraseEnd,accent:ex.accent,...(natural?{...natural,
+        linked:natural.linked&&(!isSolo||ex.linked),phraseEnd:natural.phraseEnd||ex.phraseEnd,
+        accent:clamp(.65*natural.accent+.35*ex.accent,.15,.92)}:{})});
+
   }
   rounds[index+1]={voice:entry.voice,byCell};
  }
@@ -672,22 +681,62 @@ function loadAcousticTenor(){
  for(const rec of window.JAZZ_ACOUSTIC_TENOR||[]){try{let packed=Uint8Array.from(atob(rec.data),x=>x.charCodeAt(0)),pcm=new DataView(packed.buffer),buf=ctx.createBuffer(1,packed.length/2,rec.sampleRate),x=buf.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=pcm.getInt16(i*2,true)/32768;acousticTenor.push({note:rec.note,layer:rec.layer,tuning:rec.tuning,buf});}catch(e){console.warn('Échantillon acoustique indisponible',e);}}
  window.JAZZ_ACOUSTIC_TENOR=[];
 }
+// Instrument response is driven by the phrase, not by an identical envelope for each MIDI note.
+function windPhrasing(e,prev,next,d,i){
+ const restBefore=prev?e.b-prev.b-prev.d:1, restAfter=next?next.b-e.b-e.d:1;
+ const interval=prev?e.n-prev.n:0,repeated=!!prev&&interval===0;
+ const linked=!!prev&&restBefore<.10&&!repeated&&Math.abs(interval)<=9;
+ const phraseStart=!prev||restBefore>=.22, phraseEnd=!next||restAfter>=.22;
+ const long=e.d>=.95,anchor=Math.abs(e.b%4)<.035;
+ const accent=clamp(.41+(phraseStart?.18:0)+(anchor?.09:0)+(long?.05:0)+(repeated?.03:0)-(linked?.12:0)+.075*Math.sin(i*1.41),.18,.86);
+ const offset=(Math.sin(i*2.39)*.004+(phraseStart?.005:0)+(phraseEnd?.004:0))*(e.d<.25?.48:1);
+ return {linked,repeated,phraseStart,phraseEnd,accent,interval,offset,
+   nextGap:next?Math.max(.024,(next.b-e.b)*d):Infinity,
+   shape:.5+.5*Math.sin(.82+i*.93), noteIndex:i};
+}
+const wind48={tenor:0,trumpet:0,linked:0,ends:0};
+function playPhrasedWind(name,bank,n,t,len,amp,gate,bus,expr={}){
+ if(!bank?.length)return false;
+ const color=$('soloColor').value,accent=clamp(expr.accent??.45,0,1),tenor=name==='sax';
+ const layer=tenor?(accent>(color==='soft'?.79:.60)?3:2):(accent>(color==='soft'?.85:.72)?2:1);
+ const matching=bank.filter(x=>x.layer===layer), pool=matching.length?matching:bank;
+ const near=Math.min(...pool.map(x=>Math.abs(x.note-n)));if(near>8)return false;
+ const tied=pool.filter(x=>Math.abs(x.note-n)<=near+.01);
+ const rec=tied[(expr.noteIndex??Math.floor(Math.random()*29))%tied.length];
+ const linked=!!expr.linked&&!expr.repeated, end=!!expr.phraseEnd, start=!!expr.phraseStart;
+ const shape=expr.shape??Math.random(), body=Math.min(rec.buf.duration*.18,tenor?.048:.065);
+ const short=len<.145, skip=linked?body*(.78+shape*.4):short?Math.min(body*.45,.022):.002;
+ const rate=2**((n-rec.note-(rec.tuning||0)/100)/12);
+ const available=(rec.buf.duration-skip)/rate-.025;
+ const separation=expr.repeated?.014:0;
+ const hold=Math.max(.028,Math.min(len, (expr.nextGap??Infinity)-separation));
+ let duration=Math.min(available,hold+(end?.15:linked?.027:short?.017:.060));
+ if(Number.isFinite(expr.nextGap)&&!end)duration=Math.min(duration,expr.nextGap+(linked?.014:.006)-separation);
+ if(duration<=.025)return false;
+ const src=ctx.createBufferSource(), gain=ctx.createGain(), tone=ctx.createBiquadFilter();src.buffer=rec.buf;src.playbackRate.value=rate;
+ const bend=linked?clamp(-5*(expr.interval||0),-17,17):start?-(tenor?12:8)-shape*7:expr.repeated?0:-3;
+ src.detune.setValueAtTime(bend,t);
+ src.detune.linearRampToValueAtTime(shape*4-2,t+Math.min(duration*.35,linked?.042:.064));
+ if(end&&duration>.36)src.detune.linearRampToValueAtTime(-4-shape*6,t+duration*.96);
+ const attack=Math.min(duration*.28,linked?.022+shape*.006:short?.009+shape*.010:tenor?.031+shape*.013:.023+shape*.012);
+ const release=Math.min(duration*(end?.50:.37),end?.12+shape*.06:linked?.030:short?.018:.051);
+ const releaseAt=Math.max(t+attack+.001,t+duration-release);
+ const peak=Math.max(.001,amp*(.76+accent*.38)*(linked?.92:1));
+ const tail=peak*(end?.50+shape*.19:linked?.85:.73+shape*.13);
+ gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(peak*(duration>.43?.84:1),t+attack);
+ if(duration>.43)gain.gain.linearRampToValueAtTime(peak,t+attack+(releaseAt-t-attack)*(.37+shape*.22));
+ gain.gain.linearRampToValueAtTime(tail,releaseAt);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+ tone.type='lowpass';tone.Q.value=.15;
+ const hz=(color==='soft'?.78:color==='bright'?1.26:1)*(tenor?5200:5750);
+ tone.frequency.setValueAtTime(hz*(.84+accent*.40)*(linked?.78:1),t);
+ tone.frequency.linearRampToValueAtTime(hz*(.88+accent*.43),t+attack);
+ tone.frequency.linearRampToValueAtTime(hz*(end?.60:.89),t+duration);
+ src.connect(tone).connect(gain);clubMixNote(gain,bus,name,n,gate);src.start(t,skip);src.stop(t+duration+.006);
+ if(tenor)wind48.tenor++;else wind48.trumpet++;if(linked)wind48.linked++;if(end)wind48.ends++;
+ return true;
+}
 function playAcousticTenor(n,t,len,amp,gate,expr={}){
- if(!acousticTenor.length)return false;
- const color=$('soloColor').value,accent=expr.accent??clamp((amp-.24)/.16,0,1),bright=accent>(color==='soft'?.78:.54),layer=bright?3:2;
- const pool=acousticTenor.filter(s=>s.layer===layer),bank=pool.length?pool:acousticTenor;
- const rec=bank.reduce((a,b)=>Math.abs(b.note-n)<Math.abs(a.note-n)?b:a),s=ctx.createBufferSource(),g=ctx.createGain(),filter=ctx.createBiquadFilter();s.buffer=rec.buf;
- const rate=2**((n-rec.note-rec.tuning/100)/12);s.playbackRate.value=rate;
- // Keep the natural attacks and the recorded harmonic texture. Only soften the onset for linked notes.
- const linked=!!expr.linked,skip=linked?.014+Math.random()*.011:0,available=(rec.buf.duration-skip)/rate-.025;
- let duration=Math.min(available,Math.max(.055,len)+(linked?.055:.12));if(duration<=.045)return false;
- let attack=Math.min(duration*.20,linked?.018:.009+Math.random()*.008),release=Math.min(duration*.37,linked?.052:.12+Math.random()*.045),peak=Math.max(.0002,amp*(bright?.90:1.04)),sustain=peak*(.88+.08*accent);
- g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+attack);
- const releaseAt=t+duration-release;if(releaseAt>t+attack+.02){if(duration>.40)g.gain.linearRampToValueAtTime(sustain*(expr.phraseEnd?.94:1.04),t+attack+(releaseAt-t-attack)*.56);g.gain.linearRampToValueAtTime(sustain,releaseAt);}
- g.gain.exponentialRampToValueAtTime(.0001,t+duration);
- filter.type='lowpass';filter.frequency.value=color==='soft'?5600:color==='bright'?10500:7900;filter.Q.value=.15;
- // Do not impose an identical oscillator vibrato on every recorded note.
- s.connect(filter).connect(g).connect(out('solo',gate));s.start(t,skip);s.stop(t+duration+.006);return true;
+ return playPhrasedWind('sax',acousticTenor,n,t,len,amp,gate,'solo',expr);
 }
 async function loadSamples(){if(samplesPromise)return samplesPromise;samplesPromise=(async()=>{
  loadAcousticTenor();if(!window.DecompressionStream){refreshGuide(acousticTenor.length?'Sax ténor acoustique · autres timbres de secours':'Synthèse de secours : navigateur ancien.');return;}
@@ -726,13 +775,14 @@ function loadClubAcoustics(){
  const base='https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/';
  const specs=[];
  const add=(name,dir,prefix,notes,layers,rrs)=>{for(let [label,n] of notes)for(let layer of layers)for(let rr of rrs)specs.push({name,n,layer,rr,path:dir+'/'+prefix+'_'+label+'_v'+layer+'_rr'+rr+'.wav'});};
- add('trumpet','Brass/Trumpet/susvib','Sum_SHTrumpet_susvib',[['G3',67],['D4',74],['A4',81]],[1,2],[1]);
+ add('trumpet','Brass/Trumpet/susvib','Sum_SHTrumpet_susvib',[['F2',53],['C3',60],['G3',67],['D4',74],['A4',81]],[1,2],[1]);
  add('muted','Brass/Trumpet/harmonM-sus','Sum_SHTrumpet_harmonM-sus',[['A#3',70],['D4',74],['A4',81]],[1],[1]);
  add('bass','Strings/Solo Contrabass/Pizz','BKCtbss_Pizz',[['E0',28],['C1',36],['E1',40],['G#1',44]],[1],[1,2]);
  clubAcousticPromise=(async()=>{let index=0;async function worker(){while(index<specs.length){let item=specs[index++],c=new AbortController(),timer=setTimeout(()=>c.abort(),18000);try{const url=base+item.path.split('/').map(encodeURIComponent).join('/'),res=await fetch(url,{signal:c.signal});if(!res.ok)continue;let buf=await ctx.decodeAudioData(await res.arrayBuffer()),rec=clubTrimSample(buf,item.n);if(rec)clubAcoustic[item.name].push({...rec,layer:item.layer,rr:item.rr});}catch(e){console.warn('Prise acoustique non disponible',item.name);}finally{clearTimeout(timer);}}}await Promise.all([worker(),worker(),worker()]);const el=$('clubAcousticStatus');if(el){let total=Object.values(clubAcoustic).reduce((a,b)=>a+b.length,0);el.textContent=total?total+' prises acoustiques chargées · '+Object.keys(clubAcoustic).filter(k=>clubAcoustic[k].length).map(k=>k==='bass'?'contrebasse':voiceLabels[k]).join(', '):'Prises acoustiques indisponibles · banque locale de secours.';}})();return clubAcousticPromise;
 }
 function playClubAcoustic(name,n,t,len,amp,gate,bus,expr){
  const pool=clubAcoustic[name];if(!pool?.length)return false;
+ if(name==='trumpet'||name==='muted')return playPhrasedWind(name,pool,n,t,len,amp,gate,bus,expr);
  const layer=name==='trumpet'&&(expr.accent??.4)>.70?2:1,matching=pool.filter(x=>x.layer===layer),bank=matching.length?matching:pool;
  const distance=Math.min(...bank.map(x=>Math.abs(x.note-n)));if(distance>7)return false;
  const near=bank.filter(x=>Math.abs(x.note-n)<=distance+.2),rec=near[Math.floor(Math.random()*near.length)],src=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();src.buffer=rec.buf;let rate=2**((n-rec.note)/12);src.playbackRate.value=rate;
@@ -833,7 +883,24 @@ function themeEvents(chart){if(chart.themeEvents)return chart.themeEvents;let t=
  return chart.themeEvents=[]; // No generated substitute for a missing head.
 }
 
-function playTheme(ch,bar,gate){if(!$('solo').checked)return;let chart=bar.chart,from=(ch.measure-1)*4+ch.part*2,end=from+ch.beats,voice=phaseVoice(bar);for(let e of themeEvents(chart)){if(e.b<from-1e-6||e.b>=end-1e-6)continue;let local=e.b-from,swung=chart.style==='swing'&&Math.abs(local%1-.5)<.001?local+.15:local;let len=Math.max(.08,(e.d-Math.max(0,swung-local))*bar.d*.94);leadTone(e.n,bar.start+swung*bar.d+.008,len,.35,gate,voice);}}
+function playTheme(ch,bar,gate){
+ if(!$('solo').checked)return;
+ const chart=bar.chart,from=(ch.measure-1)*4+ch.part*2,end=from+ch.beats,voice=phaseVoice(bar);
+ const events=themeEvents(chart);
+ for(let i=0;i<events.length;i++){
+  const e=events[i];if(e.b<from-1e-6||e.b>=end-1e-6)continue;
+  const local=e.b-from,swung=chart.style==='swing'&&Math.abs(local%1-.5)<.001?local+.15:local;
+  if(voice==='sax'||voice==='trumpet'){
+   const expr=windPhrasing(e,events[i-1],events[i+1],bar.d,i);
+   const shift=Math.max(0,swung-local)*bar.d;
+   if(Number.isFinite(expr.nextGap)){const nextSwing=chart.style==='swing'&&Math.abs(events[i+1].b%1-.5)<.001?.15*bar.d:0;expr.nextGap=Math.max(.025,expr.nextGap+nextSwing-shift);}
+   const len=Math.max(.032,e.d*bar.d-shift)*(expr.linked?1.00:expr.phraseEnd?.91:.94);
+   leadTone(e.n,bar.start+Math.max(0,swung*bar.d+.008+expr.offset),len,.27+expr.accent*.14,gate,voice,expr);
+  } else {
+   const len=Math.max(.08,(e.d-Math.max(0,swung-local))*bar.d*.94);leadTone(e.n,bar.start+swung*bar.d+.008,len,.35,gate,voice);
+  }
+ }
+}
 let coachRows=[],coachLast='';
 function rhythmObservation(bar,t){let b=(t-bar.start)/bar.d, subdivision=bar.chart.style==='swing'?2/3:.5,targets=[];for(let i=0;i<bar.beats;i++){targets.push(i,i+subdivision);}targets.push(bar.beats);let target=targets.reduce((a,x)=>Math.abs(x-b)<Math.abs(a-b)?x:a,targets[0]),err=(b-target)*bar.d,tol=Math.min(.14,Math.max(.075,bar.d*.13));return {err,ok:Math.abs(err)<=tol,beat:b,target,tol};}
 function observeMidiAttack(now){if(!running||$('mode').value==='silent'||$('input').value!=='midi')return;let bar=bars.findLast(x=>!x.count&&!x.finished&&x.start<=now&&now<x.end);if(!bar)return;let notes=[...midiHeld];if(!bar.attackCluster||now-bar.attackCluster.last>.11||now-bar.attackCluster.first>.18){bar.attackCluster={first:now,last:now,accepted:false};}else bar.attackCluster.last=now;let a=bar.attackCluster;if(a.accepted||!evaluate(notes,bar.chart.g[bar.idx]).ok)return;a.accepted=true;let r=rhythmObservation(bar,a.first);(bar.attacks??=[]).push(r);if(!bar.firstAttack)bar.firstAttack=r;}

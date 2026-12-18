@@ -1,0 +1,24 @@
+Jazz Companion — Let the Evening Swing
+Mélodie, paroles et arrangement originaux créés pour Jazz Companion.
+Vocal: 千亞紀 CHiAKi (DiffSinger) — voix générée en phrases complètes, pas de piste chantée réutilisée.
+https://chiaki.ch/character/chiaki
+Batterie: Virtuosity Drums — Versilian Studios / Karoryfer Samples, CC0 1.0.
+https://versilian-studios.com/virtuosity-drums/
+Piano, contrebasse et guitare: pistes MIDI rendues séparément avec FluidSynth et la banque General MIDI locale.
+
+Versions studio du répertoire public: un chorus par thème, réinterprété et rendu à partir des arrangements existants dans Jazz Companion (aucun MP3 de chanson repris).
+When the Saints Go Marching In et Swing Low, Sweet Chariot : airs traditionnels, paroles traditionnelles chantées, voix générées avec CHiAKi (DiffSinger).
+Makin’ Whoopee! : musique de Walter Donaldson (1928).
+Poor Butterfly : musique de Raymond Hubbell (1916).
+Les enregistrements importés dans les bibliothèques privées restent séparés de cette mise à jour.
+
+Nouveaux titres V46
+Partitions : David Berger et Chuck Israels, The Public Domain Song Anthology (Aperio / Music Library Association), UVA Dataverse, CC0 1.0.
+https://dataverse.lib.virginia.edu/dataset.xhtml?persistentId=doi:10.18130/V3/C4RD06
+https://creativecommons.org/publicdomain/zero/1.0/
+Mélodies extraites des MusicXML et arrangements réalisés pour Jazz Companion. Les grilles du trio interactif peuvent simplifier certains changements en cours de mesure ; les pistes studio suivent les changements de la partition.
+Piano acoustique : Alexander Holm, Salamander Grand Piano, CC BY 3.0. Prises transposées, recadrées et mixées ; distribution Tone.js.
+https://github.com/Tonejs/audio/tree/master/salamander
+https://creativecommons.org/licenses/by/3.0/
+Voix générées à partir des paroles notées : CHiAKi (DiffSinger).
+https://chiaki.ch/character/chiaki

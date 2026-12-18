@@ -10,16 +10,36 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
       - run: |
           python -m pip install --quiet numpy onnxruntime pyyaml cmudict soundfile scipy
           curl --retry 2 -fsSL "https://huggingface.co/chiakic/chiaki-diffsinger/resolve/main/Chiaki.zip" -o /tmp/Chiaki.zip
           unzip -q /tmp/Chiaki.zip -d /tmp/voice
           find /tmp/voice -iname '*.onnx' -o -iname '*phoneme*' -o -iname '*dsconfig*'
           find /tmp/voice -name dsconfig.yaml -exec head -60 {} \;
-          if [ -f vocals/render.py ]; then python vocals/render.py; fi
+          python -u - <<'PY'
+          import json,glob,pathlib,onnxruntime as ort,numpy as np,yaml,urllib.request,zipfile,io
+          from xml.etree import ElementTree as ET
+          P=pathlib.Path
+          root=P('/tmp/voice')
+          for p in root.rglob('*.onnx'):
+           if 'acoustic' in p.name or 'vocoder' in p.name or p.parent.name=='Chiaki':
+            m=ort.InferenceSession(str(p),providers=['CPUExecutionProvider'])
+            print(p,[(x.name,x.type,x.shape) for x in m.get_inputs()],[(x.name,x.shape) for x in m.get_outputs()],flush=True)
+          for p in root.rglob('*.json'):
+           if any(t in p.name.lower() for t in ['phoneme','lang','phone']):print(p,p.read_text()[:750])
+          for p in root.rglob('*.txt'):
+           if 'en' in p.name.lower():print(p,p.read_text()[:170])
+          def score(num):
+           raw=urllib.request.urlopen('https://dataverse.lib.virginia.edu/api/access/datafile/'+str(num),timeout=15).read()
+           if raw[:2]==b'PK':
+            z=zipfile.ZipFile(io.BytesIO(raw));raw=z.read(next(n for n in z.namelist() if n.endswith(('.xml','.musicxml')) and not n.startswith('META-INF')))
+           return ET.fromstring(raw)
+          for i in [3822,3691,3753]:
+           try:
+            x=score(i);print(i,x.tag,len(x.findall('.//lyric')),len(x.findall('.//note')),ET.tostring(x.find('.//note'))[:400])
+           except Exception as e:print(e)
+          
+          PY
       - uses: actions/upload-artifact@v4
         if: success()
         with:

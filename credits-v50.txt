@@ -1,0 +1,14 @@
+Contrebasse acoustique Jazz Companion v50 — pizzicato.
+Enregistrements Versilian Studios / Sam Gossner, VS Chamber Orchestra 2 Community Edition.
+Prises d'origine : Strings / Solo Contrabass / Pizz.
+Source épinglée : https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e/Strings/Solo%20Contrabass/Pizz
+Licence CC0 1.0 : https://github.com/sgossner/VSCO-2-CE/blob/440300901dfe9275fd84e0b7763af1f8443ae62e/LICENSE
+Adaptation : extraits raccourcis et fondus, hauteur native mesurée, 32 kHz mono, atlas MP3. Aucun enregistrement de chanson n'a été réutilisé.
+
+Jazz Companion v50
+Scène et musiciens : illustrations vectorielles originales créées pour Jazz Companion.
+Animation calée sur les événements du Trio / pistes audio Studio ; commande « Mouvements » et respect du mouvement réduit de l’appareil.
+Profils d’acoustique : réponses impulsionnelles générées localement, sans aucun enregistrement d’ambiance externe.
+Thèmes publics ajoutés : The Public Domain Song Anthology, David Berger et Chuck Israels.
+Dépôt UVA Dataverse (CC0) : https://doi.org/10.18130/V3/C4RD06
+La référence de chaque source MusicXML est donnée dans repertoire-v50.js.

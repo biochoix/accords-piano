@@ -1,0 +1,28 @@
+name: Jazz Companion vocal preparation
+on:
+  push:
+    paths: ['.github/workflows/jazz-vocals.yml','vocals/render.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install --quiet numpy onnxruntime pyyaml cmudict soundfile scipy
+          curl --retry 2 -fsSL "https://huggingface.co/chiakic/chiaki-diffsinger/resolve/main/Chiaki.zip" -o /tmp/Chiaki.zip
+          unzip -q /tmp/Chiaki.zip -d /tmp/voice
+          find /tmp/voice -iname '*.onnx' -o -iname '*phoneme*' -o -iname '*dsconfig*'
+          find /tmp/voice -name dsconfig.yaml -exec head -60 {} \;
+          if [ -f vocals/render.py ]; then python vocals/render.py; fi
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: sung-themes
+          path: vocals/output/
+          if-no-files-found: warn

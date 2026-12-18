@@ -1,4 +1,4 @@
-name: Jazz Companion vocal preparation
+name: Jazz Companion sung themes
 on:
   push:
     paths: ['.github/workflows/jazz-vocals.yml','vocals/render.py']
@@ -7,42 +7,170 @@ permissions:
   contents: read
 jobs:
   render:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0,1,2,3]
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /repertoire-v*.js
+            /vocals/render.py
       - run: |
           python -m pip install --quiet numpy onnxruntime pyyaml cmudict soundfile scipy
           curl --retry 2 -fsSL "https://huggingface.co/chiakic/chiaki-diffsinger/resolve/main/Chiaki.zip" -o /tmp/Chiaki.zip
           unzip -q /tmp/Chiaki.zip -d /tmp/voice
-          find /tmp/voice -iname '*.onnx' -o -iname '*phoneme*' -o -iname '*dsconfig*'
-          find /tmp/voice -name dsconfig.yaml -exec head -60 {} \;
-          python -u - <<'PY'
-          import json,glob,pathlib,onnxruntime as ort,numpy as np,yaml,urllib.request,zipfile,io
+          python -u - ${{ matrix.group }} <<'PY'
+          import json,glob,pathlib,onnxruntime as ort,numpy as np,yaml,urllib.request,zipfile,io,os,re,cmudict,soundfile as sf,traceback
+          from scipy.ndimage import gaussian_filter1d
+          from scipy.signal import resample_poly
           from xml.etree import ElementTree as ET
           P=pathlib.Path
-          root=P('/tmp/voice')
-          for p in root.rglob('*.onnx'):
-           if 'acoustic' in p.name or 'vocoder' in p.name or p.parent.name=='Chiaki':
-            m=ort.InferenceSession(str(p),providers=['CPUExecutionProvider'])
-            print(p,[(x.name,x.type,x.shape) for x in m.get_inputs()],[(x.name,x.shape) for x in m.get_outputs()],flush=True)
-          for p in root.rglob('*.json'):
-           if any(t in p.name.lower() for t in ['phoneme','lang','phone']):print(p,p.read_text()[:750])
-          for p in root.rglob('*.txt'):
-           if 'en' in p.name.lower():print(p,p.read_text()[:170])
+          root=P('/tmp/voice/Chiaki')
+          files=root/'files'
+          ph=json.loads((files/'phonemes.json').read_text())
+          print('PHONES',[p for p in ph if p.startswith('en/')])
+          print('EMBEDS',list(root.rglob('*.emb')))
+          emb=np.fromfile(next(root.rglob('chiaki.emb')),dtype='<f4')
+          assert emb.size==384
+          opts=ort.SessionOptions();opts.intra_op_num_threads=3;opts.inter_op_num_threads=1
+          def model(p):return ort.InferenceSession(str(p),sess_options=opts,providers=['CPUExecutionProvider'])
+          ac=model(files/'acoustic.onnx');voc=model(next((root/'dsvocoder').glob('*.onnx')))
+          dicts=cmudict.dict()
+          outdir=P('vocals/output');outdir.mkdir(parents=True,exist_ok=True)
           def score(num):
            raw=urllib.request.urlopen('https://dataverse.lib.virginia.edu/api/access/datafile/'+str(num),timeout=15).read()
            if raw[:2]==b'PK':
             z=zipfile.ZipFile(io.BytesIO(raw));raw=z.read(next(n for n in z.namelist() if n.endswith(('.xml','.musicxml')) and not n.startswith('META-INF')))
            return ET.fromstring(raw)
-          for i in [3822,3691,3753]:
-           try:
-            x=score(i);print(i,x.tag,len(x.findall('.//lyric')),len(x.findall('.//note')),ET.tostring(x.find('.//note'))[:400])
-           except Exception as e:print(e)
+          def parse(x):
+           part=x.find('part')
+           out=[];offset=0
+           for m in part.findall('measure'):
+            pos=0
+            for e in m:
+             if e.tag=='attributes' and e.findtext('divisions'):div=int(e.findtext('divisions'))
+             if e.tag=='backup':pos-=float(e.findtext('duration'))/div
+             if e.tag=='forward':pos+=float(e.findtext('duration'))/div
+             if e.tag!='note' or e.find('chord') is not None or e.find('grace') is not None:continue
+             length=float(e.findtext('duration'))/div
+             p=e.find('pitch')
+             if p is not None and e.findtext('voice','1')=='1':
+              n=(int(p.findtext('octave'))+1)*12+'C D EF G A B'.index(p.findtext('step'))+int(float(p.findtext('alter',0)))
+              l=e.find('lyric')
+              syl=l.findtext('syllabic','single') if l is not None else ''
+              word=l.findtext('text','') if l is not None else ''
+              out.append([offset+pos,n,length,word,syl])
+             pos+=length
+            offset+=4
+           return out
           
+          def phones(word):
+           word=re.sub("[^a-z']","",word.lower().replace("’","'"))
+           if not word:return []
+           a=dicts.get(word) or dicts.get(word.strip("'")) or dicts.get(word.replace("'",""))
+           if not a and word.endswith("in'"):a=dicts.get(word[:-1]+'g')
+           if not a:
+            a=[list(word)]
+           return [re.sub('[0-9]','',p.lower()) for p in a[0]]
+          def vowel(p):return p in 'aa ae ah ao aw ax ay eh er ey ih iy ow oy uh uw'.split()
+          def words(notes):
+           groups=[];curr=[]
+           for i,(_,_,_,w,s) in enumerate(notes):
+            if not w:continue
+            if s in ('begin','single') and curr:groups.append(curr);curr=[]
+            curr.append(i)
+            if s in ('end','single'):groups.append(curr);curr=[]
+           if curr:groups.append(curr)
+           seq={}
+           for g in groups:
+            p=phones(''.join(notes[i][3] for i in g));v=[i for i,t in enumerate(p) if vowel(t)]
+            if len(v)==len(g):
+             cuts=[0]+[max(v[j-1]+1,v[j]-1) for j in range(1,len(v))]+[len(p)]
+             for j,i in enumerate(g):seq[i]=p[cuts[j]:cuts[j+1]]
+            else:
+             for i in g:seq[i]=phones(notes[i][3])
+           return seq
+          def render(notes,tempo,seconds):
+           seq=words(notes);sr=44100;fps=sr/512
+           N=round(seconds*fps)
+           wave=np.zeros(N*512,np.float32)
+           shift=12*round((66-np.median([n[1] for n in notes]))/12)
+           pitches=np.zeros(N);segments=[];end=0;last='ah'
+           for i,(b,n,d,w,s) in enumerate(notes):
+            a=max(end,round(b*60/tempo*fps));z=min(N,round((b+d)*60/tempo*fps))
+            if z<=a:continue
+            if a>end:segments.append(('SP',a-end))
+            ps=seq.get(i,[]) or [last]
+            ps=[t if 'en/'+t in ph else {'hh':'h','jh':'j','y':'y','r':'r','c':'k','a':'ae','i':'ih','o':'ow','u':'uw','e':'eh'}.get(t,t) for t in ps]
+            ps=[t for t in ps if 'en/'+t in ph]
+            if not any(vowel(t) for t in ps):ps.append(last)
+            v=next(j for j,t in enumerate(ps) if vowel(t));last=ps[v]
+            width=z-a
+            if len(ps)>width:ps=[last];v=0
+            dur=[1 if j==v else (6 if t in ['s','z','sh','f','th','hh','m','n'] else 4) for j,t in enumerate(ps)]
+            while sum(dur)>width*.72 and max(dur)>1:dur[dur.index(max(dur))]-=1
+            dur[v]+=width-sum(dur)
+            segments.extend(zip(['en/'+t for t in ps],dur))
+            t=np.arange(width)/fps
+            pitches[a:z]=n+shift+.15*np.sin(2*np.pi*5.1*t)*np.clip((t-.18)*4,0,1)-.22*np.exp(-t*29)
+            end=z
+           if N>end:segments.append(('SP',N-end))
+           ii=np.where(pitches>0)[0];pitches=np.interp(np.arange(N),ii,pitches[ii])
+           f0=(440*2**((gaussian_filter1d(pitches,1.35)-69)/12)).astype('f')
+           a=0
+           while a<N:
+            z=min(N,a+round(8*fps));lo=max(0,a-24);hi=min(N,z+24)
+            dur=[];tok=[];k=0
+            for p,d in segments:
+             size=min(hi,k+d)-max(lo,k)
+             if size>0:dur.append(size);tok.append(ph[p])
+             k+=d
+            assert sum(dur)==hi-lo
+            F=f0[None,lo:hi];Z=np.zeros_like(F)
+            inputs=dict(tokens=np.array([tok],np.int64),languages=np.array([[3 if x>2 else 0 for x in tok]],np.int64),durations=np.array([dur],np.int64),f0=F,tension=Z,breathiness=Z,gender=Z,velocity=Z+1,spk_embed=np.tile(emb,(1,hi-lo,1)),depth=np.array(.3,np.float32),steps=np.array(8,np.int64))
+            mel=ac.run(None,inputs)[0];audio=voc.run(None,dict(mel=mel,f0=F))[0].reshape(-1)
+            clip=audio[(a-lo)*512:(z-lo)*512]
+            wave[a*512:z*512]=clip
+            a=z
+           assert np.isfinite(wave).all() and np.std(wave)>.0005
+           wave=resample_poly(wave,1,2)
+           wave*=min(.112/np.std(wave),.92/max(abs(wave)))
+           return wave
+          
+          import sys
+          tracks=[]
+          for ver in [46,47,50]:
+           s=P(f'repertoire-v{ver}.js').read_text()
+           tracks+=json.loads(s[s.index('=[')+1:s.rindex(']')+1])
+          for t in tracks:
+           id=t['id']
+           if id in ['uva3822','uva3691','uva4037','uva4107','uva3753','uva4345']:continue
+           if int(re.search(r'\d+',id).group())%4!=int(sys.argv[1]):continue
+           try:
+            x=score(re.search(r'fileId=(\d+)',t['source']).group(1))
+            notes=parse(x)
+            events=t['events']
+            pairs=[]
+            for b,n,d,*_ in events:
+             matches=[q for q in notes if abs(b-q[0])<.08 and q[1]==n]
+             pairs.append([b,n,d]+(matches[0][3:] if matches else ['','']))
+            count=sum(bool(q[3]) for q in pairs)
+            print('SCORE',id,len(events),count,flush=True)
+            if count<max(5,len(events)*.36):continue
+            sec=len(t['chart'].split('|'))*240/t['bpm']
+            wave=render(pairs,t['bpm'],sec)
+            sf.write(outdir/(id+'.mp3'),wave,22050,format='MP3')
+            print('DONE',id,len(wave)/22050,np.std(wave),flush=True)
+           except Exception:traceback.print_exc()
           PY
       - uses: actions/upload-artifact@v4
-        if: success()
         with:
-          name: sung-themes
+          name: sung-themes-${{ matrix.group }}
           path: vocals/output/
           if-no-files-found: warn

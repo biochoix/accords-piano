@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V84 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V85 — le trio qui s'adapte à toi</title>
 <style>
 #modeGuide66{border-left:3px solid #6b947d;background:#4b816419;padding:4px 8px;margin:3px 0 7px;border-radius:4px;font-size:clamp(11px,3vw,14px);line-height:1.26;color:var(--ink)}#modeGuide66[hidden]{display:none}#modeGuide66 p{margin:2px 0 0}
 
@@ -244,11 +244,11 @@ body.recording-mode .play-panel{height:auto!important;overflow:visible!important
 <div class="layout"><section class="stack"><div class="panel play-panel"><div class="row"><span id="phaseLabel" class="phase-label" data-phase="theme">THÈME D’ENTRÉE</span><span class="pill" id="sessionLabel">Do majeur · Swing</span></div><div class="grid" id="grid" aria-label="Grille d'accords"></div><div id="soloCue" class="solo-cue" hidden aria-live="polite"><strong id="soloCueTitle"></strong><div id="soloCueScale" class="scale-notes"></div><p id="soloCueAdvice"></p></div><div class="hero"><div class="eyebrow" id="barLabel">Prêt à jouer</div><div class="playing-now63"><h3 id="currentChord">C</h3><div id="currentDegree" class="degree-hero">I</div></div><div id="nextChord" class="next63"></div><div id="modeGuide66" hidden><strong id="modeMain66"></strong><p id="modeExplain66"></p></div><div class="hint" id="hint"></div><div class="row" id="voicingControls" hidden style="justify-content:center;gap:6px"><button id="prevVoicing" type="button" style="padding:3px 8px">‹</button><span id="voicingLabel" class="small"></span><button id="nextVoicing" type="button" style="padding:3px 8px">›</button></div><div class="beatline" id="beats" aria-label="Temps de la mesure"><span class="beat"></span><span class="beat"></span><span class="beat"></span><span class="beat"></span></div><div class="feedback" id="feedback" role="status">Connecte ton piano MIDI ou choisis une autre entrée.</div><div class="detected" id="detected" aria-label="Notes reconnues"></div><div class="small" id="rhythmHint">Joue librement pendant la mesure.</div></div><div class="piano-wrap"><div class="row"><span class="small">Clavier Do2–Do7 · notes MIDI en direct</span><label class="check"><input type="checkbox" id="hints" checked> Indices</label></div><div class="piano" id="piano" aria-label="Clavier interactif"></div><div class="row" style="margin-top:5px"><button id="midiPanic" type="button" style="padding:4px 8px;font-size:11px">Libérer les touches MIDI</button><span id="midiWatchStatus" class="small" role="status"></span></div><div class="small test-help" style="margin-top:6px">En mode test : touche une note pour l'ajouter ou la retirer. <button id="clearKeys" style="padding:3px 8px;font-size:11px">Effacer</button></div></div><div class="row" style="margin-top:11px"><span class="small" id="quickStatus">Micro éteint</span><button id="quickConnect" style="font-size:12px;padding:6px 10px">Activer le micro</button></div><div class="transport"><button class="primary" id="start">▶ Jouer</button><button id="stop" disabled>■ Arrêter</button><button id="newGrid" title="Passer immédiatement au morceau suivant (Entrée)">Morceau suivant <kbd>↵</kbd></button></div><div class="stats"><div class="stat"><small>Justesse</small><b id="accuracy">—</b></div><div class="stat"><small>Accords réussis</small><b id="hits">0/0</b></div><div class="stat"><small>Placement*</small><b id="rhythm">—</b></div></div><div class="end" id="result" role="status"></div><div class="small play-help">Entrée : accord / grille suivante · * Placement indicatif.</div></div>
 <div class="panel training-panel"><div class="row"><span class="eyebrow">02 / Ton entraînement</span><span class="pill" id="levelName">Triades</span></div><div class="controls" style="margin-top:12px"><label>Niveau (exercices / harmonie adaptée)<select id="level"></select></label><label>Mode<select id="mode"><option value="silent">Accords seuls · sans musique</option><option value="wait">Apprentissage (répéter jusqu’à réussite)</option><option value="time" selected>Temps réel (avec correction)</option><option value="free">Jam libre (sans correction)</option></select></label><label>Tonalité<select id="key"></select></label><label>Style<select id="style"><option value="swing">Swing</option><option value="bossa">Bossa nova</option><option value="ballad">Ballade</option></select></label><label style="grid-column:1/-1">Répertoire<select id="song"></select></label><label>Enchaînement<select id="repeat"><option value="loop">Même morceau en boucle</option><option value="playlist" selected>Playlist aléatoire</option><option value="once">Ce morceau puis arrêt</option></select></label><label>Durée du morceau<select id="chorusCount"><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><label>Tempo en playlist<select id="playlistTempo"><option value="song">Tempo de chaque morceau</option><option value="fixed">Garder le tempo de lecture</option></select></label><label>Harmonie<select id="harmony"><option value="chart">Accords de la grille</option><option value="rich">Accords enrichis</option><option value="level" selected>Adaptée au niveau</option></select></label></div><div class="notice" id="songInfo"></div><details><summary>Importer ta propre grille (accords)</summary><p>Une mesure par | ; deux accords dans une mesure = deux temps chacun. Ex. Cmaj7 | Am7 D7 | Dm7 G7 | Cmaj7</p><textarea id="customChart" rows="3" style="width:100%;background:#13231f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px" placeholder="Dm7 | G7 | Cmaj7 | Cmaj7"></textarea><button id="importChart">Charger la grille</button><span class="small" id="importStatus"></span></details><div class="range-row" style="margin-top:13px"><span>Tempo</span><b id="bpmLabel">80 BPM</b></div><input id="bpm" type="range" min="40" max="200" value="108" step="1" aria-label="Tempo" aria-describedby="tempoNotice58"><span class="small" id="tempoNotice58">Changer le tempo coupe le chant. Le trio continue en instrumental.</span><label class="check"><input type="checkbox" id="adaptive" checked> Augmenter le niveau après 3 grilles à 90 %</label><p class="small" id="levelDesc" style="margin-bottom:0"></p></div></section>
 <aside class="side"><div class="panel input-panel"><span class="eyebrow">03 / Écoute</span><h2 style="margin-top:8px">Ton piano</h2><label class="field">Entrée<select id="input"><option value="midi" selected>Clavier MIDI</option><option value="mic">Microphone acoustique</option><option value="virtual">Clavier de test</option></select></label><div class="row" style="margin-top:10px"><div class="inputstatus"><span class="dot" id="micDot"></span><span id="micStatus">Micro éteint</span></div><button id="connect" style="font-size:12px">Activer</button></div><label class="field">Sécurité notes MIDI bloquées<select id="midiTimeout"><option value="5">5 secondes</option><option value="8" selected>8 secondes</option><option value="15">15 secondes</option><option value="0">Désactivée</option></select></label><p class="small">Une note sans message de relâchement est oubliée au bout de ce délai. Augmente-le si tu tiens des notes longues.</p><div class="meter"><div id="meter"></div></div><div class="small" id="micLevel">Niveau micro : —</div><div class="small" id="micDevice">Micro : automatique</div><label class="check"><input type="checkbox" id="echo"> Réduction de l'écho du navigateur</label><button id="calibrate" style="width:100%;margin-top:11px" disabled>Calibrer sans casque</button><div class="notice" id="micNotice">Le micro est analysé sur ton appareil. Aucun enregistrement ni envoi de son. Pour calibrer, laisse jouer le trio sans toucher au piano.</div><div class="range-row" style="margin-top:12px"><span>Sensibilité micro</span><b id="sensitivityLabel">Forte</b></div><input id="sensitivity" type="range" min="0" max="2" value="2" step="1" aria-label="Sensibilité micro"><details><summary>Conseils de reconnaissance</summary><p>Teste d’abord une note à la fois, sans lancer le trio. Privilégie Do3–Si5, sans pédale. Rapproche le Mac du piano, baisse la basse et le soliste. Le micro utilise par défaut le signal sans traitement vocal. Essaie la réduction d’écho seulement si le trio perturbe les notes. Recalibre après chaque modification du volume ou de l’écho.</p><p>La détection polyphonique est expérimentale. Le clavier MIDI est plus fiable, si disponible. Le clavier virtuel permet de vérifier les exercices sans microphone.</p></details></div>
-<div class="panel trio-panel"><span class="eyebrow">04 / Le trio</span><h2 style="margin-top:8px">Accompagnement</h2><div class="range-row"><span>Contrebasse</span><b id="bassLabel">100 %</b></div><input id="bass" type="range" min="0" max="100" value="100" aria-label="Volume contrebasse"><div class="range-row"><span>Batterie</span><b id="drumsLabel">100 %</b></div><input id="drums" type="range" min="0" max="100" value="100" aria-label="Volume batterie"><div class="range-row"><span>Volume général</span><b id="masterLabel">100 %</b></div><input id="master" type="range" min="0" max="100" value="100" aria-label="Volume général"><label class="check"><input id="solo" type="checkbox" checked> Soliste virtuel</label><label class="field">Instrument du soliste<select id="soloVoice"><option value="sax">Saxophone ténor</option><option value="alto">Saxophone alto</option><option value="trumpet">Trompette (échantillons)</option><option value="vibes">Vibraphone (échantillons)</option><option value="clarinet">Clarinette</option><option value="guitar">Guitare jazz</option><option value="muted">Trompette avec sourdine</option></select></label><div class="range-row"><span>Volume soliste</span><b id="soloVolLabel">100 %</b></div><input id="soloVol" type="range" min="0" max="100" value="100"><label class="check"><input id="pianoComp" type="checkbox" checked> Piano accompagnateur</label><div class="range-row"><span>Volume piano</span><b id="pianoVolLabel">100 %</b></div><input id="pianoVol" type="range" min="0" max="100" value="100" aria-label="Volume piano accompagnateur"><p class="small">Accords jazz avec renversements, enrichissements et syncopes. Avec le micro, préfère le MIDI pour éviter que le piano virtuel soit reconnu comme ton jeu.</p><label class="field">Couleur du soliste<select id="soloColor"><option value="soft" selected>Douce · jazz club</option><option value="balanced">Naturelle · équilibrée</option><option value="bright">Brillante</option></select></label><label class="field">Phrasé<select id="soloFeel"><option value="melodic">Mélodique · aéré</option><option value="bop">Bebop · plus de notes</option><option value="lyric">Ballade · longues phrases</option></select></label><p class="small" style="margin:5px 0 0">Avec le micro, désactive le soliste si ses notes sont reconnues comme les tiennes.</p><div class="notice">Volumes du groupe au maximum par défaut. Utilise les haut-parleurs à un niveau confortable. Le son reste sous ton contrôle ; aucun casque nécessaire.</div><details><summary>Crédits des instruments</summary><p>Échantillons rendus à partir de TimGM6mb (Tim Brechbill, David Bolton), GPL-2.0. <a style="color:var(--accent)" href="https://packages.debian.org/stable/timgm6mb-soundfont" target="_blank" rel="noopener">Source et licence de la banque</a>. Batterie General MIDI ; solos originaux générés par le logiciel.</p></details></div>
+<div class="panel trio-panel"><span class="eyebrow">04 / Le trio</span><h2 style="margin-top:8px">Accompagnement</h2><div class="range-row"><span>Contrebasse</span><b id="bassLabel">100 %</b></div><input id="bass" type="range" min="0" max="100" value="100" aria-label="Volume contrebasse"><div class="range-row"><span>Batterie</span><b id="drumsLabel">100 %</b></div><input id="drums" type="range" min="0" max="100" value="100" aria-label="Volume batterie"><div class="range-row"><span>Volume général</span><b id="masterLabel">100 %</b></div><input id="master" type="range" min="0" max="100" value="100" aria-label="Volume général"><label class="check"><input id="solo" type="checkbox" checked> Soliste virtuel</label><label class="field">Instrument du soliste<select id="soloVoice"><option value="sax">Saxophone ténor</option><option value="alto">Saxophone alto</option><option value="trumpet">Trompette (échantillons)</option><option value="vibes">Vibraphone (échantillons)</option><option value="clarinet">Clarinette</option><option value="guitar">Guitare jazz</option><option value="muted">Trompette avec sourdine</option></select></label><div class="range-row"><span>Volume soliste</span><b id="soloVolLabel">100 %</b></div><input id="soloVol" type="range" min="0" max="100" value="100"><label class="check"><input id="pianoComp" type="checkbox" checked> Piano accompagnateur</label><div class="range-row"><span>Volume piano</span><b id="pianoVolLabel">100 %</b></div><input id="pianoVol" type="range" min="0" max="100" value="100" aria-label="Volume piano accompagnateur"><p class="small">Accords jazz avec renversements, enrichissements et syncopes. Avec le micro, préfère le MIDI pour éviter que le piano virtuel soit reconnu comme ton jeu.</p><label class="field">Couleur du soliste<select id="soloColor"><option value="soft" selected>Douce · jazz club</option><option value="balanced">Naturelle · équilibrée</option><option value="bright">Brillante</option></select></label><label class="field">Phrasé<select id="soloFeel"><option value="melodic">Mélodique · aéré</option><option value="bop">Bebop · plus de notes</option><option value="lyric">Ballade · longues phrases</option></select></label><p class="small" style="margin:5px 0 0">Avec le micro, désactive le soliste si ses notes sont reconnues comme les tiennes.</p><div class="notice">Volumes du groupe au maximum par défaut. Utilise les haut-parleurs à un niveau confortable. Le son reste sous ton contrôle ; aucun casque nécessaire.</div><details><summary>Crédits des instruments</summary><p>Toms et crash acoustiques : Salamander Drumkit, Alexander Holm (Rytmenpinne), <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. <a href="https://rytmenpinne.wordpress.com/sounds-and-such/salamander-drumkit" target="_blank" rel="noopener">Source</a>. Frappes raccourcies et encodées ; le tom médium transpose le tom aigu de deux demi-tons. Échantillons de secours rendus à partir de TimGM6mb (Tim Brechbill, David Bolton), GPL-2.0. <a style="color:var(--accent)" href="https://packages.debian.org/stable/timgm6mb-soundfont" target="_blank" rel="noopener">Source et licence de la banque</a>. Batterie General MIDI ; solos originaux générés par le logiciel.</p></details></div>
 <div class="panel progress-panel"><span class="eyebrow">05 / Progression</span><div class="row" style="margin-top:8px"><div><div class="small">Niveau débloqué</div><div class="levelbig" id="unlocked">1 / 10</div></div><span class="pill" id="streak">0/2 réussites</span></div><div class="progress"><div id="progress"></div></div><div class="small" id="history">Aucune séance terminée.</div><details><summary>Les 10 niveaux</summary><div id="levelsList"></div></details><button id="reset" style="font-size:12px;margin-top:10px">Réinitialiser la progression</button></div></aside></div>
 <footer>Jazz Companion · Grilles pédagogiques inspirées des standards · improvisations originales générées localement · Prototype indépendant, sans compte ni publicité.</footer></main>
 <script src="sons-secours.js"></script>
-<script src="sons-jazz.js"></script><script src="repertoire-v46.js?v=46"></script><script src="repertoire-v47.js?v=47"></script><script src="repertoire-v50.js?v=50"></script>
+<script src="sons-jazz.js"></script><script src="repertoire-v46.js?v=46"></script><script src="repertoire-v47.js?v=47"></script><script src="repertoire-v50.js?v=50"></script><script src="kit-extra-v85.js?v=85"></script>
 <script src="brass-acoustique-v49.js?v=49"></script>
 <script src="contrebasse-acoustique-v50.js?v=50"></script><script src="club-room-v50.js?v=50"></script>
 <script src="tenor-acoustic-1.js?v=38"></script>
@@ -716,7 +716,7 @@ function setBeat(n){[...$('beats').children].forEach((el,i)=>el.classList.toggle
 const liveTrim73=Object.freeze({piano:.49,bass:.83,drum:.62,solo:.51,master:.65});
 function bassPresence81(c){const eq=c.createBiquadFilter();eq.type='peaking';eq.frequency.value=245;eq.Q.value=.72;eq.gain.value=4.2;return eq;}
 function refreshSliders(){for(let id of ['bass','drums','master','soloVol','pianoVol']){$(id+'Label').textContent=$(id).value+' %'}$('bpmLabel').textContent=$('bpm').value+' BPM';$('sensitivityLabel').textContent=['Faible','Normale','Forte'][+$('sensitivity').value];if($('guidePiano')){$('guidePiano').checked=$('pianoComp').checked;$('guidePianoVol').value=$('pianoVol').value;}if($('guideVol'))$('guideVol').value=$('master').value;if(ctx){pianoGain.gain.setTargetAtTime($('pianoComp').checked?+$('pianoVol').value/100*liveTrim73.piano:0,ctx.currentTime,.03);masterGain.gain.setTargetAtTime(+$('master').value/100*liveTrim73.master,ctx.currentTime,.03);bassGain.gain.setTargetAtTime(+$('bass').value/100*liveTrim73.bass,ctx.currentTime,.03);drumGain.gain.setTargetAtTime(+$('drums').value/100*liveTrim73.drum,ctx.currentTime,.03);soloGain.gain.setTargetAtTime($('solo').checked?+$('soloVol').value/100*liveTrim73.solo:0,ctx.currentTime,.03)}}
-async function audio(warm=false){if(!ctx){let AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio non disponible.');ctx=new AC();masterGain=ctx.createGain();bassGain=ctx.createGain();drumGain=ctx.createGain();soloGain=ctx.createGain();pianoGain=ctx.createGain();let limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-13;limiter.ratio.value=4;limiter.knee.value=12;limiter.attack.value=.008;limiter.release.value=.18;masterGain.connect(limiter).connect(ctx.destination);[drumGain,soloGain,pianoGain].forEach(g=>g.connect(masterGain));bassGain.connect(bassPresence81(ctx)).connect(masterGain);let room=ctx.createConvolver(),wet=ctx.createGain();if(window.JCClubRoom50)JCClubRoom50.bind(ctx,room,wet,'live');else wet.gain.value=0;soloGain.connect(room).connect(wet).connect(masterGain);let bassRoom=ctx.createGain(),drumRoom=ctx.createGain(),pianoRoom=ctx.createGain();bassRoom.gain.value=.14;drumRoom.gain.value=.25;pianoRoom.gain.value=.38;bassGain.connect(bassRoom).connect(room);drumGain.connect(drumRoom).connect(room);pianoGain.connect(pianoRoom).connect(room);noiseBuffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.65),ctx.sampleRate);let x=noiseBuffer.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;refreshSliders();}if(!samplesPromise)void loadSamples().catch(e=>console.warn('Banques audio',e));void loadClubAcoustics().catch(e=>console.warn('Prises acoustiques',e));if(!warm&&ctx.state!=='running')await ctx.resume();return ctx;}
+async function audio(warm=false){if(!ctx){let AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio non disponible.');ctx=new AC();masterGain=ctx.createGain();bassGain=ctx.createGain();drumGain=ctx.createGain();soloGain=ctx.createGain();pianoGain=ctx.createGain();let limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-13;limiter.ratio.value=4;limiter.knee.value=12;limiter.attack.value=.008;limiter.release.value=.18;masterGain.connect(limiter).connect(ctx.destination);[drumGain,soloGain,pianoGain].forEach(g=>g.connect(masterGain));bassGain.connect(bassPresence81(ctx)).connect(masterGain);let room=ctx.createConvolver(),wet=ctx.createGain();if(window.JCClubRoom50)JCClubRoom50.bind(ctx,room,wet,'live');else wet.gain.value=0;soloGain.connect(room).connect(wet).connect(masterGain);let bassRoom=ctx.createGain(),drumRoom=ctx.createGain(),pianoRoom=ctx.createGain();bassRoom.gain.value=.14;drumRoom.gain.value=.25;pianoRoom.gain.value=.38;bassGain.connect(bassRoom).connect(room);drumGain.connect(drumRoom).connect(room);pianoGain.connect(pianoRoom).connect(room);noiseBuffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.65),ctx.sampleRate);let x=noiseBuffer.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;refreshSliders();}if(!samplesPromise)void loadSamples().catch(e=>console.warn('Banques audio',e));void loadExtraDrums85(ctx).catch(()=>{});void loadClubAcoustics().catch(e=>console.warn('Prises acoustiques',e));if(!warm&&ctx.state!=='running')await ctx.resume();return ctx;}
 function out(bus,gate){return gate?.[bus]||({bass:bassGain,drum:drumGain,solo:soloGain,piano:pianoGain}[bus])}function makeGate(){let o={};for(let k of ['bass','drum','solo','piano']){let g=ctx.createGain();g.gain.value=1;g.connect({bass:bassGain,drum:drumGain,solo:soloGain,piano:pianoGain}[k]);o[k]=g}return o;}function killGate(gate){if(!gate||!ctx)return;for(let g of Object.values(gate)){g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(0,ctx.currentTime,.008);setTimeout(()=>{try{g.disconnect()}catch{}},500)}}
 function osc(t,f,len,amp,type,bus,gate,decay=true){let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.00001,t);g.gain.linearRampToValueAtTime(Math.max(.00002,amp),t+.009);g.gain.exponentialRampToValueAtTime(Math.max(.00001,amp*(decay?.12:.6)),t+Math.max(.02,len*.65));g.gain.exponentialRampToValueAtTime(.00001,t+len);o.connect(g).connect(out(bus,gate));o.start(t);o.stop(t+len+.02)}
 function bassNote(n,t,d,gate,trim=1){if(playSample("bass",n,t,d,trim*(($('style')).value==='ballad'?.57:.62+Math.random()*.16),gate,"bass")){if(running||calibrating)lastBassEvents.push({n,t,end:t+d+.16});return;}let f=freq(n);osc(t,f,d,.62*trim,'sine','bass',gate);osc(t,f*2,Math.min(d,.25),.15*trim,'sine','bass',gate);osc(t,f*3,Math.min(d,.14),.045*trim,'sine','bass',gate);osc(t,f*4,Math.min(d,.07),.016*trim,'sine','bass',gate);if(running||calibrating)lastBassEvents.push({n,t,end:t+d+.16});}
@@ -927,7 +927,7 @@ function sectionPulse65(bar,arr){
  function drumPhrase83(bar,beat,base){
   const c=bar.chart,ch=c.g[bar.idx], m=ch.measure-1,r=bar.round, d=bar.d, style=c.style;
   const phrase=phaseKind(r,c),shape=phraseShape62(bar),slot=m%4,section=Math.floor(m/4);
-  const boundary=phaseSpan(c,r).end-1,closing=bar.idx===boundary&&beat===3;
+  const span=phaseSpan(c,r),boundary=span.end-1,closing=bar.idx===boundary&&beat===3,entry=bar.idx===span.start&&beat===0;
   const swing=upbeat61('swing',c.bpm),voice=c.sung56&&(phrase==='theme'||phrase==='return');
   const opened=style!=='ballad'&&!voice, turn=(section+r+shape.arc)%3;
   let cells=base.map(x=>[...x]);
@@ -948,6 +948,13 @@ function sectionPulse65(bar,arr){
     else if(turn===1){hit('ghost',.31,.16);hit('stick',swing,.26);}
     else {hit('ghost',swing,.16);if(opened&&d>.30){remove('ride',a=>a>.45);hit('hatOpen',.81,.26);}}
    }
+   if(!voice&&beat===3&&(closing||slot===3&&phrase==='band'&&m%8===7)){
+    remove('buzz',a=>a>.1);remove('ride',a=>a>.42);
+    hit('tomHigh',.29,.21);
+    if(d>.34)hit('tomMid',.52,.23);
+    hit('tomFloor',d>.34?.81:.70,.27);
+   }
+   if(!voice&&entry&&phrase==='return'){remove('ride',a=>a===0);hit('crash',.008,.24);}
    if(closing&&phrase==='return')accents(['ride','flat','kick'],1.08);
   }else if(style==='bossa'){
    // Two-bar rim pattern, straight subdivisions, pickup kick or open hat.
@@ -959,6 +966,7 @@ function sectionPulse65(bar,arr){
     if(turn===0)hit('stick',.75,.22);
     else if(turn===1){remove('hat',a=>a>.35);hit('hatOpen',.5,.20);hit('kick',.75,.19);}
     else hit('kick',.75,.18);
+    if(m%8===7){hit('tomHigh',.55,.18);hit('tomFloor',.80,.22);}
    }
   }else{
    // In a ballad, use breath and the recorded low-level snare swells.
@@ -973,7 +981,45 @@ function sectionPulse65(bar,arr){
   }
   return cells.filter(([,a])=>a>=0&&a<.96).sort((a,b)=>a[1]-b[1]);
  }
+ // Independently licensed acoustic samples. The regular kit can play while they decode.
+ const extraDrums85=new Map(), extraRound85=new Map();
+ let extraLoading85=null;
+ function loadExtraDrums85(c){
+  if(extraLoading85)return extraLoading85;
+  const samples=globalThis.JCExtraDrumKit85?.samples;
+  if(!samples)return Promise.resolve(false);
+  return extraLoading85=(async()=>{
+   await Promise.all(Object.entries(samples).map(async([name,items])=>{
+    const clips=(await Promise.all(items.map(async take=>{try{
+     const bytes=Uint8Array.from(atob(take.data),x=>x.charCodeAt(0));
+     const b=await c.decodeAudioData(bytes.buffer);
+     return b.length>1000?{b,rate:take.rate}:null;
+    }catch{return null;}}))).filter(Boolean);
+    if(clips.length)extraDrums85.set(name,clips);
+   }));
+   return extraDrums85.size===4;
+  })();
+ }
+ const drumNotes85={tomHigh:50,tomMid:45,tomFloor:41,crash:49};
+ function extraHit85(k,t,v,gate){
+  const clips=extraDrums85.get(k);if(!clips?.length)return false;
+  const next=extraRound85.get(k)||0;extraRound85.set(k,(next+1)%clips.length);
+  const clip=clips[next%clips.length],src=ctx.createBufferSource(),gain=ctx.createGain();
+  src.buffer=clip.b;src.playbackRate.value=clip.rate;
+  const at=Math.max(t,ctx.currentTime+.002),len=(clip.b.duration-.015)/clip.rate;
+  gain.gain.setValueAtTime(Math.min(.64,v*(k==='crash'?1.10:1.55)),at);
+  gain.gain.setTargetAtTime(.0001,at+len*.85,.04);
+  src.connect(gain);const dest=out('drum',gate);
+  if(ctx.createStereoPanner){
+   const pan=ctx.createStereoPanner();pan.pan.value=({tomHigh:.13,tomMid:.05,tomFloor:-.25,crash:.29})[k]||0;
+   gain.connect(pan).connect(dest);
+  }else gain.connect(dest);
+  src.start(at,0);src.stop(at+len);
+  if(gate===sessionGain)window.JCDrumGesture59?.(drumNotes85[k],at,v,k);
+  return true;
+ }
  function drumTake83(play,k,t,v,gate){
+  if(drumNotes85[k])return extraHit85(k,t,v,gate);
   if(k!=='hatOpen')return play(k,t,v,gate);
   if(sampleBanks.drums?.[46]&&playSample('drums',46,t,.16,v*.68,gate,'drum')){
     if(gate===sessionGain)window.JCDrumGesture59?.(46,t,v,k);
@@ -1029,8 +1075,9 @@ function kit60(bar,t,beat,d,gate){
  if(liveFeel62())taps=drumPhrase83(bar,beat,taps);
  const play=window.JCDrumTake60;
  if(!taps.length)return;
- if(!play||!drumTake83(play,taps[0][0],t+taps[0][1]*d,taps[0][2],gate)){drum(t,beat,c.style,d,gate);return;}
- for(const [name,b,v] of taps.slice(1))drumTake83(play,name,t+b*d,v,gate);
+ if(!play){drum(t,beat,c.style,d,gate);return;}
+ let core=false;for(const [name,b,v] of taps){const hit=drumTake83(play,name,t+b*d,v,gate);if(hit&&!drumNotes85[name])core=true;}
+ if(!core)drum(t,beat,c.style,d,gate);
 }
 let electricBass60=null,electricLoading60=null;
 function warmElectric60(){
@@ -1476,7 +1523,7 @@ function clubInfo(chart){
 function drumBeat72(e,bar){
  if(!bar||bar.finished||(bar.count&&!bar.intro60)||!e||!Number.isFinite(e.t)||!bar.d)return null;
  if(e.kit==='ghost'||e.kit==='buzz')return null;
- if(![35,36,37,38,40,42,44,46,51,59].includes(e.note))return null;
+ if(![35,36,37,38,40,42,44,46,49,51,59].includes(e.note))return null;
  if(!e.kit&&e.note===38&&e.vol<.22)return null;
  const pos=(e.t-bar.start)/bar.d,tick=Math.round(pos);
  if(tick<0||tick>=bar.beats||Math.abs(pos-tick)*bar.d>Math.min(.075,bar.d*.19))return null;
@@ -3242,14 +3289,17 @@ void audio(true).then(warmElectric60).catch(()=>{});
    strike(r,79.7+lane*1.45,72+(i%2)*4,105,4.3);
   }else if(type==='drums'){
    const drum=ev.kit;
-   if(known&&[35,36,44].includes(n)){
+   if(known&&[41,45,50].includes(n)){
+    strike(n===41?r:l,n===41?78:n===45?53:43,n===41?72:65,62,7.8);
+   }else if(n===49){strike(r,89,61,78,8.4);
+   }else if(known&&[35,36,44].includes(n)){
     if(rig.pedal){
       rig.pedal.style.transform=n===44?'translate(2px,2px)':'translate(0,3px)';
       clearTimeout(rig.pedalTimer);rig.pedalTimer=setTimeout(()=>{if(rig.pedal)rig.pedal.style.transform='';},100);
     }
     return;
    }
-   if([37,38,40].includes(n)||!known&&i%3===1){
+   else if([37,38,40].includes(n)||!known&&i%3===1){
     const arm=drum==='buzz'&&i%2?r:l;strike(arm,34+(i%3)*3,71,drum==='ghost'?30:50,drum==='ghost'?3:7*strength+3);
    }else if([42,46].includes(n))strike(l,26,54,39,4.2);
    else strike(r,[51,59].includes(n)?81:77,drum==='flat'?63:66,49,6.1);
@@ -3417,7 +3467,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
    const style=index===0?'drink':'smoke';
    const hand=style==='drink'?'<g class="jc80-drink"><path d="M37 39q6 5 13 0" fill="none" stroke="'+look.cloth+'" stroke-width="5"/><path d="M47 36h7l-1 7h-5z" fill="#d99148" stroke="#f4cc89"/><circle cx="47" cy="40" r="2.1" fill="'+c+'"/></g>':
    '<g class="jc80-smoke"><path d="M43 32l7 1" stroke="#ead7b1" stroke-width="1"/><circle cx="50" cy="33" r=".7" fill="#df7853"/><g transform="translate(50 32)"><path class="jc74-wisp" d="M0 0q4-3 1-7t2-7"/></g></g>';
-   return '<svg viewBox="0 0 70 56" class="jc80-cameo"><ellipse cx="46" cy="42" rx="18" ry="12" fill="#321b25" stroke="#ab6844" stroke-width="1"/><g transform="translate(-8 .5) scale(.92)"><path d="M32 47q3-13 12-15 9-1 15 15" fill="'+look.cloth+'" stroke="#b48b6b" stroke-width="1"/><path d="M38 31q-1-12 10-13 9 2 7 11-2 7-6 7-7 0-11-5z" fill="'+c+'"/><path d="M36 28q-2-10 9-12 8 0 12 7l-9-2-4 4z" fill="#29202a"/><path d="M50 25h2" stroke="#473032" stroke-linecap="round"/>'+look.hat+hand+'</g><path d="M20 50h48" stroke="#d09c61" stroke-width="1.5"/><path d="M21 51h45v5H21z" fill="#58302c"/><ellipse cx="60" cy="48.5" rx="6" ry="1.8" fill="#644132"/><path d="M58 44h5l-1 4h-3z" fill="#b5753a" stroke="#e5b573" stroke-width=".8"/></svg>';
+   return '<svg viewBox="0 0 70 56" class="jc80-cameo"><ellipse cx="46" cy="42" rx="18" ry="12" fill="#321b25" stroke="#ab6844" stroke-width="1"/><g transform="translate(-8 .5) scale(.92)"><path d="M32 47q3-13 12-15 9-1 15 15" fill="'+look.cloth+'" stroke="#b48b6b" stroke-width="1"/><path d="M38 31q-1-12 10-13 9 2 7 11-2 7-6 7-7 0-11-5z" fill="'+c+'"/><path d="M36 28q-2-10 9-12 8 0 12 7l-9-2-4 4z" fill="#29202a"/><path d="M50 25h2" stroke="#473032" stroke-linecap="round"/>'+(look.hat?'<g transform="translate(46 22) scale(.54) translate(-52 -25)">'+look.hat+'</g>':'')+hand+'</g><path d="M20 50h48" stroke="#d09c61" stroke-width="1.5"/><path d="M21 51h45v5H21z" fill="#58302c"/><ellipse cx="60" cy="48.5" rx="6" ry="1.8" fill="#644132"/><path d="M58 44h5l-1 4h-3z" fill="#b5753a" stroke="#e5b573" stroke-width=".8"/></svg>';
  }
  function decamp80(view,lead){
    const w=view.back80,e=w.cast.get(lead);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V66 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V67 — le trio qui s'adapte à toi</title>
 <style>
 #modeGuide66{border-left:3px solid #6b947d;background:#4b816419;padding:4px 8px;margin:3px 0 7px;border-radius:4px;font-size:clamp(11px,3vw,14px);line-height:1.26;color:var(--ink)}#modeGuide66[hidden]{display:none}#modeGuide66 p{margin:2px 0 0}
 
@@ -2118,8 +2118,76 @@ function startupJazzCompanion(){const dlg=$('privateLibrary'),select=$('privateA
  strip.append(check);strip.after(msg);
  choosePianoInput63(()=>{open.click();dlg.scrollTop=0;});}else if($('input').value==='midi'){void connectMidi();}}
 if(typeof prebuiltPerformances!=='undefined')Object.assign(prebuiltPerformances,{"moses":{"v":1,"h":["SVkABABNSVkABABvTmIABAGMUlkABACfWmIABAGmUlkABACfTmIABAGMQmIABAFNUFkABABvTmIABAGMUmIABAGfVFsABAOmUFkABABvQmIABAFNSVkABABvTmIABAGMWVkABACfVGIABAGmUlkABACfTmIABAGMSWIABAFNSVkABABvTmIABAGMUmIABAGfWmIABAGmQlkABABNRlkABABeVGIABAGmWlkABACkQmIABAFNTGIABAF+TmIABAGMWmIABAGkVGIABAGmUlkABACfTmIABAGMU2IABAF+SWIABAFvQmIABAFNRmIABAFeVVkABACMUWIABAGXVGIABAGmU2IABAGkWWIABAGfQlkABABNRlkABABeTmIABAGMV2IABAGXVFsABAOm","QlkABwBNQlkABwBvR2IABwGMSlkABwCfUWIABwGmSlkABwCfR2IABwGMPGIABwFNSFkABwBvR2IABwGMSmIABwGfTFsABwOmSFkABwBvPGIABwFNQlkABwBvR2IABwGMUFkABwCfTGIABwGmSlkABwCfR2IABwGMQmIABwFNQlkABwBvR2IABwGMSmIABwGfUWIABwGmPFkABwBNP1kABwBeTGIABwGmUVkABwCkPGIABwFNRWIABwF+R2IABwGMUWIABwGkTGIABwGmSlkABwCfR2IABwGMS2IABwF+QmIABwFvPGIABwFNP2IABwFeTVkABwCMSWIABwGXTGIABwGmS2IABwGkUGIABwGfPFkABwBNP1kABwBeR2IABwGMT2IABwGXTFsABwOm"],"s":["NFsABAJeNFkABACkNVsABAOfNFsABAJvNlsABAKmMlsABAJNMlkABACfNlsABAOkNFkABABvNlsABAKXM1sABAJNNVsABAKmM1kABABeNlsABAKXMlsABAJeMlkABACkNlsABAOfMlsABAJNM1sABAKfM1sABAKM","MlkABwBeMWIABwFvNmIABwGMNGIABwGfNGIABwGkNGIABwGfM1sABwOMM1kABwBvMVkABwB+MmIABwGXM2IABwGkNGIABwGmNFsABwKXNFkABwBNMmIABwFvM1kABwB+MmIABwGXNWIABwGmNlsABwOXMlkABwBvMlkABwB+M2IABwGXNlsABwOfMlkABwBNMGIABwFvMmIABwF+MmIABwGXNWIABwGmNlsABwKXNFkABwBeMmIABwF+NmIABwGMMlkABwCfNFsABwKkNVkABwBvMVkABwB+M2IABwGXMmIABwGfM2IABwGkMmIABwGfNVsABwKMM1kABwBNM2IABwF+MVsABwOXNFsABwKM","NFkACgBvMWIACgF+MmIACgGXM2IACgGfMlkACgCkMWIACgGfM1sACgOMNVkACgB+NVkACgCMM2IACgGfMmIACgGkMmIACgGfNlsACgOXM1kACgBNMWIACgF+M2IACgGXMmIACgGkNlsACgKfMlkACgBeMmIACgFvNmIACgGMNFsACgOfNFkACgBNMmIACgF+MmIACgGXM2IACgGkNVsACgKfNFkACgBeNVkACgCMNGIACgGfNlsACgOmNFkACgBeMmIACgFvNGIACgGMMlkACgCfMmIACgGkMlkACgCfNlsACgOMMlkACgBNMmIACgFvM2IACgF+MlsACgOXNVsACgKM","NFkADQBNM1kADQB+M1kADQCXNFkADQCkNVsADQKfNFkADQBeNVkADQCMNFkADQCfN1kADQCmN1sADQKXM1kADQBeM2IADQFvNVkADQCMM1kADQCfM2IADQGkNFkADQCfNVsADQKMM1kADQBNMlkADQBvMmIADQF+NVsADQKXM1kADQBNMlkADQBvM2IADQF+MlkADQCXNlkADQCmNlsADQKXNVkADQBeMlkADQB+NmIADQGMNFkADQCfNFkADQCkNVsADQKMM1kADQBvMlkADQB+NFkADQCXM2IADQGfNFkADQCkM2IADQGfNVsADQKMM1kADQBNMlkADQB+M1sADQKXNVsADQKM"]},"michael":{"v":1,"h":["SVkABABNTGIABAF+TmIABAGMUWIABAGXWmIABAGmTmIABAGMSWIABAFvQmIABAFNWmIABAGmTmIABAGMSWIABAFvQlkABABNU2IABAF+TmIABAGMUWIABAGXVGIABAGmVWIABAGMSWIABAFvQmIABAFNUmIABAGfWlsABAOm","QlkABwBNRWIABwF+R2IABwGMSWIABwGXUWIABwGmR2IABwGMQmIABwFvPGIABwFNUWIABwGmR2IABwGMQmIABwFvPFkABwBNS2IABwF+R2IABwGMSWIABwGXTGIABwGmTWIABwGMQmIABwFvPGIABwFNSmIABwGfUVsABwOm"],"s":["O1kABABvOlsABAOXO1kABACkPVsABAOMOlkABAB+OlsABAOfPVsABAKfOlsABAJNPVsABAKMO1sABAKmO1kABABePVsABAOMO1sABAKM","OlkABwBNOWIABwF+OGIABwGXOmIABwGkO1sABwOfOlkABwBeO1kABwCMOmIABwGfPVsABwOmOVkABwBeOVkABwBvPFkABwCMOWIABwGfO2IABwGkOWIABwGfOlsABwOMOlkABwBNOGIABwFvOGIABwF+OVsABwOXOlsABwKM","O1kACgBNOWIACgFeN2IACgF+PVkACgCMOWIACgGfOmIACgGkPVsACgOXO1kACgBeN2IACgFvOmIACgGMOGIACgGXOWIACgGkO1sACgKfO1kACgBeOWIACgF+O2IACgGMOVkACgCXOWIACgGkPFsACgOfOVkACgBNOGIACgFvN2IACgF+O2IACgGMOVsACgOkO1sACgKM","OlkADQBNN2IADQFeOGIADQFvOmIADQF+PGIADQGMO1kADQCfOVkADQCkPWIADQGmOmIADQGkOmIADQGfPVsADQKMO1kADQBeOGIADQFvOGIADQF+PVkADQCMO2IADQGXO1kADQCkPWIADQGmO2IADQGkOmIADQGfO2IADQGXO1sADQJ+O1kADQBvOWIADQF+PWIADQGMOlkADQCXO2IADQGfO2IADQGkPWIADQGmOmIADQGkOlkADQCXPGIADQGMPFkADQB+O1kADQBNOWIADQFeO1kADQB+O2IADQGMOmIADQGXPFkADQCkPlsADQOmO1sADQKM"]},"susanna":{"v":1,"h":["SVkABABNSWIABAFvTlkABACMU2IPBAGkWmIABAGmUmIABAGfTmIABAGMSWIABAFvSWIABAFNSVkABABvTmIABAGMUmIABAGfWmIABAGmSWIABAFvRmIPBAFeQmIABAFNUGIABAFvTlkABACMU2IPBAGkVGIABAGmWWIABAGfTmIABAGMSWIABAFvQmIABAFNUFkABABvTmIABAGMUlkABACfVGIABAGmUFkABABvRmIPBAFeQmIABAFNSWIABAFvVVkABACMU2IPBAGkVGIABAGmUmIABAGfVWIABAGMSWIABAFvQmIABAFNSVkABABvVWIABAGMUmIABAGfVGIABAGmSWIABAFvTGIPBAFeQmIABAFNSWIABAFvTlkABACMWmIPBAGkVGIABAGmUmIABAGfTmIABAGMUGIABAFvQmIABAFNSVkABABvTmIABAGMWVkABACfVFsABAOmQlkABABNTlkABACMWmIABAGmUlkABACfSVkABABvQmIABAFNUFkABABvTmIABAGMUmIABAGfVGIABAGmUGIABAFvRmIPBAFeQmIABAFNSWIABAFvVVkABACMU2IPBAGkVGIABAGmUmIABAGfVWIABAGMSWIABAFvQmIABAFNSVkABABvVWIABAGMUlkABACfVFsABAOm","QlkABwBNQmIABwFvR1kABwCMS2IPBwGkUWIABwGmSmIABwGfR2IABwGMQmIABwFvQmIABwFNQlkABwBvR2IABwGMSmIABwGfUWIABwGmQmIABwFvP2IPBwFePGIABwFNSGIABwFvR1kABwCMS2IPBwGkTGIABwGmUGIABwGfR2IABwGMQmIABwFvPGIABwFNSFkABwBvR2IABwGMSlkABwCfTGIABwGmSFkABwBvP2IPBwFePGIABwFNQmIABwFvTVkABwCMS2IPBwGkTGIABwGmSmIABwGfTWIABwGMQmIABwFvPGIABwFNQlkABwBvTWIABwGMSmIABwGfTGIABwGmQmIABwFvRWIPBwFePGIABwFNQmIABwFvR1kABwCMUWIPBwGkTGIABwGmSmIABwGfR2IABwGMSGIABwFvPGIABwFNQlkABwBvR2IABwGMUFkABwCfTFsABwOmPFkABwBNR1kABwCMUWIABwGmSlkABwCfQlkABwBvPGIABwFNSFkABwBvR2IABwGMSmIABwGfTGIABwGmSGIABwFvP2IPBwFePGIABwFNQmIABwFvTVkABwCMS2IPBwGkTGIABwGmSmIABwGfTWIABwGMQmIABwFvPGIABwFNQlkABwBvTWIABwGMSlkABwCfTFsABwOm"],"s":["OlkPBABeO1kABACMOWIPBAGkPFsABAOfOlkABABvOWIPBAGXPFsABAOmOFkABABNOFkPBAB+OWIABAGfPVsPBAOkOlkABABvPVsPBAOXO1kABABNOWIPBAF+OGIABAGfPFsPBAOkOVkPBABePWIABAGMPFsPBAOkPFkABABvOlsPBAOXOFkPBACkPVsABAOMOlsABAJNO1sABAKMPFkABABvOVsPBAOXOlkPBACkO1sABAOMPFkPBAB+OFsABAOfO1sABAKfO1sABAJNO1sABAKMO1sABAKmOVkPBABeOlsABAOMPFsABAKM","OlkABwBNOGIPBwF+OmIPBwGXOmIPBwGkPFsABwOfOlkPBwBePFkABwCMOmIABwGfPFsABwKmO1kPBwBeOFkABwBvPFkABwCMOmIABwGfOWIPBwGkOWIABwGfO1sABwOMO1kABwBNN2IABwFvOWIPBwF+PVsPBwKXOlkABwBNOWIPBwF+OWIPBwGXOmIPBwGkPFsABwOfO1kPBwBePVkABwCMOWIABwGfPVsABwOmO1kPBwBeOGIABwFvOmIABwGMOWIABwGfOWIPBwGkOWIABwGfPFsABwOMOVkABwBNOGIABwFvOGIPBwF+PFsPBwOXOVkABwBNN2IABwFvOGIPBwF+OmIPBwGXPWIABwGmO1sPBwOXOVkPBwBeOFkPBwB+O2IABwGMOGIABwGfPVsPBwKkOlkABwBvOWIPBwF+OmIPBwGXOVkABwCfOmIPBwGkO2IABwGfO1sABwKMOVkABwBNN1kPBwB+OVsPBwOXO1sABwKM","OVkACgBNOWIACgFvN2IPCgF+PGIACgGMOWIPCgGkPmIACgGmPVsACgKfO1kPCgBeOWIPCgF+PGIACgGMOmIPCgGXPWIACgGmO1sPCgKkOVkACgBkOWIACgFvO2IACgGaO2IACgGlPFsACgOmPFsACgKMO1kACgBNNmIPCgFeOGIPCgF+PFkACgCMPFsACgOfOlkPCgBeOWIPCgF+O2IACgGMOmIPCgGXOWIPCgGkO1sACgOfO1kACgBvPWIACgGMOmIPCgGXOWIACgGfPVsACgOmOlkACgBNN1kACgBvN2IACgGDOmIACgGMOWIACgGlPGIACgGmPFsACgKfO1kPCgBeN2IACgFvOGIPCgGXO1sPCgOkOlkPCgBeOmIPCgF+PWIACgGMOmIPCgGXOWIPCgGkPFsACgOfPFkACgBvPFkACgCMOmIPCgGXOGIACgGfPFsACgOmO1kACgBNOGIACgFvOFkACgCDO2IACgGMOWIACgGlPWIACgGmPFsACgOfO1kPCgBeOGIACgFvOWIPCgGXO1sPCgOkO1sACgKM","O1kADQBvO2IPDQF+PGIADQGMO2IPDQGXO1kADQCfOWIPDQGkPWIADQGmOlkPDQCkOVkPDQCXPGIADQGMPVsPDQJ+PVkPDQB+PFkADQCMOmIPDQGXO1kADQCfO2IPDQGkP2IADQGmOlkPDQCkO2IADQGfPFkADQCMOGIPDQF+O2IADQFvPFkADQBNOWIPDQFeOlkPDQB+PGIADQGMO2IPDQGXO1kPDQCkPWIADQGmO2IPDQGkO2IADQGfPFsPDQOXPFkPDQBeOWIADQFvOWIPDQF+O2IADQGMOmIPDQGXO2IADQGfPVsPDQOkOlkADQBNOGIPDQFeOlkPDQB+PWIADQGMO1kPDQCXOlkPDQCkPmIADQGmOWIPDQGkPFkADQCfPVsPDQOXO1kPDQBeOmIADQFvPVkADQCMOmIPDQGXOlkADQCfPFkADQCmPGIPDQGkO2IADQGfO2IPDQGXPVsADQOMOlkPDQBeOGIADQFvOWIPDQF+PGIADQGMO2IPDQGXOmIADQGfPGIPDQGkPmIADQGmPFkADQCfPGIPDQGXPGIADQGMPWIPDQF+PFkADQBNN2IPDQFeOGIADQFvO2IPDQF+PWIADQGMO1kADQCfPGIPDQGkPVsADQOmPFkPDQBeOmIADQFvO2IPDQF+PFkADQCMOWIPDQGXOmIADQGfO2IPDQGkPlkADQCmOVkADQCfOlkPDQCXPGIADQGMPVsPDQJ+O1kADQBvOmIPDQF+PmIADQGMOmIPDQGXOmIADQGfOmIPDQGkPWIADQGmOVkPDQCkPFkPDQCXPWIADQGMO2IPDQF+PWIADQFvO1kADQBNOmIPDQFeOGIADQFvOWIPDQF+PGIADQGMO1kADQCfOmIPDQGkPmIADQGmPGIPDQGkOmIADQGfPVsADQKMPVkADQBvO2IPDQF+PmIADQGMOVkPDQCXOmIADQGfOmIPDQGkPlsADQOmPlsADQKM"]}});
+const modesWorkshop67=[
+ {id:'ionien',title:'Do ionien',home:0,color:4,base:[0,2,4,5,7,9,11],ch:[48,55,60,64,71],phrase:[60,64,67,65,64,62,60],explain:'C’est la gamme de Do majeur. Termine sur do : c’est la note qui donne l’impression de rentrer à la maison.'},
+ {id:'dorien',title:'Ré dorien',home:2,color:11,base:[2,4,5,7,9,11,0],ch:[50,57,60,65],phrase:[62,65,69,71,69,65,62],explain:'Même touches blanches que Do majeur, mais ré est le point d’appui. Le si naturel, sa sixte, donne cette couleur au-dessus de Ré mineur 7.'},
+ {id:'mixolydien',title:'Sol mixolydien',home:7,color:5,base:[7,9,11,0,2,4,5],ch:[43,55,59,65],phrase:[55,59,62,65,62,59,55],explain:'Encore les mêmes touches blanches, mais sol est le point d’appui. Le fa naturel, sa septième mineure, donne la couleur de Sol 7.'},
+ {id:'aeolien',title:'Ré éolien',home:2,color:10,base:[2,4,5,7,9,10,0],ch:[50,57,60,65],phrase:[62,65,69,70,69,65,62],explain:'Garde ré comme point d’appui. La seule différence avec le dorien est le si bémol à la place du si naturel. Écoute les deux avec le même accompagnement.'}
+];
+let activeMode67='ionien', workshopBus67=null, workshopTimer67=0;
+function workshopStop67(){
+ if(workshopTimer67){clearTimeout(workshopTimer67);workshopTimer67=0;}
+ if(workshopBus67){try{workshopBus67.disconnect();}catch{}workshopBus67=null;}
+ if($('modesListen67'))$('modesListen67').textContent='Écouter le mode';
+}
+function workshopResult67(text){
+ const feedback=$('modesFeedback67');if(feedback)feedback.textContent=text;
+}
+async function workshopAudio67(mode,single=null){
+ const isSingle=single!==null, btn=$('modesListen67');
+ try{
+  const c=await primeSound64();if(!$('modesWorkshop67')?.open||mode.id!==activeMode67)return;
+  if(!isSingle)workshopStop67();
+  if(!workshopBus67){workshopBus67=c.createGain();workshopBus67.gain.value=.78;workshopBus67.connect(masterGain);}
+  const gate={piano:workshopBus67},t=c.currentTime+.035;
+  if(isSingle){
+   const n=pc(single-mode.home)+60+mode.home;pianoTone(n,t,.33,.23,gate);
+   workshopResult67(single===mode.home?fr[single]+' : le point d’appui.':single===mode.color?fr[single]+' : la note de couleur.':fr[single]+' : une note de ce mode.');return;
+  }
+  btn.textContent='En écoute…';
+  let d=.52;
+  mode.ch.forEach((n,j)=>pianoTone(n,t+j*.013,2.1*d,.12,gate));
+  mode.ch.forEach((n,j)=>pianoTone(n,t+2.55*d+j*.015,2.3*d,.105,gate));
+  mode.phrase.forEach((n,j)=>pianoTone(n,t+(.4+j*.56)*d,j===mode.phrase.length-1?.69:.29,j===0||j===3?.24:.205,gate));
+  workshopTimer67=setTimeout(()=>{workshopTimer67=0;btn.textContent='Réécouter';},2850);
+ }catch(e){workshopResult67(e.message);}
+}
+function paintModes67(){
+ const mode=modesWorkshop67.find(x=>x.id===activeMode67);
+ $('modesTitle67').textContent=mode.title;
+ $('modesExplanation67').textContent=mode.explain;
+ const tabs=$('modesTabs67');for(const b of tabs.children)b.setAttribute('aria-pressed',String(b.value===mode.id));
+ const keys=$('modesNotes67'), nodes=mode.base.map(p=>{
+  const b=document.createElement('button');b.type='button';b.textContent=p===10?'Si♭':fr[p];b.dataset.degree=p===mode.home?'home':p===mode.color?'color':'none';
+  b.title=p===mode.home?'Point d’appui':p===mode.color?'Note de couleur':'Note du mode';
+  b.onclick=()=>void workshopAudio67(mode,p);return b;
+ });keys.replaceChildren(...nodes);
+ $('modesLegend67').textContent='Point d’appui : '+fr[mode.home]+'  ·  Note de couleur : '+(mode.color===10?'Si♭':fr[mode.color])+'.';
+ $('modesListen67').onclick=()=>void workshopAudio67(mode);
+}
+function initModes67(){
+ const css=document.createElement('style');css.textContent=`
+ #modesWorkshop67{width:min(540px,94vw);max-height:88dvh;overflow:auto;background:var(--panel,#fffdf8);color:var(--ink,#211);padding:14px;border:1px solid var(--line,#ddd);border-radius:14px}
+ #modesWorkshop67::backdrop{background:#12141cb0}#modesWorkshop67 h2,#modesWorkshop67 h3{margin:0}#modesWorkshop67 p{margin:5px 0 8px}#modesWorkshop67 .row{gap:5px;flex-wrap:wrap}
+ #modesTabs67 button[aria-pressed=true],#modesNotes67 button[data-degree=home]{background:#325b48;color:#fff;border-color:#446c55}
+ #modesNotes67 button[data-degree=color]{background:#f2ce90;color:#3e2d17;border-color:#a57740}
+ #modesNotes67 button{min-width:42px}
+ #modesWorkshop67 .modes-quiz67{border-top:1px solid var(--line,#ccc);padding-top:7px;margin-top:8px}
+ `;document.head.append(css);
+ const dlg=document.createElement('dialog');dlg.id='modesWorkshop67';dlg.setAttribute('aria-labelledby','modesHeading67');
+ dlg.innerHTML='<div class="row"><h2 id="modesHeading67">Atelier des modes</h2><button id="modesClose67" type="button">Fermer</button></div><p>Un mode, c’est une couleur autour d’une note de repos. Écoute d’abord les <strong>mêmes touches blanches</strong> autour de do, ré puis sol. Compare ensuite les deux ré : un seul si change.</p><div class="row" id="modesTabs67"></div><h3 id="modesTitle67"></h3><p id="modesExplanation67"></p><div class="row" id="modesNotes67" aria-label="Notes du mode à jouer"></div><p class="small" id="modesLegend67"></p><button id="modesListen67" type="button">Écouter le mode</button><div class="modes-quiz67"><strong>À toi : du Ré éolien au Ré dorien, quelle note changes-tu ?</strong><div class="row" id="modesQuiz67"><button type="button" value="fa">Fa</button><button type="button" value="si">Si♭ → si naturel</button><button type="button" value="do">Do</button></div></div><p id="modesFeedback67" role="status" class="small"></p>';
+ document.body.append(dlg);$('modesClose67').onclick=()=>{workshopStop67();dlg.close();};dlg.addEventListener('close',workshopStop67);
+ for(const m of modesWorkshop67){const b=document.createElement('button');b.type='button';b.value=m.id;b.textContent=m.title;b.onclick=()=>{workshopStop67();activeMode67=m.id;workshopResult67('');paintModes67();};$('modesTabs67').append(b);}
+ for(const b of $('modesQuiz67').children)b.onclick=()=>workshopResult67(b.value==='si'?'Oui : remonte si bémol d’un demi-ton, à si naturel. Ré reste ton point d’appui.':'Essaie de comparer les deux ré : fa et do sont présents dans les deux.');
+ const b=document.createElement('button');b.id='openModes67';b.type='button';b.textContent='Atelier des modes';b.title='Arrête le trio si nécessaire pour écouter les exemples';
+ b.onclick=()=>{if(running)stop();workshopStop67();workshopResult67('');paintModes67();if(!dlg.open)dlg.showModal();};
+ $('guideAdvice')?.after(b);
+ const shortcut=b.cloneNode(true);shortcut.id='quickModes67';shortcut.textContent='Écouter les modes';shortcut.onclick=b.onclick;$('modeGuide66')?.append(shortcut);
+}
+
 startupJazzCompanion();
 initJazzVocalControl();
+initModes67();
 initClub();
 // Keep non-performance settings out of the playing surface.
 {

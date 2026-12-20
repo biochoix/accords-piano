@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V76 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V77 — le trio qui s'adapte à toi</title>
 <style>
 #modeGuide66{border-left:3px solid #6b947d;background:#4b816419;padding:4px 8px;margin:3px 0 7px;border-radius:4px;font-size:clamp(11px,3vw,14px);line-height:1.26;color:var(--ink)}#modeGuide66[hidden]{display:none}#modeGuide66 p{margin:2px 0 0}
 
@@ -1732,9 +1732,9 @@ function pianoPlan71(chart){
  const flavor=profile60(chart),style=chart.style;
  if(style==='bossa')return {title:'Bossa · croches égales',tip:'Garde « 1 et 2 et 3 et 4 et » régulier. Pose un accord bref au changement, puis essaie le « et » de 2 à mi-temps.'};
  if(style==='ballad')return {title:'Ballade · laisse résonner',tip:'Pose un accord doux au changement et tiens-le. Ajoute une réponse seulement dans un silence du thème.'};
- if(flavor==='stomp')return {title:'Swing · repère 2 et 4',tip:'Écoute la caisse claire sur 2 et 4. Pose tes accords courts, puis laisse un espace avant de répondre au thème.'};
+ if(flavor==='stomp')return {title:'Swing · réponds à la caisse claire',tip:'Essaie un accord sec sur 2 ou 4, puis le « et » de 4 sur la mesure suivante. Laisse la mesure d’après respirer : la batterie garde le temps.'};
  if(flavor==='electric'||phaseLeadHint61(chart))return {title:'Swing · laisse la basse mener',tip:'Évite de doubler la basse à la main gauche. Place un accord léger au changement, puis un contretemps tardif si la phrase laisse un trou.'};
- return {title:'Swing · contretemps tardifs',tip:'Pose un accord à chaque changement pour commencer. Ensuite, essaie un « et » de 2 après le milieu du temps, sans remplir tous les espaces.'};
+ return {title:'Swing · une phrase sur quatre mesures',tip:'Fais une réponse courte sur 2, puis sur le « et » de 3 à la mesure suivante. Laisse un silence et retrouve le groupe sur 4. Le « et » est tardif, pas pile au milieu du temps.'};
 }
 function livePianoCue61(bar){
  const out=$('pianoRhythm61');if(!out)return;
@@ -1798,6 +1798,47 @@ function phraseComp62(bar,hits,guide){
   light:duet&&soundAt(x),power:x===reply?1.06:j===0?.97:.82}));
 }
 
+// Original comping phrases: position (eighth-slot), articulation, weight.
+// Four roles in a phrase: enter, answer, leave space, turn around.
+const swingShapes77=[
+ [[[2,'cut',1.08],[5,'tap',.83]],[[0,'hold',.96],[6,'cut',1.05]],[[3,'cut',1.04],[6,'tap',.81]],[[2,'hold',1.03]]],
+ [[[1,'tap',.83],[6,'cut',1.09]],[[3,'cut',1.05],[5,'tap',.81]],[[5,'hold',1.08]],[[2,'cut',1.04],[7,'tap',.81]]],
+ [[],[[6,'tap',.87]],[[3,'tap',.86]],[]],
+ [[[2,'cut',1.04],[7,'tap',1.03]],[[3,'cut',.89],[6,'hold',1.08]],[[6,'cut',1.10]],[[1,'tap',.83],[5,'cut',1.03],[7,'tap',.85]]]
+];
+function swingComp77(bar,guide){
+ const c=bar.chart,b=bar.beats,d=bar.d,ch=c.g[bar.idx], ph=phaseKind(bar.round,c);
+ const measure=ch.measure-1,whole=measure%4,section=Math.floor(measure/4),offset=b===2?ch.part*2:0;
+ let key=(Math.imul(measure-whole+3,0x9e3779b1)^Math.imul(bar.round+17,0x85ebca6b)^sessionId);
+ for(const x of (c.t?.id||''))key=Math.imul(key^x.charCodeAt(0),16777619);
+ key^=key>>>16;key=Math.imul(key,0x45d9f3b);key^=key>>>16;
+ const family=(key>>>0)%4, bank=swingShapes77[whole];
+ let pattern=bank[(family+(whole===3?section%3:0))%bank.length];
+ if(ph==='band'&&whole===2&&family===0)pattern=[[5,'tap',.88]];
+ if(c.bpm>=150&&pattern.length>1&&whole===1)pattern=pattern.slice(-1);
+ if(c.sung56&&pattern.length>1&&whole!==3)pattern=[pattern.find(n=>n[0]===2||n[0]===6)||pattern.at(-1)];
+ if(bar.idx===phaseSpan(c,bar.round).end-1&&ph==='return')pattern=whole===2?[[6,'hold',.95]]:[[2,'cut',.92],[6,'hold',1.05]];
+ const u=upbeat61('swing',c.bpm), slotTime=x=>Math.floor(x/2)+(x%2?u:0);
+ let local=pattern.filter(x=>slotTime(x[0])>=offset&&slotTime(x[0])<offset+b);
+ // Give a two-beat harmony its own cue without filling the open third measure.
+ if(b===2&&!local.length&&whole!==2&&!c.sung56){
+   const other=c.g[bar.idx+(offset?-1:1)];
+   const moves=other&&other.measure===ch.measure&&(other.root!==ch.root||other.q!==ch.q);
+   if(moves&&!pattern.some(x=>Math.abs(slotTime(x[0])-2)<.42)){
+      const late=(family+whole)%3;
+      local=[[offset*2+[0,1,2][late],'tap',.81]];
+   }
+ }
+ const soundsAt=x=>guide.some(e=>x*d>=e.local-.028&&x*d<e.local+e.len+.035);
+ const closeAt=x=>guide.some(e=>Math.abs(e.local-x*d)<.13);
+ return local.map(([slot,touch,power])=>{
+   const a=slotTime(slot)-offset,occupied=soundsAt(a),close=closeAt(a);
+   const answer=!!guide.length&&!occupied&&guide.some(e=>e.local+e.len<=a*d&&a*d-e.local-e.len<.65);
+   return {a,close,reply:answer,light:occupied||c.sung56,touch,
+     lateMs:touch==='hold'?12:slot%2?7:15,power:power*(c.sung56?.83:1)};
+ });
+}
+
 function clubArrangement(ch,bar){
  const b=bar.beats, m=ch.measure-1, ph=phaseKind(bar.round,bar.chart), final=ph==='return',
    style=bar.chart.style, head=ph==='theme',second=head&&bar.round>1;
@@ -1824,7 +1865,7 @@ function clubArrangement(ch,bar){
  hits=snapComp61(hits,bar.chart);
  if(style==='ballad'&&head&&b===4&&!final)hits=hits.filter(a=>a===0||!odd);
  const guide=prepareStudioArrangement(bar.chart).rounds[bar.round]?.byCell[bar.idx]||[];
- const gaps=phraseComp62(bar,hits,guide);
+ const gaps=style==='swing'&&liveFeel62()&&(b===2||b===4)?swingComp77(bar,guide):phraseComp62(bar,hits,guide);
  return {hits:gaps,last,phrase,second,sparse:style==='swing'&&head&&!second&&b===4&&(m%8)<4,
    dynamics:ph==='you'?.83:final?1.08:head&&!second?.84:.99,final,head};
 }
@@ -1834,11 +1875,13 @@ function pianoCompBar(ch,bar,gate){
  for(let [i,item] of arr.hits.entries()){
   const a=typeof item==='number'?item:item.a, close=!!(item.close||item.light);
   // Timing follows the section. Small delay is only applied to the pianist, never to the chord clock.
-  const dur=Math.min((style==='ballad'?(item.reply?1.34:2.15):style==='bossa'?.39:item.reply?.53:arr.final?.66:.51)*d,(b-a)*d),at=bar.start+a*d;
+  const delay=(item.lateMs||0)/1000,at=bar.start+a*d+delay;
+  const touch=item.touch==='cut'?.28:item.touch==='hold'?.88:item.touch==='tap'?.43:null;
+  const dur=Math.min((touch??(style==='ballad'?(item.reply?1.34:2.15):style==='bossa'?.39:item.reply?.53:arr.final?.66:.51))*d,Math.max(.045,(b-a)*d-(touch==null?0:delay+.012)));
   const voicing=(close&&notes.length>3&&!arr.final)?notes.slice(0,3):notes;
   const flavor=profile60(bar.chart), open=flavor==='velvet'&&i===0&&!close, shell=(flavor==='pedal'||flavor==='electric')&&close;
   const notesNow=shell?voicing.slice(-2):(open||item.stack)&&voicing.length>=3?[voicing[0]-12,...voicing.slice(1)]:voicing;
-  const strength=(close?.66:1)*(item.power??(i===0?1:.87))*arr.dynamics;
+  const strength=(close?(item.touch?.79:.66):1)*(item.power??(i===0?1:.87))*arr.dynamics;
   for(let [j,n] of notesNow.entries()){
    const hand=j*(open?.041:item.stack?.019:.005+((ch.measure+j)%3)*.002),vel=(.155+(j===notesNow.length-1?.030:0)+Math.random()*.019)*strength;
    pianoTone(n,at+hand,Math.max(.045,dur*(shell?.72:1)-hand),vel,gate);

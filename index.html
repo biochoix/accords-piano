@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V91 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V92 — le trio qui s'adapte à toi</title>
 <style>
 #modeGuide66{border-left:3px solid #6b947d;background:#4b816419;padding:4px 8px;margin:3px 0 7px;border-radius:4px;font-size:clamp(11px,3vw,14px);line-height:1.26;color:var(--ink)}#modeGuide66[hidden]{display:none}#modeGuide66 p{margin:2px 0 0}
 
@@ -1973,7 +1973,7 @@ function refreshGuide(status){if(status)sampleStatus=status;if(!$('guideStyle'))
  slider.setAttribute('aria-label',running?'Tempo du morceau':'Filtrer par BPM');slider.setAttribute('aria-valuetext',label);
  $('tempoAny89').hidden=running;$('tempoAny89').setAttribute('aria-pressed',String(preferredTempo===null));
  $('guideNear58').textContent=preferredTempo===null?'Voir le répertoire':'Voir les morceaux proches';}refreshTempo58();document.querySelectorAll('.tempo-presets button').forEach(b=>b.classList.toggle('active',+b.dataset.bpm===preferredTempo));}$('guideInstrument').textContent=silent?'Sans accompagnement':running&&activeBar&&!activeBar.count?(voiceLabels[phaseVoice(activeBar)]||phaseVoice(activeBar))+' · contrebasse · batterie · chorus '+activeBar.round+'/'+phaseTotal(activeBar.chart):voiceLabels[guided?guideVoice(sty,guideStep):$('soloVoice').value]+' · contrebasse · batterie';$('guideAdvice').textContent=silent?'Joue l’accord indiqué à ton rythme. Relâche les touches, puis joue le suivant.':coachingCopy61(running&&activeBar?activeBar.chart:{t:activeTune,style:sty,bpm:+$('bpm').value},l);$('guideLevel').textContent='Niveau '+l+' / 10 · '+levels[l-1][0];$('guideLevelInfo').textContent=levels[l-1][1];$('guideLevelPick').value=l;$('guideAuto').checked=$('adaptive').checked;$('guideProgress').style.width=(saved.unlocked*10)+'%';$('guideScore').textContent=(guideLastScore!==null?'Dernière grille : '+guideLastScore+' % · ':'')+saved.streak+'/3 réussites à 90 %';$('guideAudio').textContent=silent?'':sampleStatus;$('guidePlay').setAttribute('aria-pressed',String(!silent));$('guideSilent').setAttribute('aria-pressed',String(silent));$('guideVol').value=$('master').value;const nextButton=$('newGrid');nextButton.innerHTML=silent?'Accord suivant <kbd>↵</kbd>':'Morceau suivant <kbd>↵</kbd>';nextButton.title=silent?'Passer à l’accord suivant (Entrée)':'Passer au morceau suivant (Entrée)';if(!running){livePianoCue61(null);phaseDisplay();}}
-function setupGuided(){let shell=document.querySelector('.settings-shell'),parent=document.createElement('aside');parent.className='guided-shell';shell.before(parent);parent.append(shell);let card=document.createElement('section');card.className='panel guide-card';card.innerHTML=`<div class="eyebrow">TON PARCOURS ALÉATOIRE</div><div class="guide-mode"><button id="guidePlay" aria-pressed="true">Jouer avec le groupe</button><button id="guideSilent" aria-pressed="false">Accords seuls</button></div><div class="tempo-picker"><div class="range-row"><strong id="tempoPurpose70">Choix des morceaux</strong><b id="tempoChoiceLabel">Tous les tempos</b></div><input id="tempoChoice" type="range" min="39" max="200" step="1" value="39" aria-label="Filtrer par BPM" aria-valuetext="Tous les tempos" aria-describedby="guideTempoNotice58"><div class="tempo-presets"><button id="tempoAny89" type="button" aria-pressed="true">Tous les tempos</button><button data-bpm="50">50</button><button data-bpm="60">60</button><button data-bpm="70">70</button><button data-bpm="90">90</button><button data-bpm="120">120</button><button data-bpm="150">150</button></div><p id="guideTempoNotice58" class="small" style="margin:5px 0">Sans filtre, les morceaux sont tirés au hasard. Si tu choisis un BPM, le tirage privilégie les morceaux proches. Chacun démarre à son propre tempo ; le modifier pendant la lecture coupe le chant.</p><button id="guideNear58" type="button" class="small">Voir les morceaux proches</button><span id="tempoLive58" class="small" role="status"></span></div><div class="guide-meta"><h2 id="guideStyle">Swing</h2><span class="pill" id="guideTempo">80 BPM</span></div><p id="guidePiece"></p><label class="field music-control">Durée<select id="guideSongForm"><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><p class="small" id="songDuration" aria-live="polite"></p><p class="guide-instrument" id="guideInstrument"></p><p class="guide-sub" id="themeSource"></p><div class="eyebrow" style="margin-top:8px">CONSEIL RYTHMIQUE</div><p class="guide-tip" id="guideAdvice"></p><p class="guide-tip" id="coachAdvice" style="color:var(--ink)">Le bilan MIDI s’affiche à la fin du morceau.</p><div class="eyebrow" style="margin-top:8px">PROGRESSION</div><p id="guideLevel" style="color:var(--accent);font-weight:bold"></p><label class="field">Niveau de travail<select id="guideLevelPick"></select></label><label class="check"><input id="guideAuto" type="checkbox" checked> Progression automatique</label><p id="guideLevelInfo" style="display:block"></p><div class="guide-meter"><div id="guideProgress"></div></div><p id="guideScore" class="guide-sub"></p><label class="range-row">Volume du groupe<input id="guideVol" type="range" min="0" max="100" value="100" style="max-width:48%"></label><label class="check"><input id="guidePiano" type="checkbox"> Piano accompagnateur</label><label class="range-row">Volume piano<input id="guidePianoVol" type="range" min="0" max="100" value="35" style="max-width:48%"></label><section style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><strong>Coach jazz · toutes les 16 mesures</strong><p id="coach16Count" class="small" role="status">0 / 16 mesures</p><p id="coach16Advice" class="guide-tip" style="white-space:pre-wrap" aria-live="polite">Joue avec ton clavier MIDI pour recevoir un conseil.</p><p id="coach16Metrics" class="small"></p><p class="small">Coach local gratuit · aucune transmission de notes. Les indicateurs ne sont pas des notes artistiques.</p><details><summary>Mon historique et mes progrès</summary><p id="coach16History" class="small"></p><div id="coach16Recent"></div><div class="row"><button id="coach16Export" type="button">Copier l’historique pour ChatGPT</button><button id="coach16Clear" type="button">Effacer l’historique</button></div></details></section><details style="margin-top:8px"><summary>Coach ChatGPT · bilan MIDI</summary><p class="small">Les notes de ta séance restent dans ce navigateur. Copie le bilan puis colle-le dans ChatGPT pour obtenir des conseils personnalisés.</p><div class="row"><button id="jazzReportCopy" type="button" disabled>Copier le bilan</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ouvrir ChatGPT</a></div><p class="small" id="jazzReportStatus" role="status">Connecte ton clavier MIDI et joue.</p></details><p class="guide-sub" id="guideAudio"></p><p class="guide-sub" style="font-size:9px"><a style="color:inherit" href="credits-sons.txt" target="_blank" rel="noopener">Crédits banques acoustiques</a> · <a style="color:inherit" href="https://abcnotation.com/" target="_blank" rel="noopener">Mélodies traditionnelles</a> · <a style="color:inherit" href="https://freedjazz.org/" target="_blank" rel="noopener">Standards anciens : Freed Jazz</a></p><p class="guide-sub">Entrée ↵ : passer à la grille suivante. Le niveau augmente après trois grilles à 90 %. Tu peux désactiver la progression ou revenir à un niveau précédent.</p>`;parent.prepend(card);for(let i=1;i<=10;i++)$('guideLevelPick').add(new Option(i+' · '+levels[i-1][0],i));$('guideLevelPick').onchange=()=>{if(running)return;let n=+$('guideLevelPick').value;$('level').value=n;saved.unlocked=n;saved.streak=0;store();chooseGrid();progress();};try{$('adaptive').checked=localStorage.getItem('jazzcompanion-auto-level')!=='0';}catch{}$('guideAuto').checked=$('adaptive').checked;function saveAutoLevel(){try{localStorage.setItem('jazzcompanion-auto-level',$('adaptive').checked?'1':'0')}catch{}}$('guideAuto').onchange=()=>{$('adaptive').checked=$('guideAuto').checked;saveAutoLevel();};$('adaptive').onchange=()=>{$('guideAuto').checked=$('adaptive').checked;saveAutoLevel();};let bottom=document.createElement('div');bottom.className='guide-bottom';bottom.innerHTML='<span class="small">Jazz Companion v91</span><button id="guideAdvanced">Réglages avancés</button>';parent.append(bottom);$('guideAdvanced').onclick=()=>{let open=parent.classList.toggle('advanced');$('guideAdvanced').textContent=open?'Retour au parcours':'Réglages avancés';if(!open){if(!running){guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=$('mode').value==='silent'?'silent':'time';$('mode').dispatchEvent(new Event('change'));}refreshGuide();}else if(!running)guided=false;};function mode(m){if(running)stop();guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=m;$('mode').dispatchEvent(new Event('change'));refreshGuide();} $('guidePlay').onclick=()=>mode('time');$('guideSilent').onclick=()=>mode('silent');$('guideSongForm').value=$('chorusCount').value=trioForm;$('guideSongForm').onchange=e=>setSongForm(e.target.value);$('chorusCount').onchange=e=>setSongForm(e.target.value);function setTempo(n,draw=false){
+function setupGuided(){let shell=document.querySelector('.settings-shell'),parent=document.createElement('aside');parent.className='guided-shell';shell.before(parent);parent.append(shell);let card=document.createElement('section');card.className='panel guide-card';card.innerHTML=`<div class="eyebrow">TON PARCOURS ALÉATOIRE</div><div class="guide-mode"><button id="guidePlay" aria-pressed="true">Jouer avec le groupe</button><button id="guideSilent" aria-pressed="false">Accords seuls</button></div><div class="tempo-picker"><div class="range-row"><strong id="tempoPurpose70">Choix des morceaux</strong><b id="tempoChoiceLabel">Tous les tempos</b></div><input id="tempoChoice" type="range" min="39" max="200" step="1" value="39" aria-label="Filtrer par BPM" aria-valuetext="Tous les tempos" aria-describedby="guideTempoNotice58"><div class="tempo-presets"><button id="tempoAny89" type="button" aria-pressed="true">Tous les tempos</button><button data-bpm="50">50</button><button data-bpm="60">60</button><button data-bpm="70">70</button><button data-bpm="90">90</button><button data-bpm="120">120</button><button data-bpm="150">150</button></div><p id="guideTempoNotice58" class="small" style="margin:5px 0">Sans filtre, les morceaux sont tirés au hasard. Si tu choisis un BPM, le tirage privilégie les morceaux proches. Chacun démarre à son propre tempo ; le modifier pendant la lecture coupe le chant.</p><button id="guideNear58" type="button" class="small">Voir les morceaux proches</button><span id="tempoLive58" class="small" role="status"></span></div><div class="guide-meta"><h2 id="guideStyle">Swing</h2><span class="pill" id="guideTempo">80 BPM</span></div><p id="guidePiece"></p><label class="field music-control">Durée<select id="guideSongForm"><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><p class="small" id="songDuration" aria-live="polite"></p><p class="guide-instrument" id="guideInstrument"></p><p class="guide-sub" id="themeSource"></p><div class="eyebrow" style="margin-top:8px">CONSEIL RYTHMIQUE</div><p class="guide-tip" id="guideAdvice"></p><p class="guide-tip" id="coachAdvice" style="color:var(--ink)">Le bilan MIDI s’affiche à la fin du morceau.</p><div class="eyebrow" style="margin-top:8px">PROGRESSION</div><p id="guideLevel" style="color:var(--accent);font-weight:bold"></p><label class="field">Niveau de travail<select id="guideLevelPick"></select></label><label class="check"><input id="guideAuto" type="checkbox" checked> Progression automatique</label><p id="guideLevelInfo" style="display:block"></p><div class="guide-meter"><div id="guideProgress"></div></div><p id="guideScore" class="guide-sub"></p><label class="range-row">Volume du groupe<input id="guideVol" type="range" min="0" max="100" value="100" style="max-width:48%"></label><label class="check"><input id="guidePiano" type="checkbox"> Piano accompagnateur</label><label class="range-row">Volume piano<input id="guidePianoVol" type="range" min="0" max="100" value="35" style="max-width:48%"></label><section style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><strong>Coach jazz · toutes les 16 mesures</strong><p id="coach16Count" class="small" role="status">0 / 16 mesures</p><p id="coach16Advice" class="guide-tip" style="white-space:pre-wrap" aria-live="polite">Joue avec ton clavier MIDI pour recevoir un conseil.</p><p id="coach16Metrics" class="small"></p><p class="small">Coach local gratuit · aucune transmission de notes. Les indicateurs ne sont pas des notes artistiques.</p><details><summary>Mon historique et mes progrès</summary><p id="coach16History" class="small"></p><div id="coach16Recent"></div><div class="row"><button id="coach16Export" type="button">Copier l’historique pour ChatGPT</button><button id="coach16Clear" type="button">Effacer l’historique</button></div></details></section><details style="margin-top:8px"><summary>Coach ChatGPT · bilan MIDI</summary><p class="small">Les notes de ta séance restent dans ce navigateur. Copie le bilan puis colle-le dans ChatGPT pour obtenir des conseils personnalisés.</p><div class="row"><button id="jazzReportCopy" type="button" disabled>Copier le bilan</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ouvrir ChatGPT</a></div><p class="small" id="jazzReportStatus" role="status">Connecte ton clavier MIDI et joue.</p></details><p class="guide-sub" id="guideAudio"></p><p class="guide-sub" style="font-size:9px"><a style="color:inherit" href="credits-sons.txt" target="_blank" rel="noopener">Crédits banques acoustiques</a> · <a style="color:inherit" href="https://abcnotation.com/" target="_blank" rel="noopener">Mélodies traditionnelles</a> · <a style="color:inherit" href="https://freedjazz.org/" target="_blank" rel="noopener">Standards anciens : Freed Jazz</a></p><p class="guide-sub">Entrée ↵ : passer à la grille suivante. Le niveau augmente après trois grilles à 90 %. Tu peux désactiver la progression ou revenir à un niveau précédent.</p>`;parent.prepend(card);for(let i=1;i<=10;i++)$('guideLevelPick').add(new Option(i+' · '+levels[i-1][0],i));$('guideLevelPick').onchange=()=>{if(running)return;let n=+$('guideLevelPick').value;$('level').value=n;saved.unlocked=n;saved.streak=0;store();chooseGrid();progress();};try{$('adaptive').checked=localStorage.getItem('jazzcompanion-auto-level')!=='0';}catch{}$('guideAuto').checked=$('adaptive').checked;function saveAutoLevel(){try{localStorage.setItem('jazzcompanion-auto-level',$('adaptive').checked?'1':'0')}catch{}}$('guideAuto').onchange=()=>{$('adaptive').checked=$('guideAuto').checked;saveAutoLevel();};$('adaptive').onchange=()=>{$('guideAuto').checked=$('adaptive').checked;saveAutoLevel();};let bottom=document.createElement('div');bottom.className='guide-bottom';bottom.innerHTML='<span class="small">Jazz Companion v92</span><button id="guideAdvanced">Réglages avancés</button>';parent.append(bottom);$('guideAdvanced').onclick=()=>{let open=parent.classList.toggle('advanced');$('guideAdvanced').textContent=open?'Retour au parcours':'Réglages avancés';if(!open){if(!running){guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=$('mode').value==='silent'?'silent':'time';$('mode').dispatchEvent(new Event('change'));}refreshGuide();}else if(!running)guided=false;};function mode(m){if(running)stop();guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=m;$('mode').dispatchEvent(new Event('change'));refreshGuide();} $('guidePlay').onclick=()=>mode('time');$('guideSilent').onclick=()=>mode('silent');$('guideSongForm').value=$('chorusCount').value=trioForm;$('guideSongForm').onchange=e=>setSongForm(e.target.value);$('chorusCount').onchange=e=>setSongForm(e.target.value);function setTempo(n,draw=false){
  if(running){liveTempo58(n);return;}
  preferredTempo=n===null||+n<40?null:clamp(+n,40,200);
  clearTimeout(window.warmTimer56);if(preferredTempo!==null)window.warmTimer56=setTimeout(()=>warm56(preferredTempo),350);
@@ -3622,11 +3622,31 @@ void audio(true).then(warmElectric60).catch(()=>{});
    ['Cocktail vert','M2 4h10l-1 9H3z M9 4l3-3 1 1-3 2z','#a8be69'],['Gobelet opale','M3 2h8l-2 5 1 6H4l1-6z','#c8c0d8']
  ];
  const svg87='http://www.w3.org/2000/svg';
+ // True SVG clipping in view-box coordinates, using the vessel interior rather than its stem or handle.
+ const bowls92=[
+  ['M2.8 5.2h8.4L10.3 12.5H3.7z',5.2,12.5],
+  ['M4.6 1.4h4.8V6q0 2.4-2.4 2.4T4.6 6z',1.45,8.35],
+  ['M3.55 3.35h6.9V7q0 2.4-3.45 2.5Q3.55 9.5 3.55 7z',3.35,9.5],
+  ['M4.55 1.45h4.9l-.54 11.1H5.1z',1.45,12.55],
+  ['M1.85 3.4h10.3L7 8.6z',3.4,8.6],
+  ['M2.55 3.4h6.9v9.1h-6.9z',3.4,12.5],
+  ['M3.6 8.25h6.8l-.85 4.3h-5.1z',8.25,12.55],
+  ['M5.5 2.4h3V5.3q3.7 2 3 4.45-.9 1.8-4.5 1.8-4 0-4.4-1.6-.7-1.95 2.9-4.65z',2.4,11.55],
+  ['M1.7 4.35h10.6Q11 7.7 7 8.5q-4-.8-5.3-4.15z',4.35,8.5],
+  ['M2.7 6.4h7.6l-.8 4.4-1 1.7H4.4z',6.4,12.5],
+  ['M2.7 4.4h8.6l-.85 8.1h-6.9z',4.4,12.5],
+  ['M3.6 2.35h6.8L8.47 7l.96 5.55H4.56L5.5 7z',2.35,12.55]
+ ];
+ let cupId92=0;
  function cupMarkup87(type,level){
-   const [title,path,color]=cups87[type];
-   const liquid=level===0?'':`<path class="jc87-liquid" d="${path}" fill="${color}" fill-rule="evenodd" style="clip-path:inset(${[100,70,53,35][level]}% 0 0)"/>`;
-   return `<title>${title}</title><path d="M0 0h14v14H0z" fill="transparent"/><path d="${path}" fill="#b9dae3" fill-opacity=".26" fill-rule="evenodd"/>${liquid}<path d="${path}" fill="none" stroke="#f2d4b0" stroke-width=".75" stroke-linejoin="round"/>`;
+   const [title,path,color]=cups87[type], [bowl,top,base]=bowls92[type], id='jc92-cup-'+(++cupId92);
+   const tint=['','#efae58','#f7a4b7','#b2e0bc','#d5edff','#ffbf6a','#dfabea','#ffbd76','#ffafc8','#a8cfeb','#cfe590','#f0daff'][type]||'#efa454';
+   const y=base-(base-top)*([0,.27,.54,.88][level]||0);
+   const liquid=level===0?'':`<clipPath id="${id}" clipPathUnits="userSpaceOnUse"><path d="${bowl}"/></clipPath><g class="jc87-liquid" clip-path="url(#${id})"><path d="M0 ${y}h14V14H0z" fill="${tint}"/><path d="M0 ${y+.55}h14V14H0z" fill="${color}" opacity=".71"/><path d="M0 ${y+.11}h14" fill="none" stroke="#fff1d2" stroke-opacity=".92" stroke-width=".58"/></g>`;
+   return `<title>${title}</title><path d="M0 0h14v14H0z" fill="transparent"/><path d="${path}" fill="#b9dae3" fill-opacity=".08" fill-rule="evenodd"/>${liquid}<path d="${path}" fill="none" stroke="#f2d4b0" stroke-opacity=".86" stroke-width=".68" stroke-linejoin="round"/>`;
  }
+ const pace92={first:12500,firstSpacing:1700,refill:15500,min:14500,max:23700,gap:6200,duration:3350,audienceFirst:22000,audienceSpacing:12500};
+ const waitSip92=()=>pace92.min+Math.random()*(pace92.max-pace92.min);
  function cupPoint87(seat,selector){
    const point=seat.querySelector(selector)?.getBoundingClientRect();
    return point&&{x:point.left+point.width/2,y:point.top+point.height/2};
@@ -3647,17 +3667,20 @@ void audio(true).then(warmElectric60).catch(()=>{});
  }
  function endSip87(w){
    if(!w.sip)return;
-   w.sip.anim.cancel();w.sip.seat.removeAttribute('data-sipping87');w.sip=null;
+   w.sip.anim.cancel();w.sip.arm?.cancel();w.sip.seat?.removeAttribute('data-sipping87');w.sip=null;
  }
  function drinkTick87(view){
    const room=view.back80,w=room.waiter82;
    if(w.sipTimer||!w.playing||!enabled()||document.hidden||view.scene.hidden||!room.room.clientWidth)return;
-   if(!room.seats.some(s=>s.dataset.guest80))return;
+   const crowd=[...room.room.querySelectorAll('.jc92-public-cup')];
+   if(!w.crowdStart)w.crowdStart=performance.now();
+   if(!crowd.length&&!room.seats.some(s=>s.dataset.guest80))return;
    w.sipTimer=setTimeout(()=>{
      w.sipTimer=0;
      if(!w.playing||!enabled()||document.hidden||view.scene.hidden||!room.room.clientWidth)return;
-     const now=performance.now();
-     const seat=room.seats.find(s=>!s.hasAttribute('data-pending80')&&s!==w.sip?.seat&&s.dataset.guest80&&w.drinks.get(s.dataset.guest80)?.level>0&&w.drinks.get(s.dataset.guest80).next<=now);
+     const now=performance.now(), ready=now>=w.sipQuietUntil;
+     const seat=ready&&room.seats.find(s=>!s.hasAttribute('data-pending80')&&s!==w.sip?.seat&&s.dataset.guest80&&w.drinks.get(s.dataset.guest80)?.level>0&&w.drinks.get(s.dataset.guest80).next<=now);
+     if(ready&&!seat&&!w.sip){const glass=crowd.find(g=>Number(g.dataset.level87)>0&&now>=(Number(g.dataset.next92)||w.crowdStart+pace92.audienceFirst+Number(g.dataset.idx92)*pace92.audienceSpacing));if(glass)crowdSip92(w,glass);}
      if(seat&&!w.sip){
        const lead=seat.dataset.guest80,drink=w.drinks.get(lead),glass=seat.querySelector('.jc82-table-glass');
        const p=cupPoint87(seat,'.jc87-table-point'),m=cupPoint87(seat,'.jc87-mouth');
@@ -3665,12 +3688,12 @@ void audio(true).then(warmElectric60).catch(()=>{});
          const dx=m.x-p.x+2,dy=m.y-p.y+5;
          const pose=(x,y,r)=>`translate(calc(-50% + ${x}px),calc(-100% + ${y}px)) rotate(${r}deg)`;
          const frames=[{transform:pose(0,0,0)},{transform:pose(dx*.36,dy*.43,-6),offset:.2},{transform:pose(dx,dy,-30),offset:.40},{transform:pose(dx,dy,-39),offset:.65},{transform:pose(0,0,0)}];
-         seat.dataset.sipping87='';const anim=glass.animate(frames,{duration:2360,easing:'ease-in-out',fill:'both'});
+         seat.dataset.sipping87='';const anim=glass.animate(frames,{duration:pace92.duration,easing:'ease-in-out',fill:'both'});
          w.sip={seat,anim};
          anim.onfinish=()=>{
            endSip87(w);
            if(seat.dataset.guest80===lead){
-             drink.level--;drink.next=performance.now()+2950;paintCup87(glass,drink);
+             drink.level--;w.sipQuietUntil=performance.now()+pace92.gap;drink.next=performance.now()+waitSip92();paintCup87(glass,drink);
              serviceCue82(view,w.playing,true);
            }
          };
@@ -3692,7 +3715,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
     '<g class="jc82-tray-arm"><path d="M34 25q3 10 11 8l5-3" stroke="#e1cfad" stroke-width="4.3" stroke-linecap="round" fill="none"/><circle cx="50" cy="30" r="2" fill="#bd846e"/><path d="M42 28h20l-3 2H45z" fill="#b68e64"/><g class="jc82-glass"><path d="M49 19h8l-1 8h-6z" fill="#a66440" stroke="#e7bc87" stroke-width="1"/><path d="M50 23h6" stroke="#ecc47c" stroke-width="1.2"/></g></g></svg>';
    el.querySelector('svg').style.transform='scaleX(-1)';
    room.append(el);
-   return {el,timer:0,stamp:0,animation:null,seat:null,flight:null,glassMotion:null,turn:null,seq:0,playing:false,next:0,drinks:new Map(),cupSerial:0,sip:null,sipTimer:0};
+   return {el,timer:0,stamp:0,animation:null,seat:null,flight:null,glassMotion:null,turn:null,seq:0,playing:false,next:0,drinks:new Map(),cupSerial:0,sip:null,sipTimer:0,sipQuietUntil:0,crowdStart:0};
  }
  function clearWaiter82(view){
    const w=view?.back80?.waiter82;if(!w)return;
@@ -3775,11 +3798,11 @@ void audio(true).then(warmElectric60).catch(()=>{});
          const left=carrier.left-hall.left,top=carrier.top-hall.top;
          Object.assign(glass.style,{width:width+'px',height:height+'px',left:left+'px',top:top+'px'});
          room.room.append(glass);w.flight=glass;w.el.dataset.empty82='';
-         const dx=x-hall.left-left-4.5,dy=y-hall.top-top-9;
-         w.glassMotion=play(glass,[{transform:'translate(0,0)'},{transform:'translate('+dx*.58+'px,'+(dy*.46-1.6)+'px)',offset:.58},{transform:'translate('+dx+'px,'+dy+'px)',width:'9px',height:'9px'}],525,a=>{
+         const dx=x-hall.left-left-5.5,dy=y-hall.top-top-11;
+         w.glassMotion=play(glass,[{transform:'translate(0,0)'},{transform:'translate('+dx*.58+'px,'+(dy*.46-1.6)+'px)',offset:.58},{transform:'translate('+dx+'px,'+dy+'px)',width:'11px',height:'11px'}],525,a=>{
            if(canServe()){
-             fresh.next=performance.now()+3000;w.drinks.set(lead,fresh);w.cupSerial++;
-             positionCup87(seat,glass,x,y);glass.style.width=glass.style.height='9px';
+             fresh.next=performance.now()+pace92.refill;w.drinks.set(lead,fresh);w.cupSerial++;
+             positionCup87(seat,glass,x,y);glass.style.width=glass.style.height='11px';
              glass.dataset.landed82='';seat.querySelector('.jc82-table-glass')?.remove();seat.append(glass);
            }else{glass.remove();w.el.removeAttribute('data-empty82');}
            a.cancel();w.glassMotion=null;w.flight=null;
@@ -3799,6 +3822,20 @@ void audio(true).then(warmElectric60).catch(()=>{});
   ['buveuse','#636f4b','#8f5a41','#252228',1.12,1.02,'sip','cap','#e4bc90'],
   ['fumeuse','#704b3f','#d49374','#573739',.80,.87,'smoke','bob','#d6a86f']
  ];
+ function crowdSip92(w,glass){
+   const arm=glass.closest('.jc88-audience').querySelector('.jc88-sip .jc88-arm');
+   if(!arm||!glass.animate)return;
+   const near=glass.dataset.idx92==='0', dx=near?19:-5;
+   const f=(tx,ty,r)=>`translate(${tx}px,${ty}px) rotate(${r}deg)`;
+   const frames=[{transform:f(0,0,0)},{transform:f(dx*.24,-6,0),offset:.18},{transform:f(dx,-17,-26),offset:.41},{transform:f(dx,-17,-36),offset:.65},{transform:f(0,0,0)}];
+   const aa=[{transform:'none'},{transform:f(near?-11:1,3,20),offset:.18},{transform:f(-4,-9,-17),offset:.41},{transform:f(-4,-9,-17),offset:.65},{transform:'none'}];
+   const anim=glass.animate(frames,{duration:pace92.duration,easing:'ease-in-out',fill:'both'});
+   w.sip={anim,arm:arm.animate(aa,{duration:pace92.duration,easing:'ease-in-out',fill:'both'})};
+   anim.onfinish=()=>{
+     endSip87(w);paintCup87(glass,{type:Number(glass.dataset.cup87),level:Number(glass.dataset.level87)-1});
+     w.sipQuietUntil=performance.now()+pace92.gap;glass.dataset.next92=String(performance.now()+waitSip92()+9000);
+   };
+ }
  function audience88(side){
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
    svg.classList.add('jc88-audience','jc88-'+side);
@@ -3812,12 +3849,15 @@ void audio(true).then(warmElectric60).catch(()=>{});
       bob:'<path d="M-9 22q-5-17 6-17 12-1 12 16l-2 4-2-6 0-5q-6 1-10-2l-1 10z" fill="'+hair+'"/>',
       band:'<path d="M-9 13Q-7 3 0 4q8-2 9 10l-6-4-10 5z" fill="'+hair+'"/><path d="M-8 12q8-3 16-1l-1-2q-10-2-15 2" fill="'+accent+'"/><path d="M7 10q5-7 1-7-3 2-3 7" fill="'+accent+'"/>'
      };
-     const glass=act==='sip'?'<g class="jc88-held"><path d="M10 26h6l-1.1 5h-3.8z" fill="#ca823e" stroke="#f3ce9c" stroke-width=".6"/><path d="M11 28h4" stroke="#ffe0a2" stroke-width=".45"/></g>':'';
+     const glass='';
      const smoke=act==='smoke'?'<path d="m6 19 5-.9" stroke="#f2dcbc" stroke-width="1"/><circle cx="11" cy="18.1" r=".7" fill="#f58951"/><path class="jc88-smoke-trail" d="M11 18c7-4-5-7 1-11 3-2 3-4 0-6" fill="none" stroke="#e1cbc5" stroke-width=".85"/>':'';
      return '<g transform="translate('+x+' 0)"><g transform="translate(0 '+dx+') scale('+sx+' '+sy+')"><ellipse cx="-2" cy="35" rx="13" ry="9" fill="#30202a" stroke="#81543e" stroke-width=".85"/><g class="jc88-guest jc88-'+act+'" style="--j88-delay:-'+(i*1.72+.35)+'s;--j88-duration:'+(7+i*.59)+'s"><path d="M-13 37q1-12 10-13 11-2 15 12l-1 5h-24z" fill="'+cloth+'" stroke="#ab8b7099" stroke-width=".6"/><path d="m-4 25 3 7 4-7m-2 7 2 7" fill="none" stroke="'+accent+'" stroke-width=".7"/><g class="jc88-head"><path d="M-8 14q0-8 8-7 7 0 7 8l2 2-2 2q-1 6-7 6-7 0-8-7z" fill="'+tone+'"/>'+hats[hat]+'<path d="M3 16h1.7m0 4h1.7" fill="none" stroke="#382832" stroke-width=".7" stroke-linecap="round"/>'+smoke+'</g><g class="jc88-arm"><path d="M-7 31q7 6 16-1" fill="none" stroke="'+cloth+'" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="29" r="2" fill="'+tone+'"/>'+glass+'</g></g></g></g>';
    }
    const cast=left?[public88[0],public88[1],public88[2]]:[public88[3],public88[4],public88[5]];
    svg.innerHTML='<ellipse cx="57" cy="45" rx="53" ry="3" fill="#160d16" opacity=".8"/>'+person(28,left?2:7,cast[0],left?1:4)+person(59,left?2:0,cast[1],left?2:5)+person(89,left?8:9,cast[2],left?3:6)+'<path d="M41 40h36m-7 1-2 7m-20-7 2 7" stroke="#815344" stroke-width="2"/><ellipse cx="58" cy="39" rx="23" ry="3.1" fill="#5a3431" stroke="#aa7850" stroke-width=".7"/><path d="M56 39h4v-5h-4z" fill="#986248"/><path class="jc88-flame" d="M58 34q-3-.8 0-4 2 3 0 4" fill="#f4cc86"/>';
+   const idx=left?0:1, cup=document.createElementNS(svg87,'svg');
+   cup.setAttribute('x',left?'69':'62');cup.setAttribute('y','29');cup.setAttribute('width','11');cup.setAttribute('height','11');cup.setAttribute('viewBox','0 0 14 14');cup.classList.add('jc92-public-cup');cup.dataset.idx92=String(idx);
+   paintCup87(cup,{type:left?5:3,level:3});svg.append(cup);
    return svg;
  }
  function crowdCue88(view,playing,soloChanged){
@@ -3862,7 +3902,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
    seat.innerHTML=cameo80(lead,n);w.cast.set(lead,seat);
    const drinks=w.waiter82.drinks;
    if(!drinks.has(lead))drinks.set(lead,{type:(w.waiter82.cupSerial++)%cups87.length,level:3,next:0});
-   const drink=drinks.get(lead);drink.next=performance.now()+3450;renderCup87(seat,drink);
+   const drink=drinks.get(lead);drink.next=Math.max(drink.next,performance.now()+pace92.first+n*pace92.firstSpacing+Math.random()*1800);renderCup87(seat,drink);
    return seat;
  }
  function clearBackWalk80(view){
@@ -3979,7 +4019,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
  .jc88-smoke-trail{opacity:.42}
  [data-motion="on"] [data-playing88] .jc88-head{animation:jc88-nod var(--j88-duration) var(--j88-delay) ease-in-out infinite}
  [data-motion="on"] [data-playing88] .jc88-lean{animation:jc88-shift var(--j88-duration) var(--j88-delay) ease-in-out infinite}
- [data-motion="on"] [data-playing88] .jc88-sip .jc88-arm{animation:jc88-sip var(--j88-duration) var(--j88-delay) ease-in-out infinite}
+ .jc92-public-cup{transform-box:fill-box;transform-origin:center;overflow:visible}
  [data-motion="on"] [data-playing88] .jc88-smoke-trail{animation:jc88-smoke 4.7s var(--j88-delay) ease-out infinite}
  [data-motion="on"] [data-playing88] .jc88-flame{animation:jc88-flame 2.4s ease-in-out alternate infinite}
  [data-motion="on"] [data-applause88] :is(.jc88-nod,.jc88-lean) .jc88-arm{animation:jc88-cheer .37s .17s ease-in-out 3}
@@ -4015,8 +4055,8 @@ void audio(true).then(warmElectric60).catch(()=>{});
  @media(max-width:500px){.jc82-waiter{height:38px;width:38px}}
 
  .jc87-sip-arm{transform-box:view-box;transform-origin:37px 39px}
- .jc80-seat[data-sipping87] .jc87-sip-arm{animation:jc87-sip-arm 2.36s ease-in-out both}
- .jc82-table-glass[data-landed82]{width:9px;height:9px;transform-origin:center}
+ .jc80-seat[data-sipping87] .jc87-sip-arm{animation:jc87-sip-arm 3.35s ease-in-out both}
+ .jc82-table-glass[data-landed82]{width:11px;height:11px;transform-origin:center}
  @keyframes jc87-sip-arm{0%,100%{transform:rotate(0)}40%,65%{transform:rotate(-50deg)}}
  .jc80-smoke .jc74-wisp{stroke-width:.95;opacity:.38}
  .jc80-invisible{visibility:hidden}

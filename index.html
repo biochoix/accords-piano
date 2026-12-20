@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V81 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V82 — le trio qui s'adapte à toi</title>
 <style>
 #modeGuide66{border-left:3px solid #6b947d;background:#4b816419;padding:4px 8px;margin:3px 0 7px;border-radius:4px;font-size:clamp(11px,3vw,14px);line-height:1.26;color:var(--ink)}#modeGuide66[hidden]{display:none}#modeGuide66 p{margin:2px 0 0}
 
@@ -3252,11 +3252,64 @@ void audio(true).then(warmElectric60).catch(()=>{});
    }
  }
  // A back-room at the top of the stage, behind the band, with two quiet tables.
+ // A quiet visual beat in the back-room; the waiter never schedules any audio.
+ function makeWaiter82(room){
+   const el=document.createElement('div');el.className='jc82-waiter';el.hidden=true;
+   el.innerHTML='<svg viewBox="0 0 67 70" aria-hidden="true"><ellipse cx="27" cy="65" rx="14" ry="3" fill="#180f19" opacity=".8"/>'+
+    '<g fill="none" stroke-linecap="round"><g class="jc82-leg jc82-leg-a"><path d="M25 42 21 55 18 63" stroke="#424052" stroke-width="5"/><path d="M17 64h7" stroke="#c49b81" stroke-width="2"/></g>'+
+    '<g class="jc82-leg jc82-leg-b"><path d="M28 42 34 55 36 62" stroke="#504653" stroke-width="5"/><path d="M35 64h7" stroke="#c49b81" stroke-width="2"/></g></g>'+
+    '<path d="M18 45q1-14 3-23 7-6 14 2l2 21z" fill="#7a414e" stroke="#d6a387" stroke-width="1"/><path d="m23 21 5 5 4-5-2 14h-5z" fill="#e1cfad"/><path d="m24 25 4 1 4-2v5l-4-1-4 2z" fill="#302538"/>'+
+    '<path d="m22 27-4 10-2 4" fill="none" stroke="#c7b196" stroke-linecap="round" stroke-width="4"/><circle cx="16" cy="41" r="2" fill="#bd846e"/>'+
+    '<path d="M20 11q2-9 10-8 9 2 7 11-2 8-8 8-8-1-9-11z" fill="#c78e71"/><path d="M19 11q0-9 9-9 8-1 10 5 1 3-2 6l-3-6q-4 4-8 2l-4 5z" fill="#2b222c"/><path d="M33 13h2m-4 5h4" stroke="#583e3c" stroke-width="1.1" stroke-linecap="round"/>'+
+    '<g class="jc82-tray-arm"><path d="M34 25q3 10 11 8l5-3" stroke="#e1cfad" stroke-width="4.3" stroke-linecap="round" fill="none"/><circle cx="50" cy="30" r="2" fill="#bd846e"/><path d="M42 28h20l-3 2H45z" fill="#b68e64"/><g class="jc82-glass"><path d="M49 19h8l-1 8h-6z" fill="#a66440" stroke="#e7bc87" stroke-width="1"/><path d="M50 23h6" stroke="#ecc47c" stroke-width="1.2"/></g></g></svg>';
+   room.append(el);
+   return {el,timer:0,stamp:0,animation:null,seat:null,seq:0,playing:false,next:0};
+ }
+ function clearWaiter82(view){
+   const w=view?.back80?.waiter82;if(!w)return;
+   w.seq++;clearTimeout(w.timer);w.timer=0;w.animation?.cancel();w.animation=null;
+   w.el.hidden=true;w.el.removeAttribute('data-step82');w.el.style.transform='';
+ }
+ function serviceCue82(view,playing,soon=false){
+   const room=view.back80,w=room.waiter82;
+   w.playing=playing;
+   if(!playing){if(w.timer){clearTimeout(w.timer);w.timer=0;}return;}
+   if(!enabled()||document.hidden||w.timer||w.animation||!w.el.animate)return;
+   const now=performance.now();
+   if(now<w.next)return;
+   w.timer=setTimeout(()=>{
+     w.timer=0;
+     if(!w.playing||!enabled()||document.hidden||view.scene.hidden||!room.room.clientWidth)return;
+     const occupied=room.seats.filter(s=>s.dataset.guest80&&!Object.hasOwn(s.dataset,'pending80'));
+     const tables=occupied.length?occupied:room.seats;
+     const seat=tables[(w.stamp++)%tables.length],box=room.room.getBoundingClientRect(),target=seat.getBoundingClientRect();
+     const from=w.stamp%2?-46:box.width+7, to=w.stamp%2?target.left-box.left-33:target.right-box.left-15;
+     const sprite=w.el.querySelector('svg'), sign=w.stamp%2?1:-1;
+     sprite.style.transform='scaleX('+sign+')';
+     w.el.hidden=false;w.el.dataset.step82='walking';w.seat=seat;
+     const token=++w.seq;
+     const walk=(x,y,d,after)=>{
+       if(token!==w.seq)return;
+       w.el.dataset.step82='walking';
+       w.animation=w.el.animate([{transform:'translateX('+x+'px)'},{transform:'translateX('+y+'px)'}],{duration:d,easing:'ease-in-out',fill:'both'});
+       w.animation.onfinish=()=>{if(token!==w.seq)return;w.el.style.transform='translateX('+y+'px)';w.animation.cancel();after();};
+     };
+     walk(from,to,1720,()=>{
+       w.el.dataset.step82='serving';
+       const held=w.el.animate([{opacity:1},{opacity:1}],{duration:1060,fill:'both'});w.animation=held;
+       held.onfinish=()=>{
+        if(token!==w.seq)return;held.cancel();
+        seat.dataset.served82='1';setTimeout(()=>{if(seat.dataset.served82==='1')delete seat.dataset.served82;},1400);
+        walk(to,from,1680,()=>{w.animation=null;w.el.hidden=true;delete w.el.dataset.step82;w.next=performance.now()+16000;});
+       };
+     });
+   },soon?740:1150);
+ }
  function room80(scene,row){
    const room=document.createElement('div');room.className='jc80-room';room.setAttribute('aria-hidden','true');
    room.innerHTML='<span class="jc80-lamp"></span><span class="jc80-room-sign">SALON</span><div class="jc80-seat"></div><div class="jc80-seat"></div>';
    row.before(room);
-   return {room,seats:[...room.querySelectorAll('.jc80-seat')],cast:new Map(),travel:new Map()};
+   return {room,seats:[...room.querySelectorAll('.jc80-seat')],cast:new Map(),travel:new Map(),waiter82:makeWaiter82(room)};
  }
  function cameo80(lead,index){
    const look=wardrobe74(lead),c=skin[lead]||'#cb9677';
@@ -3318,7 +3371,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
    if(walkOut){
      const seat=seat80(view,oldLead);
      if(seat)stroll80(view,oldSVG,bounds,seat.getBoundingClientRect(),true,()=>{
-      if(seat.dataset.guest80===oldLead)delete seat.dataset.pending80;
+      if(seat.dataset.guest80===oldLead){delete seat.dataset.pending80;serviceCue82(view,view.back80.waiter82.playing,true);}
      });
    }
    if(!walkIn||!actor||!enabled()||document.hidden)return;
@@ -3382,6 +3435,19 @@ void audio(true).then(warmElectric60).catch(()=>{});
  .jc80-seat:empty::after{content:'';position:absolute;bottom:6px;left:15px;width:33px;height:9px;border-radius:45%;background:#4f2e31;color:#794e3b;border-top:1px solid #976646}
  .jc80-seat[data-pending80]{visibility:hidden}
  .jc80-cameo{width:100%;height:100%;display:block}
+ .jc82-waiter{position:absolute;height:44px;width:43px;left:0;bottom:-4px;z-index:2;pointer-events:none;opacity:.81;will-change:transform}
+ .jc82-waiter[hidden]{display:none!important}.jc82-waiter svg{width:100%;height:100%;overflow:visible}
+ .jc82-leg{transform-box:view-box}.jc82-leg-a{transform-origin:25px 42px}.jc82-leg-b{transform-origin:28px 42px}
+ .jc82-waiter[data-step82="walking"] .jc82-leg-a{animation:jc78-step .55s ease-in-out infinite}
+ .jc82-waiter[data-step82="walking"] .jc82-leg-b{animation:jc78-step .55s -.275s ease-in-out infinite}
+ .jc82-tray-arm{transform-box:view-box;transform-origin:34px 25px}
+ .jc82-waiter[data-step82="serving"] .jc82-tray-arm{animation:jc82-serve 1.06s ease-in-out both}
+ .jc82-waiter[data-step82="serving"] .jc82-glass{animation:jc82-put 1.06s steps(1,end) both}
+ .jc80-seat[data-served82]::before{content:'';position:absolute;right:9px;bottom:7px;width:5px;height:7px;border-radius:1px;background:#c68f56;border:1px solid #e8ba86;z-index:1;box-shadow:0 0 6px #dea97166}
+ @keyframes jc82-serve{0%,100%{transform:rotate(0)}40%,63%{transform:rotate(20deg) translateX(1px)}}
+ @keyframes jc82-put{0%{opacity:1}55%,100%{opacity:0}}
+ @media(max-width:500px){.jc82-waiter{height:38px;width:38px}}
+
  .jc80-drink{transform-box:view-box;transform-origin:37px 39px;animation:jc80-toast 6.7s 1.05s ease-in-out infinite}
  .jc80-smoke .jc74-wisp{stroke-width:.95;opacity:.38}
  .jc80-invisible{visibility:hidden}
@@ -3461,7 +3527,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
   const m=enabled();stage.dataset.motion=m?'on':'off';if(studioScene)studioScene.scene.dataset.motion=stage.dataset.motion;
   toggle.textContent=reduce.matches?'Mouvement réduit':m?'Mouvements : oui':'Mouvements : non';
   toggle.setAttribute('aria-pressed',String(m));toggle.title=reduce.matches?'Ce réglage respecte la préférence de ton appareil.':'Activer ou couper les mouvements du groupe';toggle.disabled=reduce.matches;
-  if(!m){clearWalk78(stage);clearWalk78(studioScene?.scene);clearBackWalk80(live);clearBackWalk80(studioScene);document.querySelectorAll('.jc66-hit').forEach(clearAttack66);reset59();queue=[];for(const a of animations.values())a.cancel();animations.clear();}
+  if(!m){clearWalk78(stage);clearWalk78(studioScene?.scene);clearBackWalk80(live);clearBackWalk80(studioScene);clearWaiter82(live);clearWaiter82(studioScene);document.querySelectorAll('.jc66-hit').forEach(clearAttack66);reset59();queue=[];for(const a of animations.values())a.cancel();animations.clear();}
  }
  toggle.addEventListener('click',()=>{autoMotion=!autoMotion;try{localStorage.setItem('jazzclub-stage-motion-v50',autoMotion?'1':'0');}catch{}setMotion();});
  reduce.addEventListener?.('change',setMotion);
@@ -3486,7 +3552,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
   if(!presenting&&view.wasLive78)actor?.classList.add('jc78-empty');
   if(walkIn||walkOut)block80(view,cast,lead,oldSVG,bounds,newcomer,walkOut,walkIn);
   newcomer.querySelector('span').textContent=userSolo?'À toi au piano':titles[lead]||'Soliste';
-  view.present78=presenting;view.lead78=lead;view.row.dataset.cards=keys.join('|');
+  view.present78=presenting;view.lead78=lead;view.row.dataset.cards=keys.join('|');serviceCue82(view,playing);
   [...view.row.children].forEach((card,i)=>{
    const k=keys[i],off=(levels[k]??1)<=.004||(i===2&&!presenting&&playing);
    card.classList.toggle('playing',playing&&!off);
@@ -3574,7 +3640,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
    phase.after(box);s=studioScene=barline(box);s.threshold=Object.create(null);s.title=box.querySelector('.jc50-studio-head');s.history76=mountHistory76(box);
   }
   if(!frame){
-   clearTimeout(s.close78);
+   clearWaiter82(s);clearTimeout(s.close78);
    if(!s.scene.hidden){
     reset59(s.scene);s.scene.querySelectorAll('.jc66-hit').forEach(clearAttack66);
     if(s.present78&&enabled()&&$id('jcMix44')?.open){fill(s,s.lead78,false,{},'studio');s.close78=setTimeout(()=>{s.scene.hidden=true;},1900);}

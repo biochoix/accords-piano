@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V107 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V108 — le trio qui s'adapte à toi</title>
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
 .jc105-signature[hidden]{display:none!important}.jc105-signature svg{display:block;color:#f6dfa6}.jc105-lines{opacity:.72}
@@ -1151,6 +1151,193 @@ function developSolo95(chart,entry,rank,source){
  return out;
 }
 
+// Original solos only. Each slot is an eighth, '-' is silence, '_' sustains.
+const exchanges108={
+ "uva4345": [
+  [
+   "Appel en sol",
+   [
+    "- - - 62 65 66 67 _",
+    "_ - 70 71 74 _ - -",
+    "- 62 65 66 67 69 70 71",
+    "74 _ 71 69 67 _ - 66",
+    "67 _ - 63 64 67 70 _",
+    "_ 69 67 64 60 _ - -",
+    "- 62 65 66 67 _ 71 74",
+    "76 74 71 70 69 _ - 68",
+    "69 72 74 _ - 72 71 69",
+    "66 _ 64 62 - 65 66 69",
+    "67 _ - 62 65 66 67 _",
+    "_ _ _ - - - - -"
+   ]
+  ],
+  [
+   "Réponse dans l’aigu",
+   [
+    "74 _ - 71 70 69 67 -",
+    "- 62 65 66 67 _ _ -",
+    "71 74 76 74 71 69 67 66",
+    "65 _ - - - 62 64 66",
+    "67 70 72 _ 70 69 67 64",
+    "63 64 67 70 72 _ - 73",
+    "74 _ 71 70 69 67 66 67",
+    "- - 71 74 76 74 73 72",
+    "69 _ - 66 69 72 74 76",
+    "78 _ 76 74 72 69 66 64",
+    "62 65 66 67 - 71 69 67",
+    "67 _ _ _ - - - -"
+   ]
+  ]
+ ],
+ "bossa": [
+  [
+   "Question en mineur",
+   [
+    "- 67 70 _ - 74 72 _",
+    "_ 70 67 63 - - - 67",
+    "68 _ 72 75 - 72 68 _",
+    "67 65 _ - - 63 65 67",
+    "68 _ - 65 62 65 68 72",
+    "71 _ 68 65 - 62 63 65",
+    "67 _ - 70 74 72 _ -",
+    "- - 67 70 72 _ 74 76",
+    "77 _ 75 73 - 70 66 _",
+    "- 68 72 _ 75 73 72 70",
+    "68 _ - 72 75 73 _ _",
+    "- - 72 68 65 _ - 64",
+    "65 68 _ 72 - 68 65 62",
+    "- 65 68 71 74 _ 71 68",
+    "67 _ - 63 62 60 _ -",
+    "- 62 65 68 67 _ - -"
+   ]
+  ],
+  [
+   "Écho en ré bémol",
+   [
+    "75 _ - 74 72 70 67 _",
+    "- 63 67 70 74 72 _ 71",
+    "72 _ 68 65 - 67 68 72",
+    "75 _ _ - - 72 70 68",
+    "65 _ 62 65 68 _ 72 74",
+    "- 71 68 65 62 _ - 65",
+    "63 67 70 72 - 74 75 _",
+    "74 _ 72 70 - - 68 69",
+    "70 _ - 73 77 75 _ 73",
+    "72 68 70 72 - 75 77 75",
+    "73 _ - 68 65 68 72 _",
+    "- 75 73 72 68 _ - 67",
+    "68 72 74 _ - 72 68 65",
+    "- 62 65 68 71 74 75 74",
+    "72 _ 70 67 63 _ - -",
+    "62 65 68 72 71 _ - -"
+   ]
+  ]
+ ],
+ "leaves": [
+  [
+   "Cycle descendant",
+   [
+    "- 67 70 72 75 _ 74 72",
+    "69 _ 67 65 - 63 65 69",
+    "70 _ - 65 69 70 74 _",
+    "_ 72 70 67 63 _ - -",
+    "- 64 63 60 57 60 63 67",
+    "66 _ 69 72 75 74 72 69",
+    "67 _ - 62 64 67 70 _",
+    "69 67 _ - - - - 65",
+    "67 70 72 75 74 72 70 67",
+    "65 _ - 69 72 75 74 72",
+    "74 _ 70 69 65 _ - 62",
+    "63 67 70 74 72 _ 70 67",
+    "63 _ - 60 63 67 69 72",
+    "74 _ 72 69 66 64 62 66",
+    "67 _ 69 70 74 _ - 72",
+    "70 _ 67 _ - - - -",
+    "- 69 72 75 77 _ 75 72",
+    "69 66 62 66 69 _ - 68",
+    "67 _ 70 74 76 _ 74 70",
+    "69 _ - 67 64 62 _ -",
+    "- 67 70 72 75 74 72 70",
+    "69 _ 72 75 77 _ 75 72",
+    "70 74 77 _ - 74 70 65",
+    "67 _ 70 74 75 _ - -",
+    "- 75 72 69 67 63 60 63",
+    "66 69 72 75 74 _ 72 69",
+    "70 69 67 65 64 67 70 69",
+    "68 67 65 63 62 65 68 70",
+    "67 _ - 63 67 70 74 72",
+    "69 72 75 72 69 66 62 66",
+    "67 _ 70 69 67 _ _ _",
+    "_ - - - - - - -"
+   ]
+  ],
+  [
+   "Réponse en contretemps",
+   [
+    "75 _ - 72 70 67 63 -",
+    "- 65 69 72 75 72 69 67",
+    "65 62 _ 65 70 _ 74 72",
+    "70 _ 67 _ - - - 65",
+    "63 60 _ 63 67 _ 69 72",
+    "- 69 66 62 60 62 66 69",
+    "70 _ 67 64 62 _ - 64",
+    "67 _ _ - - - 69 70",
+    "72 75 _ 74 72 70 67 63",
+    "65 69 72 75 77 _ 75 72",
+    "74 _ 70 65 - 62 65 69",
+    "70 74 75 _ 74 70 67 65",
+    "63 _ 67 69 72 75 _ 72",
+    "69 _ - 66 69 72 74 75",
+    "76 74 70 67 - 69 70 74",
+    "67 _ _ _ - - - -",
+    "- 60 63 67 69 72 75 77",
+    "78 _ 75 74 72 69 66 62",
+    "64 67 70 74 - 70 67 64",
+    "62 _ - 64 67 _ - 69",
+    "70 72 75 74 72 70 67 63",
+    "- 65 69 72 75 77 75 72",
+    "74 _ 77 _ 74 72 70 69",
+    "67 _ - - - 63 67 70",
+    "69 72 75 77 75 _ 72 69",
+    "66 69 72 75 78 _ 75 74",
+    "70 _ 67 65 64 _ 67 70",
+    "68 _ 65 63 62 _ 65 68",
+    "67 63 62 63 67 70 74 75",
+    "- 72 69 67 66 69 72 69",
+    "67 _ - 62 64 67 70 69",
+    "67 _ _ _ _ - - -"
+   ]
+  ]
+ ]
+};
+function chorus108(chart,entry,rank){
+ const t=chart.t,take=exchanges108[t?.id]?.[rank];
+ if(!take||t.soloBank||entry.voice==='electricBass'||entry.voice.startsWith('vocal'))return null;
+ const ref=baseLibrary.find(x=>x.id===t.id);
+ if(!ref||chart.style!==ref.style||t.key!==ref.key||t.chart!==ref.chart)return null;
+ const blues=t.id==='uva4345';
+ if(blues&&!handy99(chart))return null;
+ const {start,end}=spanForEntry(chart,entry),first=chart.g[start].measure-1,last=chart.g[end-1].measure;
+ if(first!==(blues?28:0)||last-first>take[1].length)return null;
+ const bars=take[1].slice(0,last-first);
+ // Compact solos close on the local tonic before the next player enters.
+ if(bars.length<take[1].length)bars[bars.length-1]=t.id==='leaves'?'67 _ - 62 67 _ - -':'60 _ - 63 60 _ - -';
+ const line=[];
+ let shift=chart.k-t.key;
+ if(shift>5)shift-=12;if(shift< -6)shift+=12;
+ const notes=bars.join(' ').split(' ');
+ let carry=null;
+ for(let i=0;i<notes.length;i++){
+  const token=notes[i];
+  if(token==='-'){carry=null;continue}
+  if(token==='_'){if(carry)carry.d+=.5;continue}
+  const n=Number(token)+shift,m=Math.floor(i/8),startPhrase=!carry;
+  const arc=Math.sin(Math.PI*m/Math.max(1,bars.length-1));
+  const v=clamp(Math.round(72+arc*12+(startPhrase?9:0)+(i%2?4:0)+(Number(token)-65)*.65+(rank?3:0)),62,110);
+  carry={b:first*4+i/2,n,d:.5,v};line.push(carry);
+ }
+ return {name:take[0],line};
+}
 function prepareStudioArrangement(chart){
  if(chart.studioArrangement)return chart.studioArrangement;
  const layout=studioLayout(chart),total=layout.at(-1)?.end||0,d=60/(chart.bpm||+$('bpm').value),plan=trioPlan(chart),perf=performanceFor(chart),head=themeEvents(chart).slice().sort((a,b)=>a.b-b.b||a.n-b.n),rounds={};
@@ -1163,10 +1350,16 @@ function prepareStudioArrangement(chart){
   if(isSolo){
    const prefer=entry.voice.startsWith('vocal')?[0,1,2,3]:chart.style==='ballad'?[0,1,2,3]:entry.feel==='bop'?[3,2,1,0]:['guitar','vibes','muted'].includes(entry.voice)?[1,0,2,3]:[2,1,0,3];
    const ranked=prefer.filter(x=>available.includes(x));variant=ranked[Math.random()<.8?0:Math.min(1,ranked.length-1)]??0;available=available.filter(x=>x!==variant);entry.soloProfile=soloProfileNames[variant];
+   const exchange=chorus108(chart,entry,soloRank);
+   if(exchange){
+    original=exchange.line;authored65=true;bytes=null;entry.soloProfile=exchange.name;
+   }else{
    const written=writtenSolo60(chart,soloRank),notes=written||(bank?decodeSolo(bank[variant]):composeJazzSolo(chart.t,variant)),offset=chart.k-chart.t.key;authored65=!!written;
    original=notes.map(([b,n,d,v])=>({b:b/24,n:n+offset,d:d/24,v}));bytes=written?null:decodePerformance(perf?.s?.[variant]);if(written)entry.soloProfile=publicSoloTake63(chart,soloRank)?.[0]||(soloRank===0?'Appel blues':'Réponse blues');
-   const developed=developSolo95(chart,entry,soloRank,original);
+   // Keep written phrases and their rests intact. Only develop generated material.
+   const developed=written?original:developSolo95(chart,entry,soloRank,original);
    if(developed!==original){original=developed;authored65=true;bytes=null}
+   }
   }else{variant=headIndex++%2;original=head;bytes=decodePerformance(perf?.h?.[variant]);}
   const byCell=layout.map(()=>[]);let cell=0;
   const bassOctave=entry.voice==='electricBass'&&original.length&&Math.min(...original.map(e=>e.n))>=52?-12:0;
@@ -2378,7 +2571,7 @@ function refreshGuide(status){if(status)sampleStatus=status;if(!$('guideStyle'))
  slider.setAttribute('aria-label',running?'Tempo du morceau':'Filtrer par BPM');slider.setAttribute('aria-valuetext',label);
  $('tempoAny89').hidden=running;$('tempoAny89').setAttribute('aria-pressed',String(preferredTempo===null));
  $('guideNear58').textContent=preferredTempo===null?'Voir le répertoire':'Voir les morceaux proches';}refreshTempo58();document.querySelectorAll('.tempo-presets button').forEach(b=>b.classList.toggle('active',+b.dataset.bpm===preferredTempo));}$('guideInstrument').textContent=silent?'Sans accompagnement':running&&activeBar&&!activeBar.count?(voiceLabels[phaseVoice(activeBar)]||phaseVoice(activeBar))+' · contrebasse · batterie · chorus '+activeBar.round+'/'+phaseTotal(activeBar.chart):voiceLabels[guided?guideVoice(sty,guideStep):$('soloVoice').value]+' · contrebasse · batterie';$('guideAdvice').textContent=silent?'Joue l’accord indiqué à ton rythme. Relâche les touches, puis joue le suivant.':coachingCopy61(running&&activeBar?activeBar.chart:{t:activeTune,style:sty,bpm:+$('bpm').value},l);$('guideLevel').textContent='Niveau '+l+' / 10 · '+levels[l-1][0];$('guideLevelInfo').textContent=levels[l-1][1];$('guideLevelPick').value=l;$('guideAuto').checked=$('adaptive').checked;$('guideProgress').style.width=(saved.unlocked*10)+'%';$('guideScore').textContent=(guideLastScore!==null?'Dernière grille : '+guideLastScore+' % · ':'')+saved.streak+'/3 réussites à 90 %';$('guideAudio').textContent=silent?'':sampleStatus;$('guidePlay').setAttribute('aria-pressed',String(!silent));$('guideSilent').setAttribute('aria-pressed',String(silent));$('guideVol').value=$('master').value;const nextButton=$('newGrid');nextButton.innerHTML=silent?'Accord suivant <kbd>↵</kbd>':'Morceau suivant <kbd>↵</kbd>';nextButton.title=silent?'Passer à l’accord suivant (Entrée)':'Passer au morceau suivant (Entrée)';if(!running){livePianoCue61(null);phaseDisplay();}}
-function setupGuided(){let shell=document.querySelector('.settings-shell'),parent=document.createElement('aside');parent.className='guided-shell';shell.before(parent);parent.append(shell);let card=document.createElement('section');card.className='panel guide-card';card.innerHTML=`<div class="eyebrow">TON PARCOURS ALÉATOIRE</div><div class="guide-mode"><button id="guidePlay" aria-pressed="true">Jouer avec le groupe</button><button id="guideSilent" aria-pressed="false">Accords seuls</button></div><div class="tempo-picker"><div class="range-row"><strong id="tempoPurpose70">Choix des morceaux</strong><b id="tempoChoiceLabel">Tous les tempos</b></div><input id="tempoChoice" type="range" min="39" max="200" step="1" value="39" aria-label="Filtrer par BPM" aria-valuetext="Tous les tempos" aria-describedby="guideTempoNotice58"><div class="tempo-presets"><button id="tempoAny89" type="button" aria-pressed="true">Tous les tempos</button><button data-bpm="50">50</button><button data-bpm="60">60</button><button data-bpm="70">70</button><button data-bpm="90">90</button><button data-bpm="120">120</button><button data-bpm="150">150</button></div><p id="guideTempoNotice58" class="small" style="margin:5px 0">Sans filtre, les morceaux sont tirés au hasard. Si tu choisis un BPM, le tirage privilégie les morceaux proches. Chacun démarre à son propre tempo ; le modifier pendant la lecture coupe le chant.</p><button id="guideNear58" type="button" class="small">Voir les morceaux proches</button><span id="tempoLive58" class="small" role="status"></span></div><div class="guide-meta"><h2 id="guideStyle">Swing</h2><span class="pill" id="guideTempo">80 BPM</span></div><p id="guidePiece"></p><label class="field music-control">Durée<select id="guideSongForm"><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><p class="small" id="songDuration" aria-live="polite"></p><p class="guide-instrument" id="guideInstrument"></p><p class="guide-sub" id="themeSource"></p><div class="eyebrow" style="margin-top:8px">CONSEIL RYTHMIQUE</div><p class="guide-tip" id="guideAdvice"></p><p class="guide-tip" id="coachAdvice" style="color:var(--ink)">Le bilan MIDI s’affiche à la fin du morceau.</p><div class="eyebrow" style="margin-top:8px">PROGRESSION</div><p id="guideLevel" style="color:var(--accent);font-weight:bold"></p><label class="field">Niveau de travail<select id="guideLevelPick"></select></label><label class="check"><input id="guideAuto" type="checkbox" checked> Progression automatique</label><p id="guideLevelInfo" style="display:block"></p><div class="guide-meter"><div id="guideProgress"></div></div><p id="guideScore" class="guide-sub"></p><label class="range-row">Volume du groupe<input id="guideVol" type="range" min="0" max="100" value="100" style="max-width:48%"></label><label class="check"><input id="guidePiano" type="checkbox"> Piano accompagnateur</label><label class="range-row">Volume piano<input id="guidePianoVol" type="range" min="0" max="100" value="35" style="max-width:48%"></label><section style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><strong>Coach jazz · toutes les 16 mesures</strong><p id="coach16Count" class="small" role="status">0 / 16 mesures</p><p id="coach16Advice" class="guide-tip" style="white-space:pre-wrap" aria-live="polite">Joue avec ton clavier MIDI pour recevoir un conseil.</p><p id="coach16Metrics" class="small"></p><p class="small">Coach local gratuit · aucune transmission de notes. Les indicateurs ne sont pas des notes artistiques.</p><details><summary>Mon historique et mes progrès</summary><p id="coach16History" class="small"></p><div id="coach16Recent"></div><div class="row"><button id="coach16Export" type="button">Copier l’historique pour ChatGPT</button><button id="coach16Clear" type="button">Effacer l’historique</button></div></details></section><details style="margin-top:8px"><summary>Coach ChatGPT · bilan MIDI</summary><p class="small">Les notes de ta séance restent dans ce navigateur. Copie le bilan puis colle-le dans ChatGPT pour obtenir des conseils personnalisés.</p><div class="row"><button id="jazzReportCopy" type="button" disabled>Copier le bilan</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ouvrir ChatGPT</a></div><p class="small" id="jazzReportStatus" role="status">Connecte ton clavier MIDI et joue.</p></details><p class="guide-sub" id="guideAudio"></p><p class="guide-sub" style="font-size:9px"><a style="color:inherit" href="credits-sons.txt" target="_blank" rel="noopener">Crédits banques acoustiques</a> · <a style="color:inherit" href="https://abcnotation.com/" target="_blank" rel="noopener">Mélodies traditionnelles</a> · <a style="color:inherit" href="https://freedjazz.org/" target="_blank" rel="noopener">Standards anciens : Freed Jazz</a></p><p class="guide-sub">Entrée ↵ : passer à la grille suivante. Le niveau augmente après trois grilles à 90 %. Tu peux désactiver la progression ou revenir à un niveau précédent.</p>`;parent.prepend(card);for(let i=1;i<=10;i++)$('guideLevelPick').add(new Option(i+' · '+levels[i-1][0],i));$('guideLevelPick').onchange=()=>{if(running)return;let n=+$('guideLevelPick').value;$('level').value=n;saved.unlocked=n;saved.streak=0;store();chooseGrid();progress();};try{$('adaptive').checked=localStorage.getItem('jazzcompanion-auto-level')!=='0';}catch{}$('guideAuto').checked=$('adaptive').checked;function saveAutoLevel(){try{localStorage.setItem('jazzcompanion-auto-level',$('adaptive').checked?'1':'0')}catch{}}$('guideAuto').onchange=()=>{$('adaptive').checked=$('guideAuto').checked;saveAutoLevel();};$('adaptive').onchange=()=>{$('guideAuto').checked=$('adaptive').checked;saveAutoLevel();};let bottom=document.createElement('div');bottom.className='guide-bottom';bottom.innerHTML='<span class="small">Jazz Companion v107</span><button id="guideAdvanced">Réglages avancés</button>';parent.append(bottom);$('guideAdvanced').onclick=()=>{let open=parent.classList.toggle('advanced');$('guideAdvanced').textContent=open?'Retour au parcours':'Réglages avancés';if(!open){if(!running){guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=$('mode').value==='silent'?'silent':'time';$('mode').dispatchEvent(new Event('change'));}refreshGuide();}else if(!running)guided=false;};function mode(m){if(running)stop();guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=m;$('mode').dispatchEvent(new Event('change'));refreshGuide();} $('guidePlay').onclick=()=>mode('time');$('guideSilent').onclick=()=>mode('silent');$('guideSongForm').value=$('chorusCount').value=trioForm;$('guideSongForm').onchange=e=>setSongForm(e.target.value);$('chorusCount').onchange=e=>setSongForm(e.target.value);function setTempo(n,draw=false){
+function setupGuided(){let shell=document.querySelector('.settings-shell'),parent=document.createElement('aside');parent.className='guided-shell';shell.before(parent);parent.append(shell);let card=document.createElement('section');card.className='panel guide-card';card.innerHTML=`<div class="eyebrow">TON PARCOURS ALÉATOIRE</div><div class="guide-mode"><button id="guidePlay" aria-pressed="true">Jouer avec le groupe</button><button id="guideSilent" aria-pressed="false">Accords seuls</button></div><div class="tempo-picker"><div class="range-row"><strong id="tempoPurpose70">Choix des morceaux</strong><b id="tempoChoiceLabel">Tous les tempos</b></div><input id="tempoChoice" type="range" min="39" max="200" step="1" value="39" aria-label="Filtrer par BPM" aria-valuetext="Tous les tempos" aria-describedby="guideTempoNotice58"><div class="tempo-presets"><button id="tempoAny89" type="button" aria-pressed="true">Tous les tempos</button><button data-bpm="50">50</button><button data-bpm="60">60</button><button data-bpm="70">70</button><button data-bpm="90">90</button><button data-bpm="120">120</button><button data-bpm="150">150</button></div><p id="guideTempoNotice58" class="small" style="margin:5px 0">Sans filtre, les morceaux sont tirés au hasard. Si tu choisis un BPM, le tirage privilégie les morceaux proches. Chacun démarre à son propre tempo ; le modifier pendant la lecture coupe le chant.</p><button id="guideNear58" type="button" class="small">Voir les morceaux proches</button><span id="tempoLive58" class="small" role="status"></span></div><div class="guide-meta"><h2 id="guideStyle">Swing</h2><span class="pill" id="guideTempo">80 BPM</span></div><p id="guidePiece"></p><label class="field music-control">Durée<select id="guideSongForm"><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><p class="small" id="songDuration" aria-live="polite"></p><p class="guide-instrument" id="guideInstrument"></p><p class="guide-sub" id="themeSource"></p><div class="eyebrow" style="margin-top:8px">CONSEIL RYTHMIQUE</div><p class="guide-tip" id="guideAdvice"></p><p class="guide-tip" id="coachAdvice" style="color:var(--ink)">Le bilan MIDI s’affiche à la fin du morceau.</p><div class="eyebrow" style="margin-top:8px">PROGRESSION</div><p id="guideLevel" style="color:var(--accent);font-weight:bold"></p><label class="field">Niveau de travail<select id="guideLevelPick"></select></label><label class="check"><input id="guideAuto" type="checkbox" checked> Progression automatique</label><p id="guideLevelInfo" style="display:block"></p><div class="guide-meter"><div id="guideProgress"></div></div><p id="guideScore" class="guide-sub"></p><label class="range-row">Volume du groupe<input id="guideVol" type="range" min="0" max="100" value="100" style="max-width:48%"></label><label class="check"><input id="guidePiano" type="checkbox"> Piano accompagnateur</label><label class="range-row">Volume piano<input id="guidePianoVol" type="range" min="0" max="100" value="35" style="max-width:48%"></label><section style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><strong>Coach jazz · toutes les 16 mesures</strong><p id="coach16Count" class="small" role="status">0 / 16 mesures</p><p id="coach16Advice" class="guide-tip" style="white-space:pre-wrap" aria-live="polite">Joue avec ton clavier MIDI pour recevoir un conseil.</p><p id="coach16Metrics" class="small"></p><p class="small">Coach local gratuit · aucune transmission de notes. Les indicateurs ne sont pas des notes artistiques.</p><details><summary>Mon historique et mes progrès</summary><p id="coach16History" class="small"></p><div id="coach16Recent"></div><div class="row"><button id="coach16Export" type="button">Copier l’historique pour ChatGPT</button><button id="coach16Clear" type="button">Effacer l’historique</button></div></details></section><details style="margin-top:8px"><summary>Coach ChatGPT · bilan MIDI</summary><p class="small">Les notes de ta séance restent dans ce navigateur. Copie le bilan puis colle-le dans ChatGPT pour obtenir des conseils personnalisés.</p><div class="row"><button id="jazzReportCopy" type="button" disabled>Copier le bilan</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ouvrir ChatGPT</a></div><p class="small" id="jazzReportStatus" role="status">Connecte ton clavier MIDI et joue.</p></details><p class="guide-sub" id="guideAudio"></p><p class="guide-sub" style="font-size:9px"><a style="color:inherit" href="credits-sons.txt" target="_blank" rel="noopener">Crédits banques acoustiques</a> · <a style="color:inherit" href="https://abcnotation.com/" target="_blank" rel="noopener">Mélodies traditionnelles</a> · <a style="color:inherit" href="https://freedjazz.org/" target="_blank" rel="noopener">Standards anciens : Freed Jazz</a></p><p class="guide-sub">Entrée ↵ : passer à la grille suivante. Le niveau augmente après trois grilles à 90 %. Tu peux désactiver la progression ou revenir à un niveau précédent.</p>`;parent.prepend(card);for(let i=1;i<=10;i++)$('guideLevelPick').add(new Option(i+' · '+levels[i-1][0],i));$('guideLevelPick').onchange=()=>{if(running)return;let n=+$('guideLevelPick').value;$('level').value=n;saved.unlocked=n;saved.streak=0;store();chooseGrid();progress();};try{$('adaptive').checked=localStorage.getItem('jazzcompanion-auto-level')!=='0';}catch{}$('guideAuto').checked=$('adaptive').checked;function saveAutoLevel(){try{localStorage.setItem('jazzcompanion-auto-level',$('adaptive').checked?'1':'0')}catch{}}$('guideAuto').onchange=()=>{$('adaptive').checked=$('guideAuto').checked;saveAutoLevel();};$('adaptive').onchange=()=>{$('guideAuto').checked=$('adaptive').checked;saveAutoLevel();};let bottom=document.createElement('div');bottom.className='guide-bottom';bottom.innerHTML='<span class="small">Jazz Companion v108</span><button id="guideAdvanced">Réglages avancés</button>';parent.append(bottom);$('guideAdvanced').onclick=()=>{let open=parent.classList.toggle('advanced');$('guideAdvanced').textContent=open?'Retour au parcours':'Réglages avancés';if(!open){if(!running){guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=$('mode').value==='silent'?'silent':'time';$('mode').dispatchEvent(new Event('change'));}refreshGuide();}else if(!running)guided=false;};function mode(m){if(running)stop();guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=m;$('mode').dispatchEvent(new Event('change'));refreshGuide();} $('guidePlay').onclick=()=>mode('time');$('guideSilent').onclick=()=>mode('silent');$('guideSongForm').value=$('chorusCount').value=trioForm;$('guideSongForm').onchange=e=>setSongForm(e.target.value);$('chorusCount').onchange=e=>setSongForm(e.target.value);function setTempo(n,draw=false){
  if(running){liveTempo58(n);return;}
  preferredTempo=n===null||+n<40?null:clamp(+n,40,200);
  clearTimeout(window.warmTimer56);if(preferredTempo!==null)window.warmTimer56=setTimeout(()=>warm56(preferredTempo),350);

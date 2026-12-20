@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V64 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V65 — le trio qui s'adapte à toi</title>
 <style>
 .playing-now63{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.playing-now63 #currentDegree{font-weight:850;font-size:clamp(20px,5vw,36px);line-height:1;padding:5px 10px;margin:0;background:#f3cb82;color:#302316;border-radius:10px;border:1px solid #dcb365;letter-spacing:.025em}.next63{display:flex;gap:6px 11px;align-items:baseline;flex-wrap:wrap;font-size:clamp(13px,3.8vw,16px);color:var(--ink);margin:3px 0 7px;padding:4px 8px;border-left:3px solid #d8a156;background:#c4832c16;border-radius:4px}.next63 strong{font-size:clamp(16px,4.6vw,23px);line-height:1.04}
 
@@ -718,6 +718,19 @@ function performanceFor(chart){
 function studioLayout(chart){
  let b=0;return chart.g.map(c=>{let start=b;b+=c.beats;return {start,end:b,source:(c.measure-1)*4+c.part*2};});
 }
+function writtenExpression65(e,prev,next,style,j){
+ const g0=prev?e.b-prev.b-prev.d:1, g1=next?next.b-e.b-e.d:1;
+ const start=!prev||g0>.28, end=!next||g1>.36, repeated=prev?.n===e.n;
+ const step=prev?e.n-prev.n:0, tied=!!prev&&g0<.12&&Math.abs(step)<=6&&!repeated;
+ const peak=(e.v??84)/127;
+ const accent=clamp(.27+.44*peak+(start?.085:0)+(Math.abs(step)>5?.05:0)-(tied?.07:0)-(repeated?.055:0),.24,.84);
+ const short=e.d<=.46, answer=j%7>=4;
+ const art=end?.97:short?(tied?.93:style==='bossa'?.73:.80):tied?.99:.89;
+ const delay=start?.010:tied?.003:answer?.009:.005;
+ return {vel:(.105+.236*peak)*(end?.93:1)*(style==='ballad'?.88:1),art,delay,
+  swing:style==='swing'?.15:0,linked:tied,phraseEnd:end,accent};
+}
+
 function storedExpression(bytes,i,e,prev,next,style,variant,solo){
  const k=i*6;
  if(bytes&&k+5<bytes.length)return {vel:bytes[k]/255,art:bytes[k+1]/100,swing:style==='swing'?bytes[k+2]/100:0,delay:bytes[k+3]/1000,linked:!!(bytes[k+4]&1),phraseEnd:!!(bytes[k+4]&2),accent:bytes[k+5]/255};
@@ -732,12 +745,12 @@ function prepareStudioArrangement(chart){
  let available=[0,1,2,3],headIndex=0;
  for(let [index,entry] of plan.entries()){
   if(entry.kind==='you')continue;
-  const isSolo=entry.kind==='band';let original,bytes,variant;
+  const isSolo=entry.kind==='band';let original,bytes,variant,authored65=false;
   const soloRank=plan.slice(0,index).filter(x=>x.kind==='band').length;
   if(isSolo){
    const prefer=entry.voice.startsWith('vocal')?[0,1,2,3]:chart.style==='ballad'?[0,1,2,3]:entry.feel==='bop'?[3,2,1,0]:['guitar','vibes','muted'].includes(entry.voice)?[1,0,2,3]:[2,1,0,3];
    const ranked=prefer.filter(x=>available.includes(x));variant=ranked[Math.random()<.8?0:Math.min(1,ranked.length-1)]??0;available=available.filter(x=>x!==variant);entry.soloProfile=soloProfileNames[variant];
-   const written=writtenSolo60(chart,soloRank),notes=written||(bank?decodeSolo(bank[variant]):composeJazzSolo(chart.t,variant)),offset=chart.k-chart.t.key;
+   const written=writtenSolo60(chart,soloRank),notes=written||(bank?decodeSolo(bank[variant]):composeJazzSolo(chart.t,variant)),offset=chart.k-chart.t.key;authored65=!!written;
    original=notes.map(([b,n,d,v])=>({b:b/24,n:n+offset,d:d/24,v}));bytes=written?null:decodePerformance(perf?.s?.[variant]);if(written)entry.soloProfile=publicSoloTake63(chart,soloRank)?.[0]||(soloRank===0?'Appel blues':'Réponse blues');
   }else{variant=headIndex++%2;original=head;bytes=decodePerformance(perf?.h?.[variant]);}
   const byCell=layout.map(()=>[]);let cell=0;
@@ -745,7 +758,7 @@ function prepareStudioArrangement(chart){
   for(let i=0;i<original.length;i++){
    const e=original[i];while(cell+1<layout.length&&e.b>=layout[cell+1].source-1e-6)cell++;
    const c=layout[cell],local=e.b-c.source;if(local<-.00001||local>=chart.g[cell].beats-1e-6)continue;
-   const ex=storedExpression(bytes,i,e,original[i-1],original[i+1],chart.style,variant,isSolo);
+   const ex=authored65?writtenExpression65(e,original[i-1],original[i+1],chart.style,i):storedExpression(bytes,i,e,original[i-1],original[i+1],chart.style,variant,isSolo);
    const swing=chart.style==='swing'&&Math.abs(e.b%1-.5)<.001?Math.min(ex.swing||.15,chart.bpm>=145?.10:.15):0;
    const nominal=Math.max(.035,(e.d-swing)*d),gap=original[i+1]?Math.max(.035,(original[i+1].b-e.b-swing)*d):nominal;
    const len=Math.max(.035,Math.min(nominal*ex.art,gap+(ex.linked?.010:0)));
@@ -835,6 +848,16 @@ function intro60(bar,gate){
  if(last&&flavor!=='velvet')taps=[...taps,['ghost',3.65,.20]];
  for(const [name,b,v] of taps)if(!drumTake60(name,t+b*d,v,gate))drum(t+b*d,Math.floor(b),c.style,d,gate,true);
 }
+function sectionPulse65(bar,arr){
+ const c=bar.chart, ph=phaseKind(bar.round,c), m=c.g[bar.idx].measure-1;
+ if(!liveFeel62()||c.sung56||c.style!=='swing'||bar.beats!==4)return null;
+ const two=ph==='theme'&&bar.round===1&&m%8<4&&profile60(c)!=='stomp' ||
+   ph==='return'&&m===c.g[phaseSpan(c,bar.round).start].measure-1;
+ // Coordinate one restrained kit accent with an actual unoccupied piano answer.
+ const hit=ph==='band'&&m%4===3&&$('pianoComp').checked&&+$('pianoVol').value>0?
+   arr.hits.find(h=>h.reply&&!h.light&&h.a>=2.4):null;
+ return {two,kick:hit?.a??-1};
+}
 function kit60(bar,t,beat,d,gate){
  const c=bar.chart,flavor=profile60(c),ch=c.g[bar.idx],m=ch.measure-1,ph=phaseKind(bar.round,c);
  const light=ph==='theme'&&bar.round===1, out=ph==='return', turn=m%4===3, back=beat===1||beat===3;
@@ -871,6 +894,13 @@ function kit60(bar,t,beat,d,gate){
    else if(c.style==='bossa')taps.push(['stick',.74,.19]);
    else if(!taps.some(x=>x[0]==='buzz'))taps.push(['ghost',upbeat61(c.style,c.bpm),.19]);
   }
+ }
+ const pulse=bar.sectionPulse65;
+ if(pulse?.two){
+  taps=back?[['foot',.014,.23],['ghost',.035,.10]]:[['flat',0,.30],['kick',.022,.19]];
+ }else if(pulse?.kick>=beat&&pulse.kick<beat+1){
+  const at=pulse.kick-beat;
+  if(!taps.some(([k,b])=>(k==='ghost'||k==='buzz')&&Math.abs(b-at)<.17))taps.push(['ghost',at,.17]);
  }
  const play=window.JCDrumTake60;
  if(!play||!play(taps[0][0],t+taps[0][1]*d,taps[0][2],gate)){drum(t,beat,c.style,d,gate);return;}
@@ -963,6 +993,33 @@ const writtenPublic63={
    '0/66/2 3/69/1 5/73/2','1/71/1 2/67/2 5/64/1 6/67/2','1/69/1 2/73/2 5/71/1 6/67/1','0/66/2 3/64/1 4/62/3']]
  ]}
 };
+Object.assign(writtenPublic63,{
+ moses:{key:4,style:'ballad',chart:'Em7 | Em7 | B7 | Em7 | Em7 | Em7 | B7 | Em7 | Em7 | Am7 | Em7 | Em7 | B7 | Em7 | B7 | Em7',takes:[
+ ['Appel du soir',[
+ '1/67/2 4/71/2 7/74/1','0/76/3 4/74/1 5/71/2','0/69/2 3/66/1 4/63/3','0/64/4 5/67/2',
+ '1/67/2 4/71/2 7/74/1','0/79/2 3/76/1 4/74/2','0/75/2 3/78/1 4/81/2 7/75/1','0/76/5',
+ '2/71/2 5/74/1 6/76/2','0/77/2 2/76/2 5/72/1 6/69/2','0/67/3 4/64/2','1/67/2 4/71/2 7/74/1',
+ '0/75/2 3/78/1 4/81/2 7/75/1','0/76/2 3/74/1 4/71/2','0/69/2 3/66/1 4/63/3','0/64/6']],
+ ['Pas feutrés',[
+ '0/64/3 4/67/2 7/69/1','0/71/2 3/74/1 4/71/2','0/66/2 3/69/1 5/71/2','0/67/3 5/64/2',
+ '0/64/3 4/67/2 7/69/1','0/71/2 3/74/1 5/76/2','0/78/2 3/75/1 4/71/2','0/67/4',
+ '1/71/1 2/74/2 5/76/1 6/79/2','0/81/2 3/79/1 4/76/2 7/72/1','0/71/2 3/74/1 4/67/3','0/64/3 4/67/2 7/69/1',
+ '0/71/1 2/75/2 5/78/1 6/81/2','0/79/2 3/76/1 4/74/2','0/71/2 3/69/1 4/66/1 5/63/2','0/64/6']]
+ ]},
+ uva4176:{key:2,style:'ballad',chart:'D | D | D | D | D | D | D | A7 | A7 | D | D7 | G | G Abdim | A7 | A7 | D | D',takes:[
+ ['Reflets sur l’eau',[
+ '1/66/2 4/69/2 7/71/1','0/73/3 4/69/2','1/66/2 4/69/2 7/71/1','0/74/3 4/73/1 5/69/2',
+ '1/69/2 4/73/2 7/74/1','0/78/2 3/76/1 4/74/2','0/73/2 3/71/1 4/69/2','1/76/2 4/73/2 7/71/1',
+ '0/67/2 3/69/1 4/73/2','0/74/5','1/72/2 4/69/2 7/66/1','0/67/3 4/71/2',
+ '0/74/2 3/71/1 4/68/1 6/71/1','0/69/2 3/73/1 4/76/2','0/79/2 3/76/1 4/73/2','0/74/3 4/69/2','0/66/2 3/64/1 4/62/3']],
+ ['Ligne de rive',[
+ '0/62/2 3/64/1 4/66/3','1/69/2 4/71/2 7/69/1','0/66/2 3/64/1 4/62/3','1/64/2 4/66/2 7/69/1',
+ '0/71/2 3/73/1 4/74/2','0/76/1 2/78/2 5/76/1 6/74/2','0/73/2 3/74/1 4/69/2','0/67/2 3/69/1 4/73/2',
+ '1/76/2 4/79/2 7/76/1','0/78/4 5/74/2','0/72/2 3/74/1 4/78/2','0/79/3 4/74/2',
+ '0/71/3 4/74/1 5/71/1 6/68/2','0/69/2 3/71/1 4/73/2','0/67/2 3/69/1 4/73/2','0/74/3 4/78/2','0/74/6']]
+ ]}
+});
+
 function publicSoloTake63(chart,i){
  const t=chart.t, row=writtenPublic63[t?.id];
  return row&&t.key===row.key&&t.style===row.style&&t.chart===row.chart&&!personalScores[t.id] ? row.takes[i] : null;
@@ -983,8 +1040,14 @@ function writtenSolo60(chart,i){
 
 function scheduleBar(bar){if(bar.count||bar.idx===0)prepareStudioArrangement(bar.chart);let d=60/(bar.chart.bpm||+$('bpm').value),style=bar.chart.style,gate=sessionGain,ch=bar.chart.g[bar.idx];bar.d=d;bar.beats=bar.count?4:ch.beats;bar.end=bar.start+bar.beats*d;if(bar.intro60){intro60(bar,gate);return}if(bar.count){for(let i=0;i<4;i++)drum(bar.start+i*d,i,style,d,gate,true);return}let span=phaseSpan(bar.chart,bar.round),nextIndex=bar.idx+1<span.end?bar.idx+1:bar.round<phaseTotal(bar.chart)?phaseSpan(bar.chart,bar.round+1).start:0;let next=bar.chart.g[nextIndex];let full=bar.chart.t&&(hasAuthenticTheme(bar.chart.t)||bar.chart.l>7||bar.chart.adapted===false)?(bar.chart.realHarmony??=parseChart(bar.chart.t.chart)):null;let harm=full?.[bar.idx],harmNext=full?.[nextIndex];let bandChord=harm?{...ch,root:pc(harm.r+bar.chart.k-bar.chart.t.key),q:harm.q}:ch;let bandNext=harmNext?{...next,root:pc(harmNext.r+bar.chart.k-bar.chart.t.key),q:harmNext.q}:next;const rehearsal=rehearsalRange63(bar.chart);if(rehearsal&&bar.idx+1===rehearsal.end)bandNext=actualChord(bar.chart,rehearsal.start);let line=bassLine(bandChord,bandNext,style,bar.beats);const electric=phaseVoice(bar)==='electricBass'&&$('solo').checked;const arranged=clubArrangement(bandChord,bar),shape=phraseShape62(bar);
  const approach=liveFeel62()&&!electric&&style==='swing'&&bar.beats===4&&shape.turn&&shape.arc%2===0&&phaseKind(bar.round,bar.chart)!=='theme'&&nextIndex!==bar.idx;
- if(arranged.sparse){line[1]=null;line[3]=null;}for(let i=0;i<bar.beats;i++){let t=bar.start+i*d,beat=i+ch.part*2;kit60(bar,t+Math.random()*.007,beat,d,gate);if(!electric&&line[i]!=null)bassNote(line[i],t+(i?Math.random()*.012:0),d*(arranged.sparse?Math.min(1.42,bar.beats-i):style==='swing'?(approach&&i===3?.51:.77+Math.random()*.15):Math.min(1.55,bar.beats-i)),gate);if(!electric&&style==='bossa'&&i===1&&bar.beats===4&&Math.random()<.75)bassNote(nearestPitch(ch.root,bassLast,28,47),t+d*.5,d*.38,gate)}
- if(approach){const to=pc(bandNext.root+(shape.arc===0?-1:1)),pitch=nearestPitch(to,line[3]??bassLast,30,51);bassNote(pitch,bar.start+(3+upbeat61(style,bar.chart.bpm))*d,.24*d,gate);}
+ const pulse=bar.sectionPulse65=sectionPulse65(bar,arranged);
+ const sparse=pulse?.two??arranged.sparse;
+ if(sparse&&line.length>=4){line[1]=null;line[3]=null;}
+ if(pulse?.two&&line[2]!=null){const fifth=qualities[bandChord.q].n.find(n=>n===6||n===7||n===8)??7;
+  line[2]=$('input').value==='mic'?bassMidi(bandChord.root+fifth):nearestPitch(bandChord.root+fifth,line[0],28,47);
+  bassLast=line[2];
+ }for(let i=0;i<bar.beats;i++){let t=bar.start+i*d,beat=i+ch.part*2;kit60(bar,t+Math.random()*.007,beat,d,gate);if(!electric&&line[i]!=null)bassNote(line[i],t+(i?Math.random()*.012:0),d*(sparse?Math.min(1.42,bar.beats-i):style==='swing'?(approach&&i===3?.51:.77+Math.random()*.15):Math.min(1.55,bar.beats-i)),gate);if(!electric&&style==='bossa'&&i===1&&bar.beats===4&&Math.random()<.75)bassNote(nearestPitch(ch.root,bassLast,28,47),t+d*.5,d*.38,gate)}
+ if(approach&&!sparse){const to=pc(bandNext.root+(shape.arc===0?-1:1)),pitch=nearestPitch(to,line[3]??bassLast,30,51);bassNote(pitch,bar.start+(3+upbeat61(style,bar.chart.bpm))*d,.24*d,gate);}
  if(phaseKind(bar.round,bar.chart)==='you')soloComp(bandChord,bar,gate);else{pianoCompBar(bandChord,bar,gate);studioLeadBar(bar,gate);}}
 function nextChart(prev,last){if((last?.round||1)<phaseTotal(prev))return prev;let repeat=$('repeat').value;if(repeat==='once')return null;let l=$('adaptive').checked?Math.max(prev.l,saved.unlocked):prev.l;if($('mode').value!=='free'&&$('adaptive').checked&&(!prev.t||$('harmony').value==='level')&&l===saved.unlocked&&saved.streak>=2&&l<10&&last){let completed=results.filter(x=>x.hit).length+(last.finalized?0:Number(last.hit)),n=results.length+(last.finalized?0:1);if(n&&completed/n>=.90)l++;}if(guided&&$('mode').value==='time'){let step=(prev.guideStep??guideStep)+1;let pool=tempoPool(preferredTempo,l),next=repeat==='loop'?pool.find(t=>t.id===prev.t?.id):nextTrioTune(pool,prev.t?.id);trioPinnedId=null;return guidedChart(l,step,next?.id);}if(repeat==='playlist'&&prev.t&&prev.t!==customTune){let pool=tempoPool(preferredTempo,l),t=nextTrioTune(pool,prev.t.id)||prev.t;let k=$('key').value==='original'?t.key:$('key').value==='random'?Math.floor(Math.random()*12):+$('key').value;return {...makeChart(t,k,l),style:t.style,bpm:$('playlistTempo').value==='song'?t.bpm:preferredTempo};}return {...makeChart(prev.t,prev.k,l),style:prev.style,bpm:prev.bpm,voice:prev.voice};}
 function rehearsalRange63(chart){

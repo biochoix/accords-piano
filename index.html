@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V87 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V88 — le trio qui s'adapte à toi</title>
 <style>
 #modeGuide66{border-left:3px solid #6b947d;background:#4b816419;padding:4px 8px;margin:3px 0 7px;border-radius:4px;font-size:clamp(11px,3vw,14px);line-height:1.26;color:var(--ink)}#modeGuide66[hidden]{display:none}#modeGuide66 p{margin:2px 0 0}
 
@@ -713,13 +713,15 @@ function toggleVirtual(n){if($('input').value!=='virtual'){if(running||calibrati
 function clearVirtual(){virtual.clear();if($('input').value==='virtual'){lastInput=[];paintKeys();showDetected([],grid[activeIndex])}}
 function setBeat(n){[...$('beats').children].forEach((el,i)=>el.classList.toggle('on',i===n))}
 // The 100% positions are calibrated faders, not equal source amplitudes.
-const liveTrim73=Object.freeze({piano:.49,bass:.83,drum:.62,solo:.51,master:.65});
-function bassPresence81(c){const eq=c.createBiquadFilter();eq.type='peaking';eq.frequency.value=245;eq.Q.value=.72;eq.gain.value=4.2;return eq;}
+const liveTrim73=Object.freeze({piano:.49,bass:1.04,drum:.62,solo:.51,master:.65});
+// Preserve the low fundamental but make pizzicato's upper partials legible on small speakers.
+function bassPresence81(c){const eq=c.createBiquadFilter();eq.type='peaking';eq.frequency.value=320;eq.Q.value=.58;eq.gain.value=8;return eq;}
+function bassBody88(c){const eq=c.createBiquadFilter();eq.type='lowshelf';eq.frequency.value=95;eq.gain.value=-2;return eq;}
 function refreshSliders(){for(let id of ['bass','drums','master','soloVol','pianoVol']){$(id+'Label').textContent=$(id).value+' %'}$('bpmLabel').textContent=$('bpm').value+' BPM';$('sensitivityLabel').textContent=['Faible','Normale','Forte'][+$('sensitivity').value];if($('guidePiano')){$('guidePiano').checked=$('pianoComp').checked;$('guidePianoVol').value=$('pianoVol').value;}if($('guideVol'))$('guideVol').value=$('master').value;if(ctx){pianoGain.gain.setTargetAtTime($('pianoComp').checked?+$('pianoVol').value/100*liveTrim73.piano:0,ctx.currentTime,.03);masterGain.gain.setTargetAtTime(+$('master').value/100*liveTrim73.master,ctx.currentTime,.03);bassGain.gain.setTargetAtTime(+$('bass').value/100*liveTrim73.bass,ctx.currentTime,.03);drumGain.gain.setTargetAtTime(+$('drums').value/100*liveTrim73.drum,ctx.currentTime,.03);soloGain.gain.setTargetAtTime($('solo').checked?+$('soloVol').value/100*liveTrim73.solo:0,ctx.currentTime,.03)}}
-async function audio(warm=false){if(!ctx){let AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio non disponible.');ctx=new AC();masterGain=ctx.createGain();bassGain=ctx.createGain();drumGain=ctx.createGain();soloGain=ctx.createGain();pianoGain=ctx.createGain();let limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-13;limiter.ratio.value=4;limiter.knee.value=12;limiter.attack.value=.008;limiter.release.value=.18;masterGain.connect(limiter).connect(ctx.destination);[drumGain,soloGain,pianoGain].forEach(g=>g.connect(masterGain));bassGain.connect(bassPresence81(ctx)).connect(masterGain);let room=ctx.createConvolver(),wet=ctx.createGain();if(window.JCClubRoom50)JCClubRoom50.bind(ctx,room,wet,'live');else wet.gain.value=0;soloGain.connect(room).connect(wet).connect(masterGain);let bassRoom=ctx.createGain(),drumRoom=ctx.createGain(),pianoRoom=ctx.createGain();bassRoom.gain.value=.14;drumRoom.gain.value=.25;pianoRoom.gain.value=.38;bassGain.connect(bassRoom).connect(room);drumGain.connect(drumRoom).connect(room);pianoGain.connect(pianoRoom).connect(room);noiseBuffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.65),ctx.sampleRate);let x=noiseBuffer.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;refreshSliders();}if(!samplesPromise)void loadSamples().catch(e=>console.warn('Banques audio',e));void loadExtraDrums85(ctx).catch(()=>{});void loadPiano86(ctx).catch(()=>{});void loadClubAcoustics().catch(e=>console.warn('Prises acoustiques',e));if(!warm&&ctx.state!=='running')await ctx.resume();return ctx;}
+async function audio(warm=false){if(!ctx){let AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio non disponible.');ctx=new AC();masterGain=ctx.createGain();bassGain=ctx.createGain();drumGain=ctx.createGain();soloGain=ctx.createGain();pianoGain=ctx.createGain();let limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-13;limiter.ratio.value=4;limiter.knee.value=12;limiter.attack.value=.008;limiter.release.value=.18;masterGain.connect(limiter).connect(ctx.destination);[drumGain,soloGain,pianoGain].forEach(g=>g.connect(masterGain));bassGain.connect(bassBody88(ctx)).connect(bassPresence81(ctx)).connect(masterGain);let room=ctx.createConvolver(),wet=ctx.createGain();if(window.JCClubRoom50)JCClubRoom50.bind(ctx,room,wet,'live');else wet.gain.value=0;soloGain.connect(room).connect(wet).connect(masterGain);let bassRoom=ctx.createGain(),drumRoom=ctx.createGain(),pianoRoom=ctx.createGain();bassRoom.gain.value=.14;drumRoom.gain.value=.25;pianoRoom.gain.value=.38;bassGain.connect(bassRoom).connect(room);drumGain.connect(drumRoom).connect(room);pianoGain.connect(pianoRoom).connect(room);noiseBuffer=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.65),ctx.sampleRate);let x=noiseBuffer.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;refreshSliders();}if(!samplesPromise)void loadSamples().catch(e=>console.warn('Banques audio',e));void loadExtraDrums85(ctx).catch(()=>{});void loadPiano86(ctx).catch(()=>{});void loadClubAcoustics().catch(e=>console.warn('Prises acoustiques',e));if(!warm&&ctx.state!=='running')await ctx.resume();return ctx;}
 function out(bus,gate){return gate?.[bus]||({bass:bassGain,drum:drumGain,solo:soloGain,piano:pianoGain}[bus])}function makeGate(){let o={};for(let k of ['bass','drum','solo','piano']){let g=ctx.createGain();g.gain.value=1;g.connect({bass:bassGain,drum:drumGain,solo:soloGain,piano:pianoGain}[k]);o[k]=g}return o;}function killGate(gate){if(!gate||!ctx)return;for(let g of Object.values(gate)){g.gain.cancelScheduledValues(ctx.currentTime);g.gain.setTargetAtTime(0,ctx.currentTime,.008);setTimeout(()=>{try{g.disconnect()}catch{}},500)}}
 function osc(t,f,len,amp,type,bus,gate,decay=true){let o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.00001,t);g.gain.linearRampToValueAtTime(Math.max(.00002,amp),t+.009);g.gain.exponentialRampToValueAtTime(Math.max(.00001,amp*(decay?.12:.6)),t+Math.max(.02,len*.65));g.gain.exponentialRampToValueAtTime(.00001,t+len);o.connect(g).connect(out(bus,gate));o.start(t);o.stop(t+len+.02)}
-function bassNote(n,t,d,gate,trim=1){if(playSample("bass",n,t,d,trim*(($('style')).value==='ballad'?.57:.62+Math.random()*.16),gate,"bass")){if(running||calibrating)lastBassEvents.push({n,t,end:t+d+.16});return;}let f=freq(n);osc(t,f,d,.62*trim,'sine','bass',gate);osc(t,f*2,Math.min(d,.25),.15*trim,'sine','bass',gate);osc(t,f*3,Math.min(d,.14),.045*trim,'sine','bass',gate);osc(t,f*4,Math.min(d,.07),.016*trim,'sine','bass',gate);if(running||calibrating)lastBassEvents.push({n,t,end:t+d+.16});}
+function bassNote(n,t,d,gate,trim=1){if(playSample("bass",n,t,d,trim*(($('style')).value==='ballad'?.57:.62+Math.random()*.16),gate,"bass")){if(running||calibrating)lastBassEvents.push({n,t,end:t+d+.16});return;}let f=freq(n);osc(t,f,d,.62*trim,'sine','bass',gate);osc(t,f*2,Math.min(d,.33),.16*trim,'sine','bass',gate);osc(t,f*3,Math.min(d,.22),.072*trim,'sine','bass',gate);osc(t,f*4,Math.min(d,.13),.028*trim,'sine','bass',gate);if(running||calibrating)lastBassEvents.push({n,t,end:t+d+.16});}
 function noise(t,len,amp,filter,frequency,gate){let s=ctx.createBufferSource(),g=ctx.createGain(),f=ctx.createBiquadFilter();s.buffer=noiseBuffer;f.type=filter;f.frequency.value=frequency;g.gain.setValueAtTime(.00001,t);g.gain.linearRampToValueAtTime(amp,t+.005);g.gain.exponentialRampToValueAtTime(.00001,t+len);s.connect(f).connect(g).connect(out('drum',gate));s.start(t,Math.random()*.1);s.stop(t+len+.01)}
 function drum(t,beat,style,d,gate,count=false){if(sampleBanks.drums&&!count){let hit=(n,when,amp,len=.6)=>{const sound=playSample('drums',n,when,len,amp,gate,'drum');if(sound&&gate===sessionGain)window.JCDrumGesture59?.(n,when,amp*2);return sound;};if(style==='swing'){hit(51,t,.34+(beat===1||beat===3?.1:0));if(beat===1||beat===3){hit(44,t,.25);hit(51,t+d*2/3,.23);if(Math.random()<.55)hit(38,t,.13,.24);}if(beat===0||beat===2)hit(36,t,.15,.3);if(Math.random()<.30)hit(38,t+d*(beat===1||beat===3?.67:.83),.045+Math.random()*.05,.13);}else if(style==='bossa'){hit(42,t,.24,.14);hit(42,t+d/2,.16,.13);if(beat===1||beat===3)hit(37,t,.38,.28);if(beat===0||beat===2)hit(36,t,.27,.25);if(beat===1)hit(36,t+d*.5,.16,.22);}else{hit(51,t,.17,.7);if(d>.86)hit(42,t+d*.5,.07,.17);if(beat===1||beat===3){hit(38,t,.09,.26);noise(t+d*.11,.14,.025,'bandpass',2900,gate);}if(beat===0)hit(36,t,.12,.3);}return;}if(count){noise(t,.06,beat===0?.40:.22,'highpass',3500,gate);return}if(style==='swing'){noise(t,.17,.19,'highpass',6300,gate);if(beat===1||beat===3){noise(t,.09,.16,'highpass',2200,gate);noise(t+d*2/3,.12,.13,'highpass',6500,gate)}if(beat===0||beat===2)osc(t,66,.11,.13,'sine','drum',gate)}else if(style==='bossa'){noise(t,.065,.16,'highpass',6100,gate);noise(t+d/2,.055,.12,'highpass',6500,gate);if(beat===1||beat===3)noise(t,.11,.16,'bandpass',1900,gate);if(beat===0||beat===2)osc(t,57,.15,.23,'sine','drum',gate)}else{noise(t,.22,.11,'highpass',4400,gate);if(beat===1||beat===3)noise(t,.17,.10,'bandpass',1400,gate);if(beat===0)osc(t,57,.14,.12,'sine','drum',gate)}}
 
@@ -3100,7 +3102,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
   window.JCClubScene50?.studio(null);
   if(previous){for(const x of previous.tracks.values()){
     for(const src of x.sources){try{src.stop();src.disconnect();}catch{}}
-    try{x.g.disconnect();x.pan?.disconnect();x.meter?.disconnect();}catch{}
+    try{x.g.disconnect();x.pan?.disconnect();x.meter?.disconnect();x.presence?.disconnect();}catch{}
    }try{previous.roomDispose?.();previous.master.disconnect();previous.limiter.disconnect();}catch{}}
   $('jcStudioStop44').disabled=true;$('jcStudioPlay44').disabled=!readyId;
   $('jcStudioMode47').disabled=!soloAssets;
@@ -3149,11 +3151,12 @@ void audio(true).then(warmElectric60).catch(()=>{});
    const baseKeys=tune.id==='evening'?new Set(['piano','bass','drum','guitar']):new Set(['piano','bass','drum']);
    function entry(k,channels){
      if(!map.has(k)){
-      const g=ctx.createGain();let pan;
-      if(channels===1&&ctx.createStereoPanner){pan=ctx.createStereoPanner();pan.pan.value=({piano:-.18,drum:.19,bass:0,...pans})[k]||0;g.connect(pan).connect(master);}
-      else g.connect(master);
+      const g=ctx.createGain();let pan,source=g,presence;
+      if(k==='bass'){presence=bassPresence81(ctx);presence.gain.value=5;g.connect(presence);source=presence;}
+      if(channels===1&&ctx.createStereoPanner){pan=ctx.createStereoPanner();pan.pan.value=({piano:-.18,drum:.19,bass:0,...pans})[k]||0;source.connect(pan).connect(master);}
+      else source.connect(master);
       const meter=ctx.createAnalyser();meter.fftSize=256;g.connect(meter);
-      map.set(k,{g,pan,meter,samples:new Float32Array(meter.fftSize),sources:[]});
+      map.set(k,{g,pan,meter,presence,samples:new Float32Array(meter.fftSize),sources:[]});
      }
      return map.get(k);
    }
@@ -3726,9 +3729,49 @@ void audio(true).then(warmElectric60).catch(()=>{});
      });
    },soon?740:1150);
  }
+ // Audience décor: separate from the two traveling musicians' seats and their glasses.
+ const public88=[
+  ['auditeur','#34595a','#c98e69','#352b31',.88,1.05,'lean','cap','#deb076'],
+  ['fumeur','#7e465e','#945f47','#221d24',1.09,.94,'smoke','cloche','#e1b172'],
+  ['buveur','#a0684a','#e2ad89','#654533',.79,.94,'sip','bob','#f6bd81'],
+  ['auditrice','#544c78','#b77857','#2a222a',.91,.84,'nod','band','#e0a268'],
+  ['buveuse','#636f4b','#8f5a41','#252228',1.12,1.02,'sip','cap','#e4bc90'],
+  ['fumeuse','#704b3f','#d49374','#573739',.80,.87,'smoke','bob','#d6a86f']
+ ];
+ function audience88(side){
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.classList.add('jc88-audience','jc88-'+side);
+   svg.setAttribute('viewBox','0 0 118 48');svg.setAttribute('aria-hidden','true');
+   const left=side==='gauche';
+   function person(x,dx,entry,i){
+     const [kind,cloth,tone,hair,sx,sy,act,hat,accent]=entry;
+     const hats={
+      cap:'<path d="M-8 12q-2-9 5-10 7-2 10 5l3 5q-5 2-12-.2z" fill="'+cloth+'" stroke="#b88a69" stroke-width=".6"/><path d="M-5 12q8 3 15 0" fill="none" stroke="'+accent+'" stroke-width=".75"/>',
+      cloche:'<path d="M-9 15Q-12 3 0 2q10 0 9 10l1 3q-10 3-19 0" fill="'+cloth+'" stroke="'+accent+'" stroke-width=".65"/><path d="M-8 13q7 2 17 0" fill="none" stroke="'+accent+'" stroke-width="1"/>',
+      bob:'<path d="M-9 22q-5-17 6-17 12-1 12 16l-2 4-2-6 0-5q-6 1-10-2l-1 10z" fill="'+hair+'"/>',
+      band:'<path d="M-9 13Q-7 3 0 4q8-2 9 10l-6-4-10 5z" fill="'+hair+'"/><path d="M-8 12q8-3 16-1l-1-2q-10-2-15 2" fill="'+accent+'"/><path d="M7 10q5-7 1-7-3 2-3 7" fill="'+accent+'"/>'
+     };
+     const glass=act==='sip'?'<g class="jc88-held"><path d="M10 26h6l-1.1 5h-3.8z" fill="#ca823e" stroke="#f3ce9c" stroke-width=".6"/><path d="M11 28h4" stroke="#ffe0a2" stroke-width=".45"/></g>':'';
+     const smoke=act==='smoke'?'<path d="m6 19 5-.9" stroke="#f2dcbc" stroke-width="1"/><circle cx="11" cy="18.1" r=".7" fill="#f58951"/><path class="jc88-smoke-trail" d="M11 18c7-4-5-7 1-11 3-2 3-4 0-6" fill="none" stroke="#e1cbc5" stroke-width=".85"/>':'';
+     return '<g transform="translate('+x+' 0)"><g transform="translate(0 '+dx+') scale('+sx+' '+sy+')"><ellipse cx="-2" cy="35" rx="13" ry="9" fill="#30202a" stroke="#81543e" stroke-width=".85"/><g class="jc88-guest jc88-'+act+'" style="--j88-delay:-'+(i*1.72+.35)+'s;--j88-duration:'+(7+i*.59)+'s"><path d="M-13 37q1-12 10-13 11-2 15 12l-1 5h-24z" fill="'+cloth+'" stroke="#ab8b7099" stroke-width=".6"/><path d="m-4 25 3 7 4-7m-2 7 2 7" fill="none" stroke="'+accent+'" stroke-width=".7"/><g class="jc88-head"><path d="M-8 14q0-8 8-7 7 0 7 8l2 2-2 2q-1 6-7 6-7 0-8-7z" fill="'+tone+'"/>'+hats[hat]+'<path d="M3 16h1.7m0 4h1.7" fill="none" stroke="#382832" stroke-width=".7" stroke-linecap="round"/>'+smoke+'</g><g class="jc88-arm"><path d="M-7 31q7 6 16-1" fill="none" stroke="'+cloth+'" stroke-width="4" stroke-linecap="round"/><circle cx="10" cy="29" r="2" fill="'+tone+'"/>'+glass+'</g></g></g></g>';
+   }
+   const cast=left?[public88[0],public88[1],public88[2]]:[public88[3],public88[4],public88[5]];
+   svg.innerHTML='<ellipse cx="57" cy="45" rx="53" ry="3" fill="#160d16" opacity=".8"/>'+person(28,left?2:7,cast[0],left?1:4)+person(59,left?2:0,cast[1],left?2:5)+person(89,left?8:9,cast[2],left?3:6)+'<path d="M41 40h36m-7 1-2 7m-20-7 2 7" stroke="#815344" stroke-width="2"/><ellipse cx="58" cy="39" rx="23" ry="3.1" fill="#5a3431" stroke="#aa7850" stroke-width=".7"/><path d="M56 39h4v-5h-4z" fill="#986248"/><path class="jc88-flame" d="M58 34q-3-.8 0-4 2 3 0 4" fill="#f4cc86"/>';
+   return svg;
+ }
+ function crowdCue88(view,playing,soloChanged){
+   const el=view.back80.room;
+   if(playing!==el.hasAttribute('data-playing88'))el.toggleAttribute('data-playing88',playing);
+   if(!playing||!enabled()||document.hidden){el.removeAttribute('data-applause88');clearTimeout(view.back80.applause88);return;}
+   if(soloChanged&&!el.hasAttribute('data-applause88')){
+     el.setAttribute('data-applause88','');
+     view.back80.applause88=setTimeout(()=>el.removeAttribute('data-applause88'),1450);
+   }
+ }
  function room80(scene,row){
    const room=document.createElement('div');room.className='jc80-room';room.setAttribute('aria-hidden','true');
    room.innerHTML='<span class="jc80-lamp"></span><span class="jc80-room-sign">SALON</span><div class="jc80-seat"></div><div class="jc80-seat"></div>';
+   room.append(audience88('gauche'),audience88('droite'));
    row.before(room);
    return {room,seats:[...room.querySelectorAll('.jc80-seat')],cast:new Map(),travel:new Map(),waiter82:makeWaiter82(room)};
  }
@@ -3857,6 +3900,29 @@ void audio(true).then(warmElectric60).catch(()=>{});
  .jc80-seat{width:53px;height:42px;transform:translateY(3px);opacity:.64;position:relative}
  .jc80-seat:not(:has(> .jc80-cameo))::after{content:'';position:absolute;bottom:6px;left:15px;width:33px;height:9px;border-radius:45%;background:#4f2e31;color:#794e3b;border-top:1px solid #976646}
  .jc80-seat[data-pending80]{visibility:hidden}
+ .jc88-audience{position:absolute;height:100%;width:clamp(74px,29%,144px);bottom:0;pointer-events:none;opacity:.92}
+ .jc88-gauche{left:clamp(8px,7%,40px)}.jc88-droite{right:clamp(8px,7%,40px)}
+ .jc88-head,.jc88-guest,.jc88-arm,.jc88-flame,.jc88-smoke-trail{transform-box:fill-box;transform-origin:50% 93%}
+ .jc88-smoke-trail{opacity:.42}
+ [data-motion="on"] [data-playing88] .jc88-head{animation:jc88-nod var(--j88-duration) var(--j88-delay) ease-in-out infinite}
+ [data-motion="on"] [data-playing88] .jc88-lean{animation:jc88-shift var(--j88-duration) var(--j88-delay) ease-in-out infinite}
+ [data-motion="on"] [data-playing88] .jc88-sip .jc88-arm{animation:jc88-sip var(--j88-duration) var(--j88-delay) ease-in-out infinite}
+ [data-motion="on"] [data-playing88] .jc88-smoke-trail{animation:jc88-smoke 4.7s var(--j88-delay) ease-out infinite}
+ [data-motion="on"] [data-playing88] .jc88-flame{animation:jc88-flame 2.4s ease-in-out alternate infinite}
+ [data-motion="on"] [data-applause88] :is(.jc88-nod,.jc88-lean) .jc88-arm{animation:jc88-cheer .37s .17s ease-in-out 3}
+ @keyframes jc88-nod{0%,11%,20%,51%,100%{transform:none}15%,58%{transform:translateY(.8px) rotate(5deg)}63%{transform:rotate(-4deg)}}
+ @keyframes jc88-shift{0%,33%,79%,100%{transform:none}43%,53%{transform:rotate(5deg)}}
+ @keyframes jc88-sip{0%,62%,98%,100%{transform:none}72%,84%{transform:translate(-5px,-10px) rotate(-17deg)}90%{transform:translate(-4px,-5px) rotate(-10deg)}}
+ @keyframes jc88-smoke{0%,8%{opacity:0;transform:scale(.3)}24%{opacity:.52}72%,100%{opacity:0;transform:translate(3.2px,-8px) scale(1.42)}}
+ @keyframes jc88-flame{0%,57%{transform:scale(.89);opacity:.84}75%,100%{transform:scale(1.1);opacity:1}}
+ @keyframes jc88-cheer{0%,100%{transform:none}50%{transform:translate(-2px,-4px) rotate(-18deg)}}
+ @media(max-width:500px){
+   .jc88-audience{width:clamp(68px,29%,120px)}
+   .jc88-gauche{left:3px}.jc88-droite{right:3px}
+   .jc80-room:has(.jc88-audience) .jc80-room-sign{display:none}
+ }
+ @media(prefers-reduced-motion:reduce){.jc88-audience *{animation:none!important}}
+
  .jc80-cameo{width:100%;height:100%;display:block}
  .jc82-waiter{position:absolute;height:44px;width:43px;left:0;bottom:-4px;z-index:2;pointer-events:none;opacity:.81;will-change:transform}
  .jc82-waiter[hidden]{display:none!important}.jc82-waiter svg{width:100%;height:100%;overflow:visible}
@@ -3985,7 +4051,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
   if(!presenting&&view.wasLive78)actor?.classList.add('jc78-empty');
   if(walkIn||walkOut)block80(view,cast,lead,oldSVG,bounds,newcomer,walkOut,walkIn);
   newcomer.querySelector('span').textContent=userSolo?'À toi au piano':titles[lead]||'Soliste';
-  view.present78=presenting;view.lead78=lead;view.row.dataset.cards=keys.join('|');serviceCue82(view,playing);
+  view.present78=presenting;view.lead78=lead;view.row.dataset.cards=keys.join('|');serviceCue82(view,playing);crowdCue88(view,playing,walkOut&&changed);
   [...view.row.children].forEach((card,i)=>{
    const k=keys[i],off=(levels[k]??1)<=.004||(i===2&&!presenting&&playing);
    card.classList.toggle('playing',playing&&!off);
@@ -4098,4 +4164,63 @@ void audio(true).then(warmElectric60).catch(()=>{});
  window.JCClubScene50={studio,stats:()=>({motion:enabled(),live:live.last,beat:live.b,studio:studioScene?.last,studioVisible:!!studioScene&&!studioScene.scene.hidden})};
 })();
 
-</script></body></html>
+</script><style id="jc88-compact-css">
+.jc88-viewbar{display:none}
+@media(min-width:901px){
+body:not(.recording-mode) .jc88-viewbar{display:flex;align-items:center;gap:6px;margin-left:auto;justify-content:flex-end;flex-wrap:wrap}
+.jc88-viewbar button{font-size:12px;padding:7px 10px;min-height:34px}.jc88-viewbar button[hidden]{display:none}
+body.jc88-compact:not(.recording-mode) main{padding-block:8px;gap:6px}
+body.jc88-compact:not(.recording-mode) .header-tag,body.jc88-compact:not(.recording-mode) header .brand p{display:none}
+body.jc88-compact:not(.recording-mode) .layout{display:block}
+body.jc88-compact:not(.recording-mode) .play-panel{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-areas:'labels labels' 'video video' 'stage focus' 'charts charts' 'solo solo' 'keys keys' 'transport transport' 'cue cue';align-items:start;gap:5px 8px;padding:8px;min-height:0}
+body.jc88-compact:not(.recording-mode) .play-panel>:has(>#phaseLabel){grid-area:labels}
+body.jc88-compact:not(.recording-mode) .play-panel>.jc84-intro{grid-area:video;margin:0}
+body.jc88-compact:not(.recording-mode) #clubStage{grid-area:stage;align-self:start}
+body.jc88-compact:not(.recording-mode) .play-panel>.jc76-song-note{grid-row:13;grid-column:1/-1}
+body.jc88-compact:not(.recording-mode) .play-panel>.piano-wrap{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:3px 8px}
+body.jc88-compact:not(.recording-mode) .piano-wrap>.row:first-child,body.jc88-compact:not(.recording-mode) .piano-wrap>.piano{grid-column:1/-1}
+body.jc88-compact:not(.recording-mode) .piano-wrap>.row,body.jc88-compact:not(.recording-mode) .piano-wrap>.test-help{margin:0}
+body.jc88-compact:not(.recording-mode) .play-panel>.hero{grid-area:focus;align-self:stretch;min-height:0;gap:2px;padding:5px 8px}
+body.jc88-compact.silent:not(.recording-mode) .play-panel>.hero{grid-column:1/-1}
+body.jc88-compact:not(.recording-mode) #grid.grid{grid-area:charts;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+body.jc88-compact:not(.recording-mode) #grid .measure .chord{min-height:34px;padding-block:2px}
+body.jc88-compact:not(.recording-mode) #grid .measure .chord strong{font-size:clamp(13px,1.3vw,20px)}
+body.jc88-compact:not(.recording-mode) #soloCue{grid-area:solo;margin:0}
+body.jc88-compact:not(.recording-mode) .play-panel>.piano-wrap{grid-area:keys}
+body.jc88-compact:not(.recording-mode) .play-panel .piano{height:clamp(51px,8vh,68px)}
+body.jc88-compact:not(.recording-mode) .play-panel>.transport{grid-row:7;grid-column:1/-1}
+body.jc88-compact:not(.recording-mode) .play-panel>#pianoRhythm61{grid-area:cue;margin:0!important}
+body.jc88-compact:not(.recording-mode) .play-panel>:has(>#clubIntro60){grid-row:9;grid-column:1}
+body.jc88-compact:not(.recording-mode) .play-panel>:has(>#clubFeel62){grid-row:9;grid-column:2}
+body.jc88-compact:not(.recording-mode) .play-panel>#rehearsalPanel63{grid-row:10;grid-column:1}
+body.jc88-compact:not(.recording-mode) .play-panel>:has(>#quickStatus){grid-row:10;grid-column:2}
+body.jc88-compact:not(.recording-mode) .play-panel>.stats{grid-row:11;grid-column:1/-1}
+body.jc88-compact:not(.recording-mode) .play-panel>.result{grid-row:12;grid-column:1/-1}
+body.jc88-compact:not(.recording-mode) .play-panel>.play-help{display:none}
+body.jc88-compact:not(.recording-mode) .guided-shell:not([data-jc88-open]){display:none}
+body.jc88-compact:not(.recording-mode) .guided-shell[data-jc88-open]{position:fixed;inset:56px 10px auto auto;z-index:10;width:min(385px,44vw);max-height:calc(100dvh - 66px);overflow:auto;overscroll-behavior:contain;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 35px #0008}
+body.jc88-compact:not(.recording-mode) .guided-shell[data-jc88-open]>.guide-bottom{order:-1;position:sticky;top:0;z-index:1;background:var(--panel);padding:3px 0}
+body.jc88-compact:not(.recording-mode) .guided-shell[data-jc88-open] .settings-shell{max-height:none}
+body.jc88-compact:not(.recording-mode) .guided-shell[data-jc88-open] .settings-content,body.jc88-compact:not(.recording-mode) .guided-shell[data-jc88-open] .guide-card{overflow:visible}
+}
+</style>
+<script>
+(()=>{
+ const panel=document.querySelector('.guided-shell'),header=document.querySelector('main>header'),library=document.getElementById('openPrivateLibrary');
+ if(!panel||!header||!library)return;
+ const b=document.body, bar=document.createElement('div'), desktop=matchMedia('(min-width:901px)');
+ bar.className='jc88-viewbar';panel.id='jc88-guide-panel';
+ const make=(label,action)=>{const a=document.createElement('button');a.type='button';a.textContent=label;a.onclick=action;bar.append(a);return a;};
+ make('Bibliothèque',()=>library.click());
+ let detailed=false;try{detailed=localStorage.getItem('jazzcompanion-view88')==='detailed'}catch{}
+ const setPanel=open=>{panel.toggleAttribute('data-jc88-open',open);settings.setAttribute('aria-expanded',String(open));if(open){panel.tabIndex=-1;panel.focus({preventScroll:true});}else if(panel.contains(document.activeElement)){settings.focus({preventScroll:true});}};
+ const settings=make('Réglages et conseils',()=>setPanel(!panel.hasAttribute('data-jc88-open')));
+ settings.setAttribute('aria-controls',panel.id);settings.setAttribute('aria-expanded','false');
+ const view=make('Vue détaillée',()=>{detailed=!detailed;try{localStorage.setItem('jazzcompanion-view88',detailed?'detailed':'compact')}catch{};setPanel(false);sync();});
+ const sync=()=>{b.classList.toggle('jc88-compact',desktop.matches&&!detailed);settings.hidden=detailed;view.textContent=detailed?'Vue Jeu':'Vue détaillée';};
+ if(desktop.addEventListener)desktop.addEventListener('change',()=>{setPanel(false);sync()});else desktop.addListener(()=>{setPanel(false);sync()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&!document.querySelector('.jc84-intro')&&b.classList.contains('jc88-compact')&&panel.hasAttribute('data-jc88-open')){setPanel(false);e.preventDefault();}});
+ header.append(bar);sync();
+})();
+</script>
+</body></html>

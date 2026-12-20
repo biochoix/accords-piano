@@ -903,8 +903,8 @@ const leaves103=[...leavesA103,
 ];
 function walkLine103(ch,next,bar){
  const c=bar.chart,id=c.t?.id;
- if(!['uva4345','leaves','bossa'].includes(id)||personalScores[id]||importedThemes[id]||!liveFeel62()||$('input').value==='mic')return null;
- const m=ch.measure-1,delta=c.k-c.t.key,phase=phaseKind(bar.round,c);
+ if(!['uva4345','leaves','bossa'].includes(id)||(id==='uva4345'&&!handy99(c))||!liveFeel62()||$('input').value==='mic')return null;
+ const m=ch.measure-1,delta=c.k-7,phase=phaseKind(bar.round,c);
  const resolve=n=>nearestPitch(n+delta,n,28,48);
  if(id==='bossa'){
   if(c.style!=='bossa')return null;
@@ -914,6 +914,11 @@ function walkLine103(ch,next,bar){
   return bar.beats===2?[r,null]:[r,null,second,null];
  }
  if(c.style!=='swing')return null;
+ if(id==='leaves'&&personalScores[id]){
+  const base=baseLibrary.find(t=>t.id===id);
+  const h=base&&(c.leavesGrid103??=parseChart(base.chart))[bar.idx];
+  if(!h||h.measure!==ch.measure||h.part!==ch.part||h.beats!==ch.beats||pc(h.r+delta)!==ch.root||h.q!==ch.q)return null;
+ }
  const row=id==='leaves'?leaves103[m]:m<12?blues103[m]:m>=28?(phase==='band'&&bar.round%2?blues103:refrain103)[m-28]:null;
  if(!row)return null;
  const offset=ch.part*2,notes=row.slice(offset,offset+bar.beats).map(resolve);
@@ -1409,7 +1414,7 @@ function electricComp90(ch,next,bar,gate){
  const note=(root,delta,ref)=>nearestPitch(pc(root+delta),ref,33,49);
  const root=note(ch.root,0,39), f=note(ch.root,fifth,root), a=note(next?.root??ch.root,-1,root), g=note(ch.root,third,root), o=note(ch.root,0,46);
  let line;
- if(buf.t?.id==='bossa'&&buf.style==='bossa'&&liveFeel62()&&!personalScores.bossa&& !importedThemes.bossa&&bars===4){
+ if(buf.t?.id==='bossa'&&buf.style==='bossa'&&liveFeel62()&&bars===4){
   const turn=[3,7,11,14].includes(m),solo=phaseKind(bar.round,buf)==='band';
   // A soft anticipation into the bridge and a breath before the cadence.
   line=[[0,root,1.31,.31],[2,f,turn?.98:1.28,.266]];

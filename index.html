@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V74 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V75 — le trio qui s'adapte à toi</title>
 <style>
 #modeGuide66{border-left:3px solid #6b947d;background:#4b816419;padding:4px 8px;margin:3px 0 7px;border-radius:4px;font-size:clamp(11px,3vw,14px);line-height:1.26;color:var(--ink)}#modeGuide66[hidden]{display:none}#modeGuide66 p{margin:2px 0 0}
 
@@ -1278,7 +1278,7 @@ function clubIcon(v){
 }
 function initClub(){
  const panel=document.querySelector('.play-panel');if(!panel)return;
- const box=document.createElement('section');box.id='clubStage';box.className='club-stage';box.innerHTML='<div class="club-top"><span>● JAZZ CLUB · LIVE</span><span id="clubNow">Le groupe se prépare</span></div><div class="club-band" id="clubBand"></div><div class="club-break" id="clubBreak" hidden><div class="club-top"><span>ENTRACTE · PROCHAIN MORCEAU</span><b id="clubSeconds">10 s</b></div><h2 id="clubNext"></h2><p id="clubMeta"></p><strong id="clubFactLabel"></strong><p id="clubFact"></p><div class="club-track"><i id="clubProgress"></i></div></div>';
+ const box=document.createElement('section');box.id='clubStage';box.className='club-stage';box.innerHTML='<div class="club-top"><span class="jc75-marquee">◆ SPEAKEASY · 1928</span><span id="clubNow">Le groupe se prépare</span></div><div class="club-band" id="clubBand"></div><div class="club-break" id="clubBreak" hidden><div class="club-top"><span>ENTRACTE · PROCHAIN MORCEAU</span><b id="clubSeconds">10 s</b></div><h2 id="clubNext"></h2><p id="clubMeta"></p><strong id="clubFactLabel"></strong><p id="clubFact"></p><div class="club-track"><i id="clubProgress"></i></div></div>';
  panel.prepend(box);clubStage=box;clubPaint(null,false);
  const roomSettings=document.createElement('div');roomSettings.className='club-room-controls';panel.insertBefore(roomSettings,box.nextSibling);
  window.JCClubRoom50?.control(roomSettings);
@@ -2831,6 +2831,12 @@ void audio(true).then(warmElectric60).catch(()=>{});
   }[w.hat]||'';
   return {cloth,front,hat};
  }
+ function whisky75(x,y,decanter=false){
+  return '<g class="jc75-whisky" aria-hidden="true" transform="translate('+x+' '+y+')">'+
+   '<ellipse cx="0" cy="13" rx="14" ry="3" fill="#59303b" stroke="#b88a5c" stroke-width=".8"/>'+
+   (decanter?'<path d="M-12 10V1l2-3v-6h4v6l2 3v9z" fill="#6b4c39" stroke="#d3ad79" stroke-width=".8"/><path d="M-11 3h6v6h-6z" fill="#bf743b"/><path d="M-10-8h4" stroke="#ecd29b" stroke-width="1.6"/>':'')+
+   '<path d="M-4 0H9L7 12H-2z" fill="#645956" fill-opacity=".72" stroke="#edcd93" stroke-width="1"/><path d="M-3 5H8L7 11H-2z" fill="#df933d"/><path d="m0 4 3-2 2 3-3 2zM4 5l3-1 1 4-3 1z" fill="#ffe2a6" fill-opacity=".68"/><path d="m-2 2 1 7m7-5-1 6" stroke="#fff1bc" stroke-width=".65" stroke-opacity=".8"/><path d="M-1 12H7" stroke="#f3c477" stroke-width="1.35"/></g>';
+ }
  function cigarette74(rest){
   return '<g class="jc74-cigarette '+(rest?'jc74-rest':'jc74-prop')+'" aria-hidden="true">'+
    (rest?'<path d="M61 39l7 1" stroke="#e8dcc5" stroke-width="1.65"/><circle cx="68" cy="40" r=".9" fill="#d98858"/>':
@@ -2963,21 +2969,28 @@ void audio(true).then(warmElectric60).catch(()=>{});
    else if(v==='vibes')art='<path d="m17 86-4 15m84-16 4 16" stroke="#aa8863" stroke-width="2"/><path d="M15 68h82l6 17H9z" fill="#b18969" stroke="#f6d79d"/><path d="M20 70l-3 12m12-12-2 12m12-12-1 12m11-12v12m10-12v12m10-12 1 12m9-12 2 12m8-12 3 12" stroke="#6b4c48" stroke-width="2"/>'+arms('');
    else if(v==='clarinet')art='<path d="m59 39 15 35 6 7-5 2-6-9-13-34z" fill="#28232a" stroke="#deb285" stroke-width="1.2"/><path d="m61 51 4-1m0 8 3-1m-1 8 4-1m0 9 4-2" stroke="#e4cca4" stroke-width="1.5"/>'+arms('');
    else art='<path d="M79 40v56m-9 2h18" stroke="#b48f74" stroke-width="2"/><rect x="73" y="34" width="12" height="15" rx="4" fill="#a98678" stroke="#e6c6a0"/><path d="M75 38h8m-8 3h8m-8 3h8" stroke="#493d4b" stroke-width="1"/>'+arms('');
-   if(v==='piano')art+=cigarette74(false);
+   if(v==='piano')art+=cigarette74(false)+whisky75(16,60,true);
+   if(v==='bass')art+=whisky75(15,76);
    el.innerHTML='<svg viewBox="0 0 112 112" aria-hidden="true">'+defs(v+'-'+zone)+'<ellipse cx="57" cy="103" rx="45" ry="5" fill="#0c0810" opacity=".62"/><g class="jc50-figure">'+face+art+'</g></svg>';
   const label=document.createElement('span');label.textContent=titles[v]||'Soliste';el.append(label);rig59(el,v);return el;
  }
  const style=document.createElement('style');style.textContent=`
- .jc50-scene{isolation:isolate;border-color:#77523e;background:radial-gradient(ellipse at 74% -35%,#9f693748 0%,transparent 58%),radial-gradient(ellipse at 18% 0%,#8c4f513d,transparent 58%),linear-gradient(180deg,#2c2029,#151721 72%,#241c25);padding:11px 11px 8px;box-shadow:inset 0 0 0 1px #ffbd7b12}
+ .jc50-scene{isolation:isolate;overflow:hidden;border-color:#a17242;background:radial-gradient(ellipse at 53% -52%,#cf853765 0%,transparent 68%),linear-gradient(100deg,#401925 2%,transparent 29% 72%,#401925 98%),linear-gradient(180deg,#342126,#18141a 77%,#382129);padding:11px 11px 8px;box-shadow:inset 0 0 0 2px #deae5e25}
+ .jc50-scene .jc75-marquee{display:inline-block;color:#f2ca84;border-block:1px solid #d5a35b78;background:#241419b0;padding:2px 6px;white-space:nowrap;line-height:1.2;font-family:Georgia,serif;font-weight:700;letter-spacing:.11em}
+ .jc75-backdrop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+ .jc75-haze{position:absolute;inset:27% -14% 12%;pointer-events:none;z-index:-1;overflow:hidden}
+ .jc75-haze i{position:absolute;inset:30% -12% 0;background:radial-gradient(ellipse at 24% 72%,#edd5c94b 0,transparent 30%),radial-gradient(ellipse at 65% 32%,#ead4cf42 0,transparent 36%);opacity:.61;animation:jc75-haze 9s linear infinite alternate}
+ .jc75-haze i+i{opacity:.42;animation-delay:-5s;animation-direction:alternate-reverse;transform:scaleX(-1)}
+ @keyframes jc75-haze{from{transform:translateX(-11%) translateY(3%) scaleX(1.05);opacity:.34}to{transform:translateX(10%) translateY(-9%) scaleX(1.16);opacity:.68}}
  .jc50-scene::before{content:'';position:absolute;inset:auto 0 23px;height:40px;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 43px,#c3976720 44px 45px),linear-gradient(0deg,#56342664,#83634112);border-top:1px solid #d59d691b;pointer-events:none}
  .jc50-scene .club-top{color:#edcfad;font-weight:650;letter-spacing:.065em;min-width:0}.jc50-scene .club-top>span:last-child{text-align:right}
  .jc50-scene .club-band{gap:5px;margin:6px 0 8px}.jc50-scene .jc50-player{border:1px solid #d5a17613;border-radius:10px;padding:3px 1px 5px;background:radial-gradient(ellipse at 65% 42%,#c4996330,transparent 75%),#24202b85;overflow:hidden;opacity:.78;transition:opacity .16s ease,background .22s ease}
  .jc50-scene .jc50-player::before{content:'';position:absolute;inset:2px;border:1px solid #e6bb7525;border-radius:8px;pointer-events:none}
  .jc50-scene:has(.jc50-player.playing) .jc74-rest{display:none}
  .jc50-scene:not(:has(.jc50-player.playing)) .jc74-prop{display:none}
- .jc74-wisp{fill:none;stroke:#e6d9cd;stroke-width:1.75;stroke-linecap:round;opacity:.21;animation:jc74-smoke 3.9s linear infinite;transform-origin:0 0}
+ .jc74-wisp{fill:none;stroke:#edddd1;stroke-width:2.55;stroke-linecap:round;opacity:.27;animation:jc74-smoke 3.9s linear infinite;transform-origin:0 0}
  .jc74-wisp2{animation-delay:-1.9s;opacity:.14}
- @keyframes jc74-smoke{0%{opacity:0;transform:translate(0,3px) scale(.5)}24%{opacity:.34}75%{opacity:.18}100%{opacity:0;transform:translate(5px,-12px) scale(1.25,1.08)}}
+ @keyframes jc74-smoke{0%{opacity:0;transform:translate(0,3px) scale(.5)}24%{opacity:.60}60%{opacity:.35}100%{opacity:0;transform:translate(4px,-15px) scale(1.65,1.35)}}
  .jc50-scene[data-motion="off"] .jc74-wisp{opacity:.15}
  .jc50-scene .jc50-player.playing{opacity:1}.jc50-scene .jc50-player.jc50-off{opacity:.42}.jc50-scene .jc50-player.lead{filter:none;border-color:#d6ad6e76;background:radial-gradient(ellipse at 58% 30%,#eead5540,transparent 79%),#362735c0}
  .jc50-scene .jc50-player svg{max-width:92px;width:100%;height:auto}.jc50-scene .jc50-player span{font-size:clamp(8px,2.4vw,11px);font-weight:550;white-space:normal;line-height:1.13;color:#efdcc4}
@@ -3003,6 +3016,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
  try{autoMotion=localStorage.getItem('jazzclub-stage-motion-v50')!=='0';}catch{}
  const enabled=()=>!reduce.matches&&autoMotion;
  function barline(scene){
+  scene.insertAdjacentHTML('afterbegin','<svg class="jc75-backdrop" viewBox="0 0 600 155" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#d5aa64" stroke-opacity=".42" vector-effect="non-scaling-stroke"><path d="M5 70V5h130M10 55V10h100M15 43V15h68M595 70V5H465M590 55V10H490M585 43V15h-68M5 115v35h170m-165-23v18h104m481-30v35H425m165-23v18H486"/><path d="M245 5h45l10 7 10-7h45M270 2l30 6 30-6M25 35l12 12-12 12-12-12zm550 0 12 12-12 12-12-12z"/></g></svg><div class="jc75-haze" aria-hidden="true"><i></i><i></i></div>');
   const f=document.createElement('div');f.className='jc50-footer';
   const label=document.createElement('strong');label.textContent='En attente';f.append(label);
   const beats=document.createElement('div');beats.className='jc50-beats';beats.setAttribute('aria-hidden','true');

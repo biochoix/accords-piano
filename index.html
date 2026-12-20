@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V78 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V79 — le trio qui s'adapte à toi</title>
 <style>
 #modeGuide66{border-left:3px solid #6b947d;background:#4b816419;padding:4px 8px;margin:3px 0 7px;border-radius:4px;font-size:clamp(11px,3vw,14px);line-height:1.26;color:var(--ink)}#modeGuide66[hidden]{display:none}#modeGuide66 p{margin:2px 0 0}
 
@@ -1267,16 +1267,97 @@ function history76(t){
  const fact=personal?.anecdote||x?.[1]||(t.recording76?'Ton fichier ne permet pas de confirmer l’édition de cet enregistrement.':(pub?.author&&!/^(spiritual|.*folk song)$/i.test(pub.author)?pub.author+' · ':'')+musicalNote76(t));
  return {date,fact,source:personal?.historyUrl||x?.[2]||pub?.sourceScore||pub?.source||'',kind:personal?.anecdote||x?.[1]?'Anecdote':t.recording76?'Enregistrement':'À l’oreille'};
 }
+const videoTracks79={"saints":[["8KRcyduODa8",true,"Dr. John · piano solo"],["USpYJB6rdRs",false,"Louis Armstrong · version jazz"]],"chariot":[["hw2NCpmZSr0",true,"Cyrus Chestnut · piano solo"],["GUvBGZnL9rE",false,"Fisk Jubilee Singers · version historique"]],"moses":[["_b_PYveu9fM",true,"Debbie Denke · deux versions pour piano solo"],["uW3EAmKESKA",false,"Louis Armstrong · version chantée"]],"grace":[["R1l88o8HhCw",true,"Jacob Koller · arrangement jazz pour piano"]],"michael":[["5dwNb5vyxuo",true,"EniaPiano · piano solo"]],"susanna":[["pEndjoku_H8",true,"Leila Fletcher Piano Course · piano solo"]],"riverside":[["ChI5eoFNPDo",true,"Piano solo jazz · version pédagogique"],["ASgRqF_9IH0",false,"Sister Rosetta Tharpe · enregistrement audio"]],"auld":[["Fu7ov-9M4OM",true,"Paul Tobey · arrangement pour piano jazz"],["7MX60CAaDbQ",false,"Eddi Reader · version chantée au Parlement écossais"]],"whoopee":[["0CUXRiebq78",true,"Louis Armstrong et Oscar Peterson · chant et piano"],["APVNWtbccPo",false,"Ella Fitzgerald · version chantée"]],"butterfly":[["AhCwRlNexA0",true,"Art Tatum · piano solo"],["c0Mso6s7YXs",false,"Benny Goodman Quartet · clarinette"]],"bossa":[["lTpl_6Moo24",true,"Jacob Koller · arrangement jazz piano"],["0-WS5G6E7tM",false,"Joe Henderson · Blue Note, avec McCoy Tyner au piano"]],"sowhat":[["KJEzFvXx3Xw",false,"Miles Davis · version studio avec Bill Evans"],["zqNTltOGh5c",false,"Miles Davis · version live avec Wynton Kelly"]],"takefive":[["JXi3rHqnAIU",true,"Dave Brubeck Quartet · concert en Belgique"],["ryA6eHZNnXY",true,"Dave Brubeck Quartet · version studio"]],"lullaby":[["7zJnoQiIqDU",true,"George Shearing · piano et contrebasse"],["jkxP1mJ9pvs",false,"Ella Fitzgerald · version chantée"]],"uva3690":[["exgEAT4h3oc",true,"Eldar Djangirov · piano solo, version Art Tatum"],["skr4rkz97zI",false,"Original Dixieland Jazz Band · disque RCA Victor"]],"uva3686":[["5Z1HgIQQNG8",false,"Django Reinhardt · guitare jazz manouche"]],"uva3691":[["B-ZHLVX12vE",false,"Madeleine Peyroux · version chantée"],["OAQ13JBK4wI",false,"Louis Armstrong et Bunk Johnson"]],"uva3825":[["wfx7yzO7IdE",false,"Édouard Pennes · live avec Bastien Brison au piano"],["GPUpUf5qDpQ",false,"Bix Beiderbecke · jazz classique"]],"uva3864":[["rnHQ9IfRzr8",false,"Benny Goodman et Charlie Christian"]],"uva3774":[["5Rp19TjYLfo",true,"Nina Simone · chant et piano en concert à Antibes"],["kxTyV_cBz7o",false,"Bessie Smith · version chantée"]],"uva4116":[["_ge04_Zemks",true,"Oscar Peterson · piano"]],"uva3781":[["IlFXYKqw2nQ",false,"Louis Armstrong · version chantée"]],"uva4173":[["eBhjFszp7Z4",false,"Louis Armstrong & His Orchestra"],["3rq2m3y8Fpg",false,"Django Reinhardt et Stéphane Grappelli · version manouche"]],"uva3822":[["2K30KOt3IYk",true,"Count Basie et Oscar Peterson · duo de pianos"],["X4dB047-ivY",true,"Joe Webb Trio · version live"]],"uva4001":[["dL1SdTXsNKM",false,"Lorenzo Baldasso Trio · avec David Boeddinghaus au piano"],["YUjlVD5-GzI",false,"Benny Goodman Quartet · enregistrement de 1937"]],"uva4171":[["biBo651d1Nk",false,"Enoch Light · version orchestrale"]],"uva4064":[["PA7wIHoIIpY",false,"Sarah Vaughan · Swingin’ Easy"]],"uva3833":[["g2UfwaYsJbM",true,"Fats Waller · piano"]],"uva4211":[["Gacu7U8xsUI",true,"Hugh Laurie · chant et piano"]],"uva4060":[["W6u1R9tpPUg",false,"Bessie Smith · avec Porter Grainger au piano"]],"uva3745":[["MP1mtU78AM4",false,"Louis Armstrong · version chantée"]],"uva3845":[["Aw9V6a6ereo",false,"The Mills Brothers · version vocale"]],"uva3710":[["dLUl3-g8Se8",false,"Billie Holiday · avec Teddy Wilson au piano"]],"uva3980":[["EQ7sVbTOp_s",true,"Oscar Peterson, Ray Brown et Milt Jackson · live au Blue Note"]],"uva4208":[["YVgUlln_dcc",false,"Dutch Swing College Band"]],"uva4190":[["Jskis0Z2b_o",false,"Chet Baker · enregistrement vocal"]],"uva3772":[["-Snq1cdPjVE",false,"Louis Armstrong & His All-Stars"]],"uva4107":[["sF0f1TFx-0Q",false,"Jerry Murad’s Harmonicats · en concert"]],"uva3708":[["qzflx6A9dCo",false,"Benny Goodman et son sextette"]],"uva4003":[["v_livHnBbnk",false,"Ella Fitzgerald · version chantée"]],"uva3711":[["K5ems0U2YAk",false,"Paul Robeson · restauration d’archive"]],"uva4356":[["W8iDaux2Umw",false,"Louis Armstrong · avec Billy Kyle au piano"],["NxV22T8sXFs",false,"Lena Horne et Henry Levine · archive Victor"]],"uva3756":[["5S6P0dFCReQ",false,"Paul Whiteman et son orchestre · 1922"]],"uva4183":[["JKy9LVVZJWI",false,"Joseph C. Smith et son orchestre · archive de 1921"]],"uva3790":[["_6UL8PAoPaU",false,"Louis Armstrong · version jazz"]],"uva4170":[["iG76_SoROcU",true,"Nina Simone · chant et piano"]],"uva4037":[["39RBm4tH9cA",false,"Mississippi John Hurt · chant et guitare"],["CiuSDFsirlM",true,"Jelly Roll Morton · piano et chant, archive Library of Congress"],["HHE_E14vpgE",false,"Mississippi John Hurt · chant et guitare"]],"uva4199":[["QwZfErP1EJ0",false,"Odetta · spiritual"]],"uva4224":[["Bvu4_KtSYYk",false,"Clyde McCoy · version Decca 1935"]],"uva4129":[["V699ok6rWlE",false,"Frank Sinatra · version chantée"]],"uva3715":[["y06dnXpEoQw",false,"Bessie Smith · version chantée"]],"uva4149":[["Ti-FtTz8t5U",false,"Johnny Cash · version chantée"]],"uva4147":[["p19UCCNbxlQ",false,"Benny Goodman Quartet"]],"uva4148":[["lla4fjA_1OI",true,"Jelly Roll Morton · piano et ensemble"]],"uva3957":[["aysOUiF8R_4",true,"Duke Ellington et Johnny Hodges · piano et saxophone"]],"uva4168":[["Am4DUFJG69s",false,"Bessie Smith · version chantée"]],"uva4013":[["luUtx4oItf8",false,"Harry James · version orchestrale"]],"uva4082":[["nEP1vnYwCNU",false,"Duke Ellington · prise de 1928"]],"uva3754":[["gOEXCb86WMc",false,"Benny Goodman · version swing"],["RFIszbRonPs",true,"Fats Waller · chant et piano, Victor 1935"]],"uva4244":[["cZAodiybmPg",false,"Bing Crosby et Louis Armstrong"]],"uva3806":[["tnFWgQT0bZQ",true,"Aaron Robinson · piano solo"],["aVmcMKSbY6M",false,"Sam Levine · Dixieland"]],"uva4158":[["mql20W_jpTM",false,"Frankie Trumbauer et Bix Beiderbecke · 1927"]],"uva4176":[["YA-lfB4efp0",true,"Felix Sun Music · piano solo"],["hrCK_EVjcZ0",false,"Michael Martin Murphey · version country"]],"uva3832":[["k8cSx5H4wCk",true,"Joe Hume · piano solo"],["j1fuHaeu8hU",false,"Maxine Sullivan · jazz vocal"],["p0KQLJwMDzc",false,"Peter Hollens · version a cappella"]],"uva4076":[["U8sJCgLFUPM",true,"Alexander Sandor · piano solo"],["QJzsV9Mscgk",false,"Benny Goodman avec Teddy Wilson · concert"]],"uva4143":[["W3nkCC7rpSc",true,"Rumiantsev, Itaya et Kobayashi · concert de pianos"],["AJ9iAZf4S24",false,"Louis Armstrong & His All Stars · archive 1955"]],"uva3775":[["5TyZnHbD4Pw",true,"RagtimeDorianHenry · piano blues"],["hTVaLAvKg_E",false,"Louis Armstrong & His All Stars · avec Billy Kyle au piano"]],"uva4273":[["XiNslvyDvIs",true,"Jaime Weytens · piano solo"],["LLtBJcaY1kw",false,"Pepe Romero · guitare"]],"uva3936":[["q5SmYFgBgdE",true,"Mariano Vazquez · piano solo"],["3XO52bbhQh4",false,"Jascha Heifetz et Emanuel Bay · violon et piano"]],"uva3685":[["PE0lS5WWTn4",true,"Fred Feild · chant et piano d’après la partition"],["Ovy6rknFWnk",false,"Bert Williams · enregistrement de 1906"]],"uva4119":[["z3giCJ2KU1c",true,"Loren DiGiorgi · piano solo"],["wcbVdXW6Kbk",true,"Clara Osowski et Philip Brunelle · chant et piano"],["6aQXvbjfAGE",false,"Yo-Yo Ma et Alison Krauss · violoncelle et chant"]],"uva4316":[["PJQgX9RC2AI",true,"Hymns Made Fresh · piano, sous le titre We Shall Not Be Moved"],["vdF63_M-Hjw",false,"Mississippi John Hurt · chant et guitare"]],"uva4345":[["DK6ZKMPfWG4",true,"Arthur Migliazza · piano solo boogie et stride"],["z-Mpb9Lx5UM",true,"Earl Hines · piano solo"],["RlxWyLsZ5yU",false,"Bessie Smith · version chantée"]],"uva3768":[["wnXN8f-SLeE",true,"Frank Graves · piano solo"]],"uva3910":[["l9zQph-kfvs",false,"Al Jolson · enregistrement de 1921"]],"uva4352":[["Xb_CGcFJKBk",false,"Tuba Skinny et Potato Head Jazz Band · live"]],"uva3971":[["S3ah7cg35NI",false,"Benny Goodman · avec Jess Stacy au piano"]],"uva3976":[["qQVuuhCaOG0",true,"Sheet Music Singer · chant et piano"],["m1rNyxEvmuk",true,"Louis Player Piano · rouleau de piano"]],"uva3734":[["dK_3EzjdUEE",true,"Fats Waller · chant et piano"]],"uva3995":[["oIPySLfPzbY",true,"RagtimeDorianHenry · piano ragtime"],["Tc75US1zlJA",false,"Louis Armstrong & His Orchestra · avec Luis Russell au piano"]],"uva4302":[["dliD9JuBRus",false,"Raymond Devos et Christian Morin · Alain Morisod au piano"],["4rrZ8Y1KcGQ",false,"David Lukács Chamber Jazz Trio"]],"uva4280":[["O9iOIJAhGMg",false,"Bob Scobey’s Frisco Jazz Band · Ralph Sutton au piano"]],"uva3907":[["x572VCkb2ec",true,"Jo Ann Castle · piano ragtime"],["j7mta_BNBTw",false,"Wilbur Sweatman · disque de 1916"]],"uva3753":[["LOziuEnHO9M",false,"Melissa Manchester et Barry Manilow"],["wle1xbaZQro",false,"The Chordettes · version vocale"]],"uva3894":[["2_AHeTW5sLg",true,"Piano with Beth · duo piano"]],"uva4097":[["NWe2uNOM0mQ",true,"Christina Pepper · piano solo"]],"uva3704":[["AhH24PJEsqo",false,"Preservation Hall Jazz Band"],["wgPweZX9JxI",true,"Sheet Music Singer · chant et piano d’après la partition"]],"uva4099":[["z5AxPo56HQg",false,"Benny Goodman Quartet · avec Teddy Wilson au piano"]],"uva3807":[["ODidvPmnec0",true,"Michael Allen Harrison · piano solo"]],"uva3860":[["LGbNvGtAMWg",true,"Sheet Music Singer · chant et piano"]],"uva4297":[["QptgDy8TbCM",false,"Alice Cooper et Bob Ezrin · chant et clavier"]],"uva4122":[["Ki5ryIYB5Po",true,"Felix Sun Music · piano solo"]],"uva3981":[["CRNiRKeAR1E",true,"Richard Zimmerman · piano ragtime"]],"uva4260":[["PTdWQdxCUFM",true,"Joan Morris et William Bolcom · chant et piano"]],"uva3707":[["k7bGw1EvN6w",true,"Jelly Roll Morton · piano et chant"],["IN9P3GKaP8U",false,"Frankfurt Radio Big Band · live"]],"uva3914":[["4p6PTYInGfk",false,"Studio Talk · quartette vocal"]],"uva4223":[["ZH9kpVyrqsM",true,"Felix Sun Music · piano solo"]],"uva4210":[["9zLJ3cZ03xM",true,"Sheet Music Singer · chant et piano"]],"uva3887":[["3uWCx-5-OUU",true,"Peter Hostage · piano stride"],["nZazFYqtQC0",false,"Benny Goodman et Teddy Wilson · version jazz live"]],"uva4008":[["3syX6InSRVU",true,"Sheet Music Singer · chant et piano"],["HSYcDrSwskE",false,"Paul Whiteman · archive 1920"]],"uva3703":[["_hF05ik5TFQ",false,"Louis Prima · version chantée"]],"uva3927":[["JZj1mnukLTM",true,"Dennis Frayne · piano solo"],["SDvYBCZwMIk",false,"Bruce Springsteen · concert"]],"uva4287":[["kFYkFvovmFo",false,"Red Nichols & His Five Pennies · archive 1929"]],"uva3762":[["jZ_LtaQPdr8",true,"Andrew Clancy Jazz Quartet"]],"uva4327":[["2vL7HfwzWew",false,"Johnny Cash · version Newton–Seibert"]],"uva3678":[["s28i6AAWzP4",true,"René Sanhueza Gaete · piano solo"],["WYKZnPzK9yI",false,"Thomas Hampson · version chantée"]],"uva3856":[["KL-gMZnvSNo",false,"Lead Belly · Smithsonian Folkways"]],"uva3859":[["cgYaiMNU-60",true,"Paul Barton · Gershwin au piano"]],"uva3765":[["uvJKvczfPpo",false,"Bing Crosby et le Buddy Cole Trio"]],"uva3848":[["3AswuckEGx0",true,"Diana Krall · chant et piano"]],"uva4296":[["dcksREZg53c",false,"Mahalia Jackson · version chantée"]],"uva4110":[["aqvKnrTwWuY",false,"Rosemary Clooney et Nelson Riddle"],["D7Mu9fh23dY",false,"Ruth Etting · archive 1931"]],"uva4120":[["UcI0yEn6eHI",false,"Billie Holiday et Ray Ellis · Verve"],["MOXk47EdCYw",false,"Benny Goodman et Louise Tobin · archive 1939"]],"uva4036":[["lc5bwnRT8hw",false,"Benny Goodman et son orchestre · RCA Victor"]],"uva4326":[["uvF-mny7qx8",false,"The Original Wolverines · archive jazz"]]};
+const videoAliases79={
+  'take five':'takefive','so what':'sowhat','lullaby of birdland':'lullaby',
+  'blue bossa':'bossa','mp3 takefive':'takefive','mp3 sowhat':'sowhat',
+  'when the saints go marching in':'saints','swing low sweet chariot':'chariot',
+  'go down moses':'moses','michael row the boat ashore':'michael'
+};
+function keyVideo79(t){
+ const raw=String(t?.title||'').replace(/\s*·\s*(?:étude|jazz|ballade|original|swing|blues d’ouverture).*$/i,'');
+ return t?.recording76?raw.split(' · ').at(-1):raw;
+}
+function tokenVideo79(text){
+ return String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+}
+function listedVideo79(t){
+ if(!t)return [];
+ if(videoTracks79[t.id])return videoTracks79[t.id];
+ const token=tokenVideo79(keyVideo79(t));
+ const alias=videoAliases79[token]||videoAliases79[tokenVideo79(t.id)];
+ if(alias)return videoTracks79[alias]||[];
+ const publicId=[...publicSources76.values()].find(x=>videoTracks79[x.id]&&tokenVideo79(keyVideo79(x))===token)?.id;
+ return videoTracks79[publicId]||[];
+}
+function canShowVideo79(t){return !!t&&!!keyVideo79(t)&&(!/\boriginale?\b/i.test(t.title||'')||listedVideo79(t).length>0);}
+let activeVideo79=null, serialVideo79=0;
+function pauseForVideo79(){
+ if(running&&!paused70&&!pauseTask70&&$('mode').value!=='silent')void togglePause70();
+ const local=$('privateAudioPlayer');if(local&&!local.paused)local.pause();
+}
+function closeVideo79(){
+ if(!activeVideo79)return;
+ const x=activeVideo79;activeVideo79=null;
+ x.block.querySelector('iframe')?.remove();
+ x.block.remove();x.button.setAttribute('aria-expanded','false');x.button.removeAttribute('aria-controls');
+}
+function openVideos79(t,button){
+ if(activeVideo79?.button===button){closeVideo79();return;}
+ closeVideo79();if(!canShowVideo79(t))return;
+ const title=keyVideo79(t), candidates=listedVideo79(t).filter(v=>/^[\w-]{11}$/.test(v[0])).sort((a,b)=>Number(b[1])-Number(a[1]));
+ const block=document.createElement('section');block.className='jc79-video';block.id='jc79-video-'+(++serialVideo79);block.setAttribute('aria-label','Interprétations sur YouTube');
+ button.setAttribute('aria-expanded','true');button.setAttribute('aria-controls',block.id);
+ const top=document.createElement('div');top.className='jc79-top';
+ const heading=document.createElement('strong');heading.textContent='Interprétations · '+title;
+ const hide=document.createElement('button');hide.type='button';hide.textContent='Fermer la vidéo';hide.onclick=()=>{closeVideo79();button.focus({preventScroll:true});};
+ top.append(heading,hide);block.append(top);
+ const slot=document.createElement('div');slot.className='jc79-player';slot.hidden=true;
+ const open=document.createElement('a');open.textContent='Ouvrir cette vidéo sur YouTube ↗';open.target='_blank';open.rel='noopener noreferrer';
+ const info=document.createElement('small');info.className='jc79-video-note';
+ if(candidates.length){
+  const menu=document.createElement('select');menu.setAttribute('aria-label','Interprétation YouTube');
+  for(const [id,piano,label] of candidates)menu.add(new Option((piano?'Piano · ':'')+label,id));
+  const select=()=>{
+    pauseForVideo79();
+    const [id,,label]=candidates.find(x=>x[0]===menu.value)||candidates[0];
+    const frame=document.createElement('iframe');frame.title=title+' : '+label;
+    frame.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
+    frame.referrerPolicy='strict-origin-when-cross-origin';frame.allowFullscreen=true;
+    frame.allow='encrypted-media; picture-in-picture; web-share';
+    slot.replaceChildren(frame);slot.hidden=false;open.href='https://www.youtube.com/watch?v='+id;
+  };
+  menu.addEventListener('change',select);block.append(menu,slot,open);
+  info.textContent='Si YouTube bloque l’affichage ici, le lien ci-dessus ouvre la même vidéo.';
+  activeVideo79={block,button};button.closest('.jc76-song-note').append(block);
+  select();
+ }else{
+  info.textContent='Pas encore de vidéo sélectionnée pour ce morceau.';
+  activeVideo79={block,button};button.closest('.jc76-song-note').append(block);
+ }
+ block.append(info);
+ const more=document.createElement('div');more.className='jc79-search';
+ const search=(q,caption)=>{
+  const a=document.createElement('a');a.textContent=caption;a.target='_blank';a.rel='noopener noreferrer';
+  a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+  more.append(a);
+ };
+ search(title+' piano jazz interprétation',candidates.length?'Autres versions piano ↗':'Chercher une version piano ↗');
+ search(title+' enregistrement jazz',candidates.length?'Autres enregistrements ↗':'Chercher un enregistrement ↗');block.append(more);
+}
+
 function mountHistory76(where,after=false){
  const el=document.createElement('div');el.className='jc76-song-note';el.hidden=true;el.setAttribute('aria-label','Histoire du morceau');
  const title=document.createElement('strong'),date=document.createElement('span'),fact=document.createElement('p'),src=document.createElement('a');
  title.className='jc76-note-title';date.className='jc76-note-date';src.textContent='Source';src.target='_blank';src.rel='noopener noreferrer';
- el.append(title,date,fact,src);if(after)where.after(el);else where.append(el);
- return {el,title,date,fact,src,t:null};
+ const button=document.createElement('button');button.type='button';button.className='jc79-button';button.textContent='Vidéo YouTube';button.setAttribute('aria-expanded','false');
+ const row={el,title,date,fact,src,button,t:null};button.onclick=()=>openVideos79(row.t,button);
+ el.append(title,date,fact,src,button);if(after)where.after(el);else where.append(el);return row;
 }
 function writeHistory76(row,t){
  if(!row)return;
- row.el.hidden=!t;if(!t||row.t===t)return;row.t=t;
+ row.el.hidden=!t;const changed=row.t?.id!==t?.id||row.t?.title!==t?.title;if(!changed&&t)return;
+ if(changed&&activeVideo79?.button===row.button)closeVideo79();row.t=t;row.button.hidden=!canShowVideo79(t);if(!t)return;
  const x=history76(t);row.title.textContent=t.title;row.date.textContent=x.date;row.fact.textContent=x.kind+' : '+x.fact;
  let href='';try{const u=new URL(x.source);if(u.protocol==='https:')href=u.href;}catch{}
  row.src.hidden=!href;if(href)row.src.href=href;else row.src.removeAttribute('href');
@@ -2358,7 +2439,7 @@ async function togglePause70(){
  const token=pauseCycle70;
  pauseTask70=true;refreshPause70();
  try{
-  if(paused70){
+  if(paused70){closeVideo79();
    await ctx.resume();
    if(token!==pauseCycle70||!running)return;
    if(ctx.state!=='running')throw Error('Le son n’a pas repris. Réessaie avec le bouton Reprendre.');
@@ -3189,6 +3270,16 @@ void audio(true).then(warmElectric60).catch(()=>{});
  .jc50-footer{display:flex;justify-content:space-between;align-items:center;gap:7px;min-height:20px;color:#e3c9b2;font-size:10px}
  .jc76-song-note{border:1px solid #d5a35b52;border-left:3px solid #c6934f;border-radius:8px;padding:6px 9px;margin:5px 0;color:#f5ddbd;background:#251c24;font-size:clamp(11px,2.7vw,13px);line-height:1.28;overflow-wrap:anywhere}
  .jc76-song-note[hidden],.jc76-song-note [hidden],body.silent #clubStage+.jc76-song-note{display:none!important}
+ .jc79-button{margin-left:.55em;padding:3px 7px;min-height:26px;font-size:.92em;white-space:nowrap;color:#ffe1a6;background:#402b2d;border:1px solid #d5a35b81;border-radius:6px;vertical-align:baseline}
+ .jc79-button[aria-expanded=true]{background:#684830}
+ .jc79-video{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 0 2px;margin-top:5px;border-top:1px solid #d5a35b42}
+ .jc79-top{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap;width:min(100%,360px)}
+ .jc79-top button{min-height:28px;padding:3px 6px;font-size:.89em}
+ .jc79-video select{width:min(100%,360px);margin:0;min-width:0}
+ .jc79-player{width:min(100%,360px);min-width:200px;min-height:200px;aspect-ratio:16/9;background:#171118;overflow:hidden;border-radius:6px}
+ .jc79-player iframe{border:0;width:100%;height:100%;display:block}
+ .jc79-video-note{display:block;color:#ecd1b5;max-width:40ch}
+ .jc79-video a,.jc79-search a{margin-left:0}.jc79-search{display:flex;flex-wrap:wrap;gap:5px 12px}
  .jc76-note-title{color:#ffe0a2}.jc76-note-date{display:inline-block;margin-left:.55em;color:#edc589;font-size:.92em}.jc76-song-note p{display:inline;margin:0;color:#f3e5d7}.jc76-song-note p::before{content:'';display:block;margin-top:3px}
  .jc76-song-note a{font-size:.92em;color:#ffd595;margin-left:.6em;text-decoration:underline;text-underline-offset:2px}
  .jc50-footer strong{overflow-wrap:anywhere;letter-spacing:.015em;font-weight:620}.jc50-beats{display:flex;align-items:center;gap:4px;padding-right:2px;white-space:nowrap;flex-shrink:0}

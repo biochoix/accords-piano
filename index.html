@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V121 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V122 — le trio qui s'adapte à toi</title>
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
 .jc105-signature[hidden]{display:none!important}.jc105-signature svg{display:block;color:#f6dfa6}.jc105-lines{opacity:.72}
@@ -263,6 +263,10 @@ body.recording-mode .play-panel{height:auto!important;overflow:visible!important
 <script>
 'use strict';
 const lyrics56={evening:{tempo:104,offset:0,seconds:31.35,file:"evening-vocal.mp3"},"saints":{"tempo":116,"offset":104.7303401,"seconds":34.60344827586207},"chariot":{"tempo":65,"offset":94.03537410000001,"seconds":31.03846153846154},"uva3822":{"tempo":111,"file":"uva3822-vocal-low-v121.mp3","offset":0,"seconds":44.49324324324324},"uva3691":{"tempo":92,"offset":129.92737499999998,"seconds":42.98913043478261},"uva4037":{"tempo":88,"offset":135.619125,"seconds":44.88636363636363},"uva4107":{"tempo":111,"offset":108.4937813,"seconds":35.8445945945946},"uva3753":{"tempo":118,"offset":206.06596869999998,"seconds":68.36864406779661,"bundle":"t47-09.bin","start":0,"end":1373084},"uva4345":{"tempo":96,"offset":94.71,"seconds":31.25,"bundle":"t47-23.bin","start":1721068,"end":2351832}};
+function vocalTake122(id,bpm){
+ if(id==='uva4345'&&+bpm===72)return {tempo:72,file:'st-louis-vocal-72.mp3',offset:0,seconds:40.5};
+ return lyrics56[id]?.tempo===+bpm?lyrics56[id]:null;
+}
 const prepared56=new Map(),pending56=new Map();
 const voiceFrequencyKey81='jazzcompanion-vocal-frequency-v81', rotationKey81='jazzcompanion-vocal-rotation-v81';
 let rotation56={gap:3,last:null,used:[]}, vocalOverride81=null;
@@ -314,7 +318,7 @@ function lyricTempo117(t){
  return bpm&&nativeVoice58(t,bpm)?bpm:null;
 }
 function nativeVoice58(t,bpm,k=t?.key){
- return !!(t&&lyrics56[t.id]&&+bpm===lyrics56[t.id].tempo&&k===t.key&&!personalScores[t.id]&&!importedThemes[t.id]);
+ return !!(t&&vocalTake122(t.id,bpm)&&k===t.key&&!personalScores[t.id]&&!importedThemes[t.id]);
 }
 let pendingTempo58=null;
 const voiceNodes58=new Set();
@@ -329,7 +333,7 @@ function refreshTempo58(){
  const el=$('tempoLive58');if(!el)return;
  const c=activeBar?.chart||sessionChart,m=lyrics56[(running?c?.t:activeTune)?.id];
  const bpm=running?(pendingTempo58?.bpm||c?.bpm):+$('bpm').value;
- el.textContent=pendingTempo58?' ' + bpm + ' BPM à la prochaine mesure · sans chant.':running&&c?.voiceOff58?' Chant coupé pour ce morceau.':m&&!nativeVoice58(running?c?.t:activeTune,bpm,running?c?.k:tonic)?' Chant disponible en tonalité d’origine à '+m.tempo+' BPM.':'';
+ el.textContent=pendingTempo58?' ' + bpm + ' BPM à la prochaine mesure · sans chant.':running&&c?.voiceOff58?' Chant coupé pour ce morceau.':m&&!nativeVoice58(running?c?.t:activeTune,bpm,running?c?.k:tonic)?' Chant disponible en tonalité d’origine à '+(m===lyrics56.uva4345?'72 ou 96':m.tempo)+' BPM.':'';
 }
 function liveTempo58(raw){
  if(!running||$('mode').value==='silent')return;
@@ -392,7 +396,7 @@ async function softenLyrics98(buffer,start=0,length=buffer.duration){
 }
 window.softenLyrics98=softenLyrics98;
 async function prepare56(id,bpm,force=false){
- const m=lyrics56[id],key=id+'-'+bpm;if(!m||+bpm!==m.tempo||(!force&&!vocalFrequency()))return null;
+ const m=vocalTake122(id,bpm),key=id+'-'+bpm;if(!m||(!force&&!vocalFrequency()))return null;
  if(prepared56.has(key))return prepared56.get(key);
  if(pending56.has(key))return pending56.get(key);
  const task=(async()=>{
@@ -3455,20 +3459,23 @@ function initRecordingPractice(){
 }
 initRecordingPractice();
 // Startup: open the same library workflow (including remembered private GitHub access).
-function initTrioPicker(dlg,after){let block=document.createElement('section');block.style.cssText='padding:10px;margin:9px 0;border:1px solid var(--line);border-radius:8px';block.innerHTML='<div class="row"><strong id="trioLibraryCount">Trio virtuel</strong><select id="trioLibraryStyle" aria-label="Style"><option value="">Tous les styles</option><option value="swing">Swing / blues</option><option value="ballad">Ballades</option><option value="bossa">Bossa / latin</option></select></div><label class="check"><input type="checkbox" id="lyricsOnly56"> Avec paroles · anglais</label><label class="check"><input type="checkbox" id="trioAll58"> Afficher tous les tempos</label><p class="small" id="trioNear58" style="margin:4px 0"></p><input id="trioLibrarySearch" type="search" placeholder="Chercher un morceau du trio…" style="width:100%;margin:5px 0"><select id="trioLibraryTune" aria-label="Morceau du trio" style="width:100%"></select><div class="row" style="margin-top:5px"><button id="trioLibraryPlay" class="primary" type="button">Jouer ce morceau avec le trio</button><button id="trioListen64" type="button">Écouter sans clavier</button><button id="trioLibraryAuto" type="button">Parcours automatique</button></div><div class="row" style="margin-top:5px;flex-wrap:wrap"><label class="small">Forme <select id="trioHeadForm"><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><span class="small" style="color:var(--green)">Thèmes réels uniquement</span></div><p id="trioThemeInfo" class="small" style="margin:5px 0 0"></p><div class="row"><button id="trioPrivateLoad" type="button">Synchroniser mes partitions privées</button><span id="trioPrivateCount" class="small"></span></div><p id="formHelp112" class="small" style="margin:5px 0 0">La formule courte préserve le thème complet, deux solos et une reprise adaptée au tempo, puis le morceau suivant. La formule longue conserve toutes les répétitions. Les morceaux publics et les partitions de ton dépôt privé restent distincts. Certains accords sont adaptés au format du lecteur.</p>';after.after(block);$('trioHeadForm').value=trioForm;$('trioPrivateLoad').onclick=()=>{let section=$('privateGitRepo').closest('details');if(section){section.open=true;section.scrollIntoView({block:'start',behavior:'smooth'});}$('privateGitToken').focus();};const forms112={short:'Courte · une grille à deux solistes',jam:'Longue · deux solos complets',mySolo:'Une demi-grille chacun · groupe puis toi',head:'Thème seul · indisponible'};
+function initTrioPicker(dlg,after){let block=document.createElement('section');block.style.cssText='padding:10px;margin:9px 0;border:1px solid var(--line);border-radius:8px';block.innerHTML='<div class="row"><strong id="trioLibraryCount">Trio virtuel</strong><select id="trioLibraryStyle" aria-label="Style"><option value="">Tous les styles</option><option value="swing">Swing / blues</option><option value="ballad">Ballades</option><option value="bossa">Bossa / latin</option></select></div><label class="check"><input type="checkbox" id="lyricsOnly56"> Avec paroles · anglais</label><label class="check"><input type="checkbox" id="trioAll58"> Afficher tous les tempos</label><p class="small" id="trioNear58" style="margin:4px 0"></p><input id="trioLibrarySearch" type="search" placeholder="Chercher un morceau du trio…" style="width:100%;margin:5px 0"><select id="trioLibraryTune" aria-label="Morceau du trio" style="width:100%"></select><select id="chant122" hidden aria-label="Tempo du chant de St. Louis Blues"><option value="96">Chant · 96 BPM</option><option value="72">Chant · 72 BPM</option></select><div class="row" style="margin-top:5px"><button id="trioLibraryPlay" class="primary" type="button">Jouer ce morceau avec le trio</button><button id="trioListen64" type="button">Écouter sans clavier</button><button id="trioLibraryAuto" type="button">Parcours automatique</button></div><div class="row" style="margin-top:5px;flex-wrap:wrap"><label class="small">Forme <select id="trioHeadForm"><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><span class="small" style="color:var(--green)">Thèmes réels uniquement</span></div><p id="trioThemeInfo" class="small" style="margin:5px 0 0"></p><div class="row"><button id="trioPrivateLoad" type="button">Synchroniser mes partitions privées</button><span id="trioPrivateCount" class="small"></span></div><p id="formHelp112" class="small" style="margin:5px 0 0">La formule courte préserve le thème complet, deux solos et une reprise adaptée au tempo, puis le morceau suivant. La formule longue conserve toutes les répétitions. Les morceaux publics et les partitions de ton dépôt privé restent distincts. Certains accords sont adaptés au format du lecteur.</p>';after.after(block);$('trioHeadForm').value=trioForm;$('trioPrivateLoad').onclick=()=>{let section=$('privateGitRepo').closest('details');if(section){section.open=true;section.scrollIntoView({block:'start',behavior:'smooth'});}$('privateGitToken').focus();};const forms112={short:'Courte · une grille à deux solistes',jam:'Longue · deux solos complets',mySolo:'Une demi-grille chacun · groupe puis toi',head:'Thème seul · indisponible'};
  function explain(){let t=library.find(t=>t.id===$('trioLibraryTune').value);
+ $('chant122').hidden=!(t?.id==='uva4345'&&$('lyricsOnly56').checked&&lyricTempo117(t));
  const instrumental=solosOnly112(t);
  for(const opt of $('trioHeadForm').options){
   opt.dataset.original??=opt.textContent;
   opt.textContent=instrumental?forms112[opt.value]:opt.dataset.original;
  }
  $('formHelp112').hidden=instrumental;
- $('trioLibraryPlay').disabled=$('trioListen64').disabled=!t||(solosOnly112(t)&&trioForm==='head');$('trioThemeInfo').textContent=t?themeLabel(t)+(lyricTempo117(t)?(t.id==='uva4345'?' · Option « Avec paroles » à 96 BPM · 12 mesures chantées, puis clarinette et trompette.':' · chant à '+lyricTempo117(t)+' BPM, en tonalité d’origine.'):''):'Aucun morceau correspondant.';}const filter=()=>{let search=$('trioLibrarySearch').value.toLowerCase(),style=$('trioLibraryStyle').value,sel=$('trioLibraryTune'),prev=sel.value;const all=search.trim()?selectable112():playableTrioTunes(),near=tempoPool(preferredTempo),wide=preferredTempo===null||$('trioAll58').checked||!!search;
- const vocal=$('lyricsOnly56').checked,tempo=t=>vocal?lyricTempo117(t):t.bpm;
+ $('trioLibraryPlay').disabled=$('trioListen64').disabled=!t||(solosOnly112(t)&&trioForm==='head');$('trioThemeInfo').textContent=t?themeLabel(t)+(lyricTempo117(t)?(t.id==='uva4345'?' · Option « Avec paroles » à 72 ou 96 BPM · 12 mesures chantées, puis clarinette et trompette.':' · chant à '+lyricTempo117(t)+' BPM, en tonalité d’origine.'):''):'Aucun morceau correspondant.';}const filter=()=>{let search=$('trioLibrarySearch').value.toLowerCase(),style=$('trioLibraryStyle').value,sel=$('trioLibraryTune'),prev=sel.value;const all=search.trim()?selectable112():playableTrioTunes(),near=tempoPool(preferredTempo),wide=preferredTempo===null||$('trioAll58').checked||!!search;
+ const vocal=$('lyricsOnly56').checked,slow122=preferredTempo!==null&&preferredTempo<84;
+ $('chant122').value=slow122?'72':'96';
+ const tempo=t=>!vocal?t.bpm:t.id==='uva4345'&&slow122?72:lyricTempo117(t);
  const pool=wide?all:vocal?all.filter(t=>lyricTempo117(t)&&Math.abs(tempo(t)-preferredTempo)<=15):near;
  let arr=pool.filter(t=>(!vocal||lyricTempo117(t))&&(!style||t.style===style)&&t.title.toLowerCase().includes(search)).sort((a,b)=>(preferredTempo===null?0:Math.abs(tempo(a)-preferredTempo)-Math.abs(tempo(b)-preferredTempo))||a.title.localeCompare(b.title,'fr'));
- $('trioNear58').textContent=(wide?'Tous les tempos':'Morceaux proches de '+preferredTempo+' BPM')+' · '+arr.length+' proposé(s)';sel.replaceChildren(...arr.map(t=>new Option('♪ '+title112(t)+(vocal&&t.id==='uva4345'?' · ouverture chantée':nativeVoice58(t,t.bpm)?' · chant au tempo du morceau':'')+' · '+tempo(t)+' BPM',t.id)));if(arr.some(t=>t.id===prev))sel.value=prev;else if(arr.some(t=>t.id===trioPinnedId))sel.value=trioPinnedId;$('trioLibraryCount').textContent='Trio · '+playableTrioTunes().length+' morceaux avec thème';const installed=Object.values(personalScores),prepared=installed.reduce((n,x)=>n+(Array.isArray(x.soloBank)?x.soloBank.length:0),0);
- $('trioPrivateCount').textContent=installed.length+' sur cet appareil'+(prepared?' · '+prepared+' solos préparés':'');$('trioLibraryPlay').disabled=$('trioListen64').disabled=!arr.length;explain();};$('lyricsOnly56').onchange=filter;$('trioAll58').onchange=filter;$('trioLibrarySearch').oninput=filter;$('trioLibraryStyle').onchange=filter;$('trioLibraryTune').onchange=explain;$('trioHeadForm').onchange=e=>{setSongForm(e.target.value);explain();};$('openPrivateLibrary').addEventListener('click',filter);document.addEventListener('trio-library-updated',filter);const launch64=(listen=false)=>{let t=selectable112().find(t=>t.id===$('trioLibraryTune').value);if(!t)return;if(running)stop();if(listen)chooseListen64();trioPinnedId=t.id;guided=!listenOnly64;$('solo').checked=true;const sungTempo=$('lyricsOnly56').checked&&lyricTempo117(t);vocalOverride81=sungTempo?t.id:null;$('mode').value=listenOnly64?'free':'time';$('mode').dispatchEvent(new Event('change'));$('harmony').value='level';$('repeat').value='playlist';
+ $('trioNear58').textContent=(wide?'Tous les tempos':'Morceaux proches de '+preferredTempo+' BPM')+' · '+arr.length+' proposé(s)';sel.replaceChildren(...arr.map(t=>new Option('♪ '+title112(t)+(vocal&&t.id==='uva4345'?' · ouverture chantée · 72 ou 96 BPM':nativeVoice58(t,t.bpm)?' · chant au tempo du morceau':'')+(vocal&&t.id==='uva4345'?'':' · '+tempo(t)+' BPM'),t.id)));if(arr.some(t=>t.id===prev))sel.value=prev;else if(arr.some(t=>t.id===trioPinnedId))sel.value=trioPinnedId;$('trioLibraryCount').textContent='Trio · '+playableTrioTunes().length+' morceaux avec thème';const installed=Object.values(personalScores),prepared=installed.reduce((n,x)=>n+(Array.isArray(x.soloBank)?x.soloBank.length:0),0);
+ $('trioPrivateCount').textContent=installed.length+' sur cet appareil'+(prepared?' · '+prepared+' solos préparés':'');$('trioLibraryPlay').disabled=$('trioListen64').disabled=!arr.length;explain();};$('lyricsOnly56').onchange=filter;$('trioAll58').onchange=filter;$('trioLibrarySearch').oninput=filter;$('trioLibraryStyle').onchange=filter;$('trioLibraryTune').onchange=explain;$('trioHeadForm').onchange=e=>{setSongForm(e.target.value);explain();};$('openPrivateLibrary').addEventListener('click',filter);document.addEventListener('trio-library-updated',filter);const launch64=(listen=false)=>{let t=selectable112().find(t=>t.id===$('trioLibraryTune').value);if(!t)return;if(running)stop();if(listen)chooseListen64();trioPinnedId=t.id;guided=!listenOnly64;$('solo').checked=true;const sungTempo=$('lyricsOnly56').checked&&lyricTempo117(t)&&(t.id==='uva4345'?+$('chant122').value:lyricTempo117(t));vocalOverride81=sungTempo?t.id:null;$('mode').value=listenOnly64?'free':'time';$('mode').dispatchEvent(new Event('change'));$('harmony').value='level';$('repeat').value='playlist';
  if(listenOnly64){
   $('song').value=t.id;$('style').value=t.style;$('key').value='original';
   $('bpm').value=t.bpm;refreshSliders();
@@ -3552,18 +3559,20 @@ function startupJazzCompanion(){const dlg=$('privateLibrary'),select=$('privateA
   $('trioLibrarySearch').dispatchEvent(new Event('input'));
   $('trioLibraryTune').value=blue?'bossa':'leaves';$('trioLibraryTune').dispatchEvent(new Event('change'));
   if(!dlg.open)dlg.showModal();
- }else if(['st-louis-blues','st-louis-blues-chant','after-youve-gone'].includes(query112)&&library.some(t=>t.id===(query112==='after-youve-gone'?'uva3822':'uva4345'))){
+ }else if(['st-louis-blues','st-louis-blues-chant','st-louis-blues-72','after-youve-gone'].includes(query112)&&library.some(t=>t.id===(query112==='after-youve-gone'?'uva3822':'uva4345'))){
   const gone121=query112==='after-youve-gone',id121=gone121?'uva3822':'uva4345';
   const tune121=library.find(t=>t.id===id121);
-  const sung117=(gone121||query112==='st-louis-blues-chant')&&!!lyricTempo117(tune121);
+  const slow122=query112==='st-louis-blues-72';
+  const sung117=(slow122||gone121||query112==='st-louis-blues-chant')&&!!lyricTempo117(tune121);
   $('trioLibrarySearch').value=tune121.title;$('lyricsOnly56').checked=sung117;
   $('trioLibrarySearch').dispatchEvent(new Event('input'));
   $('trioLibraryTune').value=id121;$('trioLibraryTune').dispatchEvent(new Event('change'));
+  $('chant122').value=slow122?'72':'96';
   const listen=document.createElement('button');listen.type='button';listen.className='primary';
-  listen.textContent=gone121?'Écouter After You’ve Gone'+(sung117?' · chant grave · 111 BPM':''):sung117?'Écouter St. Louis Blues · ouverture chantée · 96 BPM':'Écouter St. Louis Blues · 126 BPM';listen.onclick=()=>{
+  listen.textContent=gone121?'Écouter After You’ve Gone'+(sung117?' · chant grave · 111 BPM':''):sung117?'Écouter St. Louis Blues · ouverture chantée · '+(slow122?72:96)+' BPM':'Écouter St. Louis Blues · 126 BPM';listen.onclick=()=>{
    $('trioLibraryStyle').value='';$('lyricsOnly56').checked=sung117;
    $('trioLibrarySearch').value=tune121.title;$('trioLibrarySearch').dispatchEvent(new Event('input'));
-   $('trioLibraryTune').value=id121;$('trioListen64').click();
+   $('trioLibraryTune').value=id121;$('chant122').value=slow122?'72':'96';$('trioListen64').click();
   };dlg.addEventListener('close',()=>listen.remove(),{once:true});
   header.after(listen);if(!dlg.open)dlg.showModal();
  }else choosePianoInput63(readyTrio69);}else if($('input').value==='midi'){void connectMidi();}}

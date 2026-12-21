@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V118 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V119 — le trio qui s'adapte à toi</title>
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
 .jc105-signature[hidden]{display:none!important}.jc105-signature svg{display:block;color:#f6dfa6}.jc105-lines{opacity:.72}
@@ -1343,6 +1343,11 @@ function chorus108(chart,entry,rank){
   const arc=Math.sin(Math.PI*m/Math.max(1,bars.length-1));
   const v=clamp(Math.round(72+arc*12+(startPhrase?9:0)+(i%2?4:0)+(Number(token)-65)*.65+(rank?3:0)),62,110);
   carry={b:first*4+i/2,n,d:.5,v};line.push(carry);
+ }
+ // Blue Bossa's written solos sit high on tenor. Move the entire phrase
+ // in concert pitch, keeping low transpositions inside the sample range.
+ if(t.id==='bossa'&&entry.voice==='sax'&&line.every(e=>e.n>=58)){
+  for(const e of line)e.n-=12;
  }
  return {name:take[0],line};
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V119 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V120 — le trio qui s'adapte à toi</title>
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
 .jc105-signature[hidden]{display:none!important}.jc105-signature svg{display:block;color:#f6dfa6}.jc105-lines{opacity:.72}
@@ -1351,6 +1351,24 @@ function chorus108(chart,entry,rank){
  }
  return {name:take[0],line};
 }
+// Concert pitch. Choose once per written line so intervals survive bar
+// boundaries, pickups and the hand-off between soloists.
+function saxRegister120(chart,voice,line){
+ const id=chart.t?.id;
+ if(!line.length||!id||(voice!=='sax'&&voice!=='alto')||
+    personalScores[id]||importedThemes[id]||chart.t.soloBank)return 0;
+ const tenor=voice==='sax',floor=tenor?44:49,top=tenor?76:80;
+ let low=Infinity,high=-Infinity,sum=0,time=0;
+ for(const e of line){
+  const weight=Math.min(2,e.d);
+  low=Math.min(low,e.n);high=Math.max(high,e.n);
+  sum+=weight*e.n;time+=weight;
+ }
+ const center=sum/time;
+ if(low-12>=floor&&(center>=(tenor?66:72)||high>top&&center>=(tenor?64:70)))return -12;
+ if(low<floor&&high+12<=top)return 12;
+ return 0;
+}
 function prepareStudioArrangement(chart){
  if(chart.studioArrangement)return chart.studioArrangement;
  const layout=studioLayout(chart),total=layout.at(-1)?.end||0,d=60/(chart.bpm||+$('bpm').value),plan=trioPlan(chart),perf=performanceFor(chart),head=themeEvents(chart).slice().sort((a,b)=>a.b-b.b||a.n-b.n),rounds={};
@@ -1375,6 +1393,7 @@ function prepareStudioArrangement(chart){
    }
   }else{variant=headIndex++%2;original=head;bytes=decodePerformance(perf?.h?.[variant]);}
   const byCell=layout.map(()=>[]);let cell=0,previousWind=null;
+  const saxOctave=saxRegister120(chart,entry.voice,original);
   const bassOctave=entry.voice==='electricBass'&&original.length&&Math.min(...original.map(e=>e.n))>=52?-12:0;
   for(let i=0;i<original.length;i++){
    const e=original[i];while(cell+1<layout.length&&e.b>=layout[cell+1].source-1e-6)cell++;
@@ -1394,7 +1413,7 @@ function prepareStudioArrangement(chart){
     const after=original[i+1], nextSwing=!(handy99(chart)&&after.b>=46&&after.b<110.5)&&chart.style==='swing'&&Math.abs(after.b%1-.5)<.001?Math.min(ex.swing||.15,chart.bpm>=145?.10:.15):0;
     natural.nextGap=Math.max(.026,natural.nextGap+(nextSwing-swing)*d);
    }
-   const event={local:(local+swing)*d+ex.delay+(natural?.offset||0),n:e.n+bassOctave,len,vel,
+   const event={local:(local+swing)*d+ex.delay+(natural?.offset||0),n:e.n+bassOctave+saxOctave,len,vel,
       linked:ex.linked,phraseEnd:ex.phraseEnd,accent:ex.accent,...(natural?{...natural,
         linked:natural.linked&&(!isSolo||ex.linked),phraseEnd:natural.phraseEnd||ex.phraseEnd,
         accent:clamp(.65*natural.accent+.35*ex.accent,.15,.92)}:{})};
@@ -2463,7 +2482,7 @@ function playPhrasedWind(name,bank,n,t,len,amp,gate,bus,expr={}){
  const color=$('soloColor').value,accent=clamp(expr.accent??.45,0,1),tenor=name==='sax';
  const layer=tenor?(accent>(color==='soft'?.79:.60)?3:2):(accent>(color==='soft'?.85:.72)?2:1);
  const matching=bank.filter(x=>x.layer===layer), pool=matching.length?matching:bank;
- const near=Math.min(...pool.map(x=>Math.abs(x.note-n)));if(near>8)return false;
+ const near=Math.min(...pool.map(x=>Math.abs(x.note-n)));if(near>8&&!(tenor&&n>=44&&n<46&&near<=10))return false;
  const tied=pool.filter(x=>Math.abs(x.note-n)<=near+.01);
  const rec=tied[(expr.noteIndex??Math.floor(Math.random()*29))%tied.length];
  const linked=!!expr.linked&&!expr.repeated, end=!!expr.phraseEnd, start=!!expr.phraseStart;

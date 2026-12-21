@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V123 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V124 — le trio qui s'adapte à toi</title>
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
 .jc105-signature[hidden]{display:none!important}.jc105-signature svg{display:block;color:#f6dfa6}.jc105-lines{opacity:.72}
@@ -4544,7 +4544,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
    const tint=['','#efae58','#f7a4b7','#b2e0bc','#d5edff','#ffbf6a','#dfabea','#ffbd76','#ffafc8','#a8cfeb','#cfe590','#f0daff'][type]||'#efa454';
    const y=base-(base-top)*([0,.27,.54,.88][level]||0);
    const liquid=level===0?'':`<clipPath id="${id}" clipPathUnits="userSpaceOnUse"><path d="${bowl}"/></clipPath><g class="jc87-liquid" clip-path="url(#${id})"><path d="M0 ${y}h14V14H0z" fill="${tint}"/><path d="M0 ${y+.55}h14V14H0z" fill="${color}" opacity=".71"/><path d="M0 ${y+.11}h14" fill="none" stroke="#fff1d2" stroke-opacity=".92" stroke-width=".58"/></g>`;
-   return `<title>${title}</title><path d="M0 0h14v14H0z" fill="transparent"/><path d="${path}" fill="#b9dae3" fill-opacity=".08" fill-rule="evenodd"/>${liquid}<path d="${path}" fill="none" stroke="#f2d4b0" stroke-opacity=".86" stroke-width=".68" stroke-linejoin="round"/>`;
+   return `<title>${title}</title><path d="M0 0h14v14H0z" fill="transparent"/><g transform="translate(1.96 3.5) scale(.72)"><path d="${path}" fill="#b9dae3" fill-opacity=".08" fill-rule="evenodd"/>${liquid}<path d="${path}" fill="none" stroke="#f2d4b0" stroke-opacity=".86" stroke-width=".8" stroke-linejoin="round"/></g>`;
  }
  const pace92={first:12500,firstSpacing:1700,refill:15500,min:14500,max:23700,gap:6200,duration:3350,audienceFirst:22000,audienceSpacing:12500};
  const waitSip92=()=>pace92.min+Math.random()*(pace92.max-pace92.min);
@@ -4981,10 +4981,10 @@ void audio(true).then(warmElectric60).catch(()=>{});
  .jc50-scene{isolation:isolate;overflow:hidden;border-color:#a17242;background:radial-gradient(ellipse at 53% -52%,#cf853765 0%,transparent 68%),linear-gradient(100deg,#401925 2%,transparent 29% 72%,#401925 98%),linear-gradient(180deg,#342126,#18141a 77%,#382129);padding:11px 11px 8px;box-shadow:inset 0 0 0 2px #deae5e25}
  .jc50-scene .jc75-marquee{display:inline-block;color:#f2ca84;border-block:1px solid #d5a35b78;background:#241419b0;padding:2px 6px;white-space:nowrap;line-height:1.2;font-family:Georgia,serif;font-weight:700;letter-spacing:.11em}
  .jc75-backdrop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
- .jc75-haze{position:absolute;inset:27% -14% 12%;pointer-events:none;z-index:-1;overflow:hidden}
- .jc75-haze i{position:absolute;inset:30% -12% 0;background:radial-gradient(ellipse at 24% 72%,#edd5c94b 0,transparent 30%),radial-gradient(ellipse at 65% 32%,#ead4cf42 0,transparent 36%);opacity:.61;animation:jc75-haze 9s linear infinite alternate}
- .jc75-haze i+i{opacity:.42;animation-delay:-5s;animation-direction:alternate-reverse;transform:scaleX(-1)}
- @keyframes jc75-haze{from{transform:translateX(-11%) translateY(3%) scaleX(1.05);opacity:.34}to{transform:translateX(10%) translateY(-9%) scaleX(1.16);opacity:.68}}
+ .jc75-haze{position:absolute;inset:4% -14% 8%;pointer-events:none;z-index:-1;overflow:hidden}
+ .jc75-haze i{position:absolute;inset:9% -12% 0;background:radial-gradient(36% 24% at 29% 60%,#edd5c96b,transparent),radial-gradient(39% 27% at 66% 33%,#e0d9de67,transparent);opacity:.61;animation:jc75-haze 9s linear infinite alternate}
+ .jc75-haze i+i{opacity:.54;animation:jc75-haze 15s -7s ease-in-out infinite alternate-reverse;rotate:-7deg}
+ @keyframes jc75-haze{from{transform:translateX(-11%) translateY(3%) scaleX(1.05);opacity:.49}to{transform:translateX(10%) translateY(-9%) scaleX(1.16);opacity:.79}}
  .jc50-scene::before{content:'';position:absolute;inset:auto 0 23px;height:40px;z-index:-1;background:repeating-linear-gradient(90deg,transparent 0 43px,#c3976720 44px 45px),linear-gradient(0deg,#56342664,#83634112);border-top:1px solid #d59d691b;pointer-events:none}
  .jc50-scene .club-top{color:#edcfad;font-weight:650;letter-spacing:.065em;min-width:0}.jc50-scene .club-top>span:last-child{text-align:right}
  .jc50-scene .club-band{gap:5px;margin:6px 0 8px}.jc50-scene .jc50-player{border:1px solid #d5a17613;border-radius:10px;padding:3px 1px 5px;background:radial-gradient(ellipse at 65% 42%,#c4996330,transparent 75%),#24202b85;overflow:hidden;opacity:.78;transition:opacity .16s ease,background .22s ease}
@@ -4993,7 +4993,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
  .jc50-scene:not(:has(.jc50-player.playing)) .jc74-prop{display:none}
  .jc74-wisp{fill:none;stroke:#edddd1;stroke-width:2.55;stroke-linecap:round;opacity:.27;animation:jc74-smoke 3.9s linear infinite;transform-origin:0 0}
  .jc74-wisp2{animation-delay:-1.9s;opacity:.14}
- @keyframes jc74-smoke{0%{opacity:0;transform:translate(0,3px) scale(.5)}24%{opacity:.60}60%{opacity:.35}100%{opacity:0;transform:translate(4px,-15px) scale(1.65,1.35)}}
+ @keyframes jc74-smoke{0%{opacity:0;transform:translate(0,3px) scale(.5)}24%{opacity:.73}60%{opacity:.48}100%{opacity:0;transform:translate(4px,-15px) scale(1.65,1.35)}}
  .jc50-scene[data-motion="off"] .jc74-wisp{opacity:.15}
  .jc50-scene .jc50-player.playing{opacity:1}.jc50-scene .jc50-player.jc50-off{opacity:.42}.jc50-scene .jc50-player.lead{filter:none;border-color:#d6ad6e76;background:radial-gradient(ellipse at 58% 30%,#eead5540,transparent 79%),#362735c0}
  .jc50-scene .jc50-player svg{max-width:92px;width:100%;height:auto}.jc50-scene .jc50-player span{font-size:clamp(8px,2.4vw,11px);font-weight:550;white-space:normal;line-height:1.13;color:#efdcc4}
@@ -5013,17 +5013,17 @@ void audio(true).then(warmElectric60).catch(()=>{});
  .jc88-audience{position:absolute;height:100%;width:clamp(74px,29%,144px);bottom:0;pointer-events:none;opacity:.92}
  .jc88-gauche{left:clamp(8px,7%,40px)}.jc88-droite{right:clamp(8px,7%,40px)}
  .jc88-head,.jc88-guest,.jc88-arm,.jc88-flame,.jc88-smoke-trail{transform-box:fill-box;transform-origin:50% 93%}
- .jc88-smoke-trail{opacity:.42}
+ .jc88-smoke-trail{opacity:.57;stroke-width:1.1}
  [data-motion="on"] [data-playing88] .jc88-head{animation:jc88-nod var(--j88-duration) var(--j88-delay) ease-in-out infinite}
  [data-motion="on"] [data-playing88] .jc88-lean{animation:jc88-shift var(--j88-duration) var(--j88-delay) ease-in-out infinite}
  .jc92-public-cup{transform-box:fill-box;transform-origin:center;overflow:visible}
- [data-motion="on"] [data-playing88] .jc88-smoke-trail{animation:jc88-smoke 4.7s var(--j88-delay) ease-out infinite}
+ [data-motion="on"] [data-playing88] .jc88-smoke-trail{animation:jc88-smoke 6.4s var(--j88-delay) ease-out infinite}
  [data-motion="on"] [data-playing88] .jc88-flame{animation:jc88-flame 2.4s ease-in-out alternate infinite}
  [data-motion="on"] [data-applause88] :is(.jc88-nod,.jc88-lean) .jc88-arm{animation:jc88-cheer .37s .17s ease-in-out 3}
  @keyframes jc88-nod{0%,11%,20%,51%,100%{transform:none}15%,58%{transform:translateY(.8px) rotate(5deg)}63%{transform:rotate(-4deg)}}
  @keyframes jc88-shift{0%,33%,79%,100%{transform:none}43%,53%{transform:rotate(5deg)}}
  @keyframes jc88-sip{0%,62%,98%,100%{transform:none}72%,84%{transform:translate(-5px,-10px) rotate(-17deg)}90%{transform:translate(-4px,-5px) rotate(-10deg)}}
- @keyframes jc88-smoke{0%,8%{opacity:0;transform:scale(.3)}24%{opacity:.52}72%,100%{opacity:0;transform:translate(3.2px,-8px) scale(1.42)}}
+ @keyframes jc88-smoke{0%{opacity:0;transform:scale(.3)}22%{opacity:.72}65%{opacity:.46}100%{opacity:0;transform:translate(4px,-10px) scale(1.54)}}
  @keyframes jc88-flame{0%,57%{transform:scale(.89);opacity:.84}75%,100%{transform:scale(1.1);opacity:1}}
  @keyframes jc88-cheer{0%,100%{transform:none}50%{transform:translate(-2px,-4px) rotate(-18deg)}}
  @media(max-width:500px){
@@ -5067,7 +5067,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
  .jc82-waiter[data-empty82] .jc82-glass{visibility:hidden}
  .jc82-cig-smoke{fill:none;stroke:#e2c7b1;stroke-width:1.05;stroke-linecap:round;animation:jc82-drift 2.8s linear infinite}
  .jc82-table-glass{position:absolute;z-index:3;pointer-events:none;overflow:visible}
- .jc82-table-glass[data-landed82]{z-index:2;transform:translate(-50%,-100%);filter:drop-shadow(0 0 2px #efb16e7a)}
+ .jc82-table-glass[data-landed82]{z-index:2;transform:translate(-50%,-100%);filter:drop-shadow(0 0 1px #efb16e58)}
  @keyframes jc82-serve{0%,100%{transform:translate(0,0)}32%,62%{transform:translate(3px,5px)}}
 
  @keyframes jc82-drift{0%{opacity:0;transform:translate(0,0)}24%{opacity:.52}70%{opacity:.20}100%{opacity:0;transform:translate(3px,-7px) scale(1.35)}}

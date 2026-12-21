@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V120 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V121 — le trio qui s'adapte à toi</title>
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
 .jc105-signature[hidden]{display:none!important}.jc105-signature svg{display:block;color:#f6dfa6}.jc105-lines{opacity:.72}
@@ -262,7 +262,7 @@ body.recording-mode .play-panel{height:auto!important;overflow:visible!important
 <script src="tenor-acoustic-4.js?v=38"></script><script src="performances-jazz.js?v=41"></script>
 <script>
 'use strict';
-const lyrics56={evening:{tempo:104,offset:0,seconds:31.35,file:"evening-vocal.mp3"},"saints":{"tempo":116,"offset":104.7303401,"seconds":34.60344827586207},"chariot":{"tempo":65,"offset":94.03537410000001,"seconds":31.03846153846154},"uva3822":{"tempo":111,"offset":134.43975,"seconds":44.49324324324324},"uva3691":{"tempo":92,"offset":129.92737499999998,"seconds":42.98913043478261},"uva4037":{"tempo":88,"offset":135.619125,"seconds":44.88636363636363},"uva4107":{"tempo":111,"offset":108.4937813,"seconds":35.8445945945946},"uva3753":{"tempo":118,"offset":206.06596869999998,"seconds":68.36864406779661,"bundle":"t47-09.bin","start":0,"end":1373084},"uva4345":{"tempo":96,"offset":94.71,"seconds":31.25,"bundle":"t47-23.bin","start":1721068,"end":2351832}};
+const lyrics56={evening:{tempo:104,offset:0,seconds:31.35,file:"evening-vocal.mp3"},"saints":{"tempo":116,"offset":104.7303401,"seconds":34.60344827586207},"chariot":{"tempo":65,"offset":94.03537410000001,"seconds":31.03846153846154},"uva3822":{"tempo":111,"file":"uva3822-vocal-low-v121.mp3","offset":0,"seconds":44.49324324324324},"uva3691":{"tempo":92,"offset":129.92737499999998,"seconds":42.98913043478261},"uva4037":{"tempo":88,"offset":135.619125,"seconds":44.88636363636363},"uva4107":{"tempo":111,"offset":108.4937813,"seconds":35.8445945945946},"uva3753":{"tempo":118,"offset":206.06596869999998,"seconds":68.36864406779661,"bundle":"t47-09.bin","start":0,"end":1373084},"uva4345":{"tempo":96,"offset":94.71,"seconds":31.25,"bundle":"t47-23.bin","start":1721068,"end":2351832}};
 const prepared56=new Map(),pending56=new Map();
 const voiceFrequencyKey81='jazzcompanion-vocal-frequency-v81', rotationKey81='jazzcompanion-vocal-rotation-v81';
 let rotation56={gap:3,last:null,used:[]}, vocalOverride81=null;
@@ -3552,16 +3552,18 @@ function startupJazzCompanion(){const dlg=$('privateLibrary'),select=$('privateA
   $('trioLibrarySearch').dispatchEvent(new Event('input'));
   $('trioLibraryTune').value=blue?'bossa':'leaves';$('trioLibraryTune').dispatchEvent(new Event('change'));
   if(!dlg.open)dlg.showModal();
- }else if((query112==='st-louis-blues'||query112==='st-louis-blues-chant')&&library.some(t=>t.id==='uva4345')){
-  const sung117=query112==='st-louis-blues-chant'&&!!lyricTempo117(library.find(t=>t.id==='uva4345'));
-  $('trioLibrarySearch').value='St. Louis Blues';$('lyricsOnly56').checked=sung117;
+ }else if(['st-louis-blues','st-louis-blues-chant','after-youve-gone'].includes(query112)&&library.some(t=>t.id===(query112==='after-youve-gone'?'uva3822':'uva4345'))){
+  const gone121=query112==='after-youve-gone',id121=gone121?'uva3822':'uva4345';
+  const tune121=library.find(t=>t.id===id121);
+  const sung117=(gone121||query112==='st-louis-blues-chant')&&!!lyricTempo117(tune121);
+  $('trioLibrarySearch').value=tune121.title;$('lyricsOnly56').checked=sung117;
   $('trioLibrarySearch').dispatchEvent(new Event('input'));
-  $('trioLibraryTune').value='uva4345';$('trioLibraryTune').dispatchEvent(new Event('change'));
+  $('trioLibraryTune').value=id121;$('trioLibraryTune').dispatchEvent(new Event('change'));
   const listen=document.createElement('button');listen.type='button';listen.className='primary';
-  listen.textContent=sung117?'Écouter St. Louis Blues · ouverture chantée · 96 BPM':'Écouter St. Louis Blues · 126 BPM';listen.onclick=()=>{
+  listen.textContent=gone121?'Écouter After You’ve Gone'+(sung117?' · chant grave · 111 BPM':''):sung117?'Écouter St. Louis Blues · ouverture chantée · 96 BPM':'Écouter St. Louis Blues · 126 BPM';listen.onclick=()=>{
    $('trioLibraryStyle').value='';$('lyricsOnly56').checked=sung117;
-   $('trioLibrarySearch').value='St. Louis Blues';$('trioLibrarySearch').dispatchEvent(new Event('input'));
-   $('trioLibraryTune').value='uva4345';$('trioListen64').click();
+   $('trioLibrarySearch').value=tune121.title;$('trioLibrarySearch').dispatchEvent(new Event('input'));
+   $('trioLibraryTune').value=id121;$('trioListen64').click();
   };dlg.addEventListener('close',()=>listen.remove(),{once:true});
   header.after(listen);if(!dlg.open)dlg.showModal();
  }else choosePianoInput63(readyTrio69);}else if($('input').value==='midi'){void connectMidi();}}
@@ -4114,7 +4116,10 @@ void audio(true).then(warmElectric60).catch(()=>{});
    for(const set of [heads,nextReturn]){
     const vocal=set?.get('vocal');
     if(vocal){
-     const b=await window.softenLyrics98(vocal.b,vocal.start,vocal.length);
+     // Share the same pre-rendered lower vocal with the interactive trio.
+     const b=id==='uva3822'?await prepare56(id,tune.tempo,true):
+       await window.softenLyrics98(vocal.b,vocal.start,vocal.length);
+     if(!b)throw Error('Chant indisponible');
      set.set('vocal',{b,start:0,length:b.duration});
     }
    }

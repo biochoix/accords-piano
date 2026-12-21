@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V132 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V133 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -245,7 +245,7 @@ body.recording-mode .play-panel{height:auto!important;overflow:visible!important
 }
 @media(max-width:360px){.settings-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-</head><body><main>
+<style>.jc76-song-note a.cover133,#clubNext a.cover133{visibility:hidden;display:inline-block;width:clamp(34px,5vh,46px);aspect-ratio:1;margin:0 9px 2px 0;vertical-align:middle;border-radius:4px;background:#191516;box-shadow:0 0 0 1px #e8ba764d,0 2px 5px #0005}.jc76-song-note a.cover133{float:left}.cover133 img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}.cover133:focus-visible{outline:2px solid #ffc96e;outline-offset:2px}#clubNext a.cover133{width:clamp(32px,5vh,48px)}</style></head><body><main>
 <header><div class="brand"><div class="logo" aria-hidden="true">J♫</div><div><h1>Jazz Companion</h1><p>Apprends les accords en jouant avec le groupe.</p></div></div><span class="pill header-tag">JAZZ CLUB · VERSION 96</span></header>
 <div class="layout"><section class="stack"><div class="panel play-panel"><div class="row"><span id="phaseLabel" class="phase-label" data-phase="theme">THÈME D’ENTRÉE</span><span id="keySignature105" class="jc105-signature" role="group" hidden title="Armure de référence. Les accords peuvent demander des altérations supplémentaires : regarde les notes à viser."><span></span><span><strong></strong><small></small></span></span><span class="pill" id="sessionLabel">Do majeur · Swing</span></div><div class="grid" id="grid" aria-label="Grille d'accords"></div><div id="soloCue" class="solo-cue" hidden aria-live="polite"><strong id="soloCueTitle"></strong><div id="soloCueScale" class="scale-notes"></div><p id="soloCueAdvice"></p></div><div class="hero"><div class="eyebrow" id="barLabel">Prêt à jouer</div><div class="playing-now63"><h3 id="currentChord">C</h3><div id="currentDegree" class="degree-hero">I</div></div><div id="nextChord" class="next63"></div><div id="modeGuide66" hidden><strong id="modeMain66"></strong><p id="modeExplain66"></p></div><div class="hint" id="hint"></div><div class="row" id="voicingControls" hidden style="justify-content:center;gap:6px"><button id="prevVoicing" type="button" style="padding:3px 8px">‹</button><span id="voicingLabel" class="small"></span><button id="nextVoicing" type="button" style="padding:3px 8px">›</button></div><div class="beatline" id="beats" aria-label="Temps de la mesure"><span class="beat"></span><span class="beat"></span><span class="beat"></span><span class="beat"></span></div><div class="feedback" id="feedback" role="status">Connecte ton piano MIDI ou choisis une autre entrée.</div><div class="detected" id="detected" aria-label="Notes reconnues"></div><div class="small" id="rhythmHint">Joue librement pendant la mesure.</div></div><div class="piano-wrap"><div class="row"><span class="small">Clavier Do2–Do7 · notes MIDI en direct</span><label class="check"><input type="checkbox" id="hints" checked> Indices</label></div><div class="piano" id="piano" aria-label="Clavier interactif"></div><div class="row" style="margin-top:5px"><button id="midiPanic" type="button" style="padding:4px 8px;font-size:11px">Libérer les touches MIDI</button><span id="midiWatchStatus" class="small" role="status"></span></div><div class="small test-help" style="margin-top:6px">En mode test : touche une note pour l'ajouter ou la retirer. <button id="clearKeys" style="padding:3px 8px;font-size:11px">Effacer</button></div></div><div class="row" style="margin-top:11px"><span class="small" id="quickStatus">Micro éteint</span><button id="quickConnect" style="font-size:12px;padding:6px 10px">Activer le micro</button></div><div class="transport"><button class="primary" id="start">▶ Jouer</button><button id="stop" disabled>■ Arrêter</button><button id="newGrid" title="Passer immédiatement au morceau suivant (Entrée)">Morceau suivant <kbd>↵</kbd></button></div><div class="stats"><div class="stat"><small>Justesse</small><b id="accuracy">—</b></div><div class="stat"><small>Accords réussis</small><b id="hits">0/0</b></div><div class="stat"><small>Rythme</small><b id="rhythm">—</b></div></div><div class="end" id="result" role="status"></div><div class="small play-help">Entrée : accord / grille suivante · * Placement indicatif.</div></div>
 <div class="panel training-panel"><div class="row"><span class="eyebrow">02 / Ton entraînement</span><span class="pill" id="levelName">Triades</span></div><div class="controls" style="margin-top:12px"><label>Niveau (exercices / harmonie adaptée)<select id="level"></select></label><label>Mode<select id="mode"><option value="silent">Accords seuls · sans musique</option><option value="wait">Apprentissage (répéter jusqu’à réussite)</option><option value="time" selected>Temps réel (avec correction)</option><option value="free">Jam libre (sans correction)</option></select></label><label>Tonalité<select id="key"></select></label><label>Style<select id="style"><option value="swing">Swing</option><option value="bossa">Bossa nova</option><option value="ballad">Ballade</option></select></label><label style="grid-column:1/-1">Répertoire<select id="song"></select></label><label>Enchaînement<select id="repeat"><option value="loop">Même morceau en boucle</option><option value="playlist" selected>Playlist aléatoire</option><option value="once">Ce morceau puis arrêt</option></select></label><label>Durée du morceau<select id="chorusCount"><option value="full">Complet · 3 à 4 min</option><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><label>Tempo en playlist<select id="playlistTempo"><option value="song">Tempo de chaque morceau</option><option value="fixed">Garder le tempo de lecture</option></select></label><label>Harmonie<select id="harmony"><option value="chart">Accords de la grille</option><option value="rich">Accords enrichis</option><option value="level" selected>Adaptée au niveau</option></select></label></div><div class="notice" id="songInfo"></div><details><summary>Importer ta propre grille (accords)</summary><p>Une mesure par | ; deux accords dans une mesure = deux temps chacun. Ex. Cmaj7 | Am7 D7 | Dm7 G7 | Cmaj7</p><textarea id="customChart" rows="3" style="width:100%;background:#13231f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px" placeholder="Dm7 | G7 | Cmaj7 | Cmaj7"></textarea><button id="importChart">Charger la grille</button><span class="small" id="importStatus"></span></details><div class="range-row" style="margin-top:13px"><span>Tempo</span><b id="bpmLabel">80 BPM</b></div><input id="bpm" type="range" min="40" max="200" value="108" step="1" aria-label="Tempo" aria-describedby="tempoNotice58"><span class="small" id="tempoNotice58">Changer le tempo coupe le chant. Le trio continue en instrumental.</span><label class="check"><input type="checkbox" id="adaptive" checked> Augmenter le niveau après 3 grilles à 90 %</label><p class="small" id="levelDesc" style="margin-bottom:0"></p></div></section>
@@ -1350,14 +1350,17 @@ function returnPickup115(bar,rehearsal){
  if(!handy99(c)||rehearsal||!$('solo').checked||$('mode').value==='wait'||
     c.g[bar.idx].measure!==40||bar.beats!==4)return null;
  const next=trioPlan(c)[bar.round];
- if(next?.kind!=='return'||!next.compact)return null;
+ if(next?.kind!=='return'||(!next.compact&&!next.refrain128))return null;
+ const refrain=!!next.refrain128;
+ if(refrain&&phaseKind(bar.round,c)!=='band')return null;
  const round=bar.round+1,idx=phaseSpan(c,round).start,arr=prepareStudioArrangement(c);
- if(c.g[idx]?.measure!==13||c.g[idx-1]?.measure!==12)return null;
- const notes=arr.rounds[round]?.byCell[idx-1]?.filter(e=>e.local>=1.9*bar.d);
- if(notes?.length!==4)return null;
+ const target=refrain?29:13;
+ if(c.g[idx]?.measure!==target||c.g[idx-1]?.measure!==target-1||c.g[idx-1].beats!==4)return null;
+ const notes=arr.rounds[round]?.byCell[idx-1]?.filter(e=>e.local>=(refrain?2.4:1.9)*bar.d);
+ if(notes?.length!==(refrain?3:4))return null;
  const tail=arr.rounds[bar.round]?.byCell[bar.idx]||[];
  if(tail.some(e=>e.local+e.len>notes[0].local+.005))return null;
- return {voice:phaseVoice({...bar,round,idx}),notes};
+ return {voice:phaseVoice({...bar,round,idx}),notes,refrain};
 }
 function studioLeadBar(bar,gate){
  if(!$('solo').checked)return;
@@ -2264,6 +2267,19 @@ function openVideos79(t,button){
  search(title+' enregistrement jazz',candidates.length?'Autres enregistrements ↗':'Chercher un enregistrement ↗');block.append(more);
 }
 
+const covers133=[["leaves","Cannonball Adderley · Somethin’ Else","https://store.bluenote.com/products/cannonball-adderley-somethin-else","https://store.bluenote.com/cdn/shop/products/CannonballAdderley_SomethinElse.jpg?v=1605895754&width=160"],["bossa rb_recordame","Joe Henderson · Page One","https://music.apple.com/us/album/page-one/1444001655","https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/a8/1d/3b/a81d3b00-0875-46d2-d5e2-208f075eddbb/13UMGIM23427.rgb.jpg/160x160bb.jpg"],["uva4345","Louis Armstrong Plays W. C. Handy","https://music.apple.com/us/album/louis-armstrong-plays-w-c-handy/1165567483","https://is1-ssl.mzstatic.com/image/thumb/Music71/v4/4a/89/ae/4a89aeb0-a896-c7d2-25ec-51161795d43d/886446157481.jpg/160x160bb.jpg"],["uva3822","Marion Harris · After You’ve Gone","https://music.apple.com/us/album/after-youve-gone-single/1754585183","https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/0c/1e/ac/0c1eac6b-10f8-19dc-5e80-1f6554867967/8447181856514.jpg/160x160bb.jpg"],["rb_misty_vol1","Erroll Garner · Plays Misty","https://music.apple.com/us/album/plays-misty/1440912155","https://is1-ssl.mzstatic.com/image/thumb/Music128/v4/b5/24/79/b524790a-5e70-581b-bffd-6b7356fb34b5/00731453444423.rgb.jpg/160x160bb.jpg"],["rb_blueingreen rb_sowhat rb_freddiethefreeloader rb_allblues","Miles Davis · Kind of Blue","https://milesdavis.com/albums/kind-of-blue/","https://milesdavis.com/wp-content/uploads/2021/05/cover-45.jpg"],["rb_bluetrain","John Coltrane · Blue Train","https://music.apple.com/us/album/blue-train/1468202477","https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/6e/1a/13/6e1a134d-8f6f-d90f-b855-ea69436a2e8b/17UM1IM45370.rgb.jpg/160x160bb.jpg"],["rb_maidenvoyage","Herbie Hancock · Maiden Voyage","https://music.apple.com/us/album/maiden-voyage/1476739989","https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/64/b6/04/64b6040c-a931-0a5c-6b7c-82e0dd5c3d4c/19UMGIM73745.rgb.jpg/160x160bb.jpg"],["rb_songformyfather","Horace Silver · Song for My Father","https://music.apple.com/us/album/song-for-my-father/1471085186","https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/ba/d6/43/bad64364-1125-40b8-daa6-d49789f8b1a0/19UMGIM60341.rgb.jpg/160x160bb.jpg"],["ifall","Chet Baker Sings","https://music.apple.com/us/album/chet-baker-sings/1440864756","https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2f/99/e5/2f99e569-3920-07ab-b29e-c2da9b50468d/16UMGIM49055.rgb.jpg/160x160bb.jpg"],["rb_overtherainbow","Judy Garland · The Wizard of Oz","https://music.apple.com/us/song/1454449433","https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/71/aa/d9/71aad9a3-1b8f-1347-0d88-f2e170b46332/794043158827.jpg/160x160bb.jpg"],["blue","Thelonious Monk Trio","https://music.apple.com/us/album/thelonious-monk-trio-rvg-remaster/1442881435","https://is1-ssl.mzstatic.com/image/thumb/Music118/v4/f4/ce/5e/f4ce5ed8-7bf6-f6c3-1461-9363c765bf37/00888072301641.rgb.jpg/160x160bb.jpg"],["rb_watermelonman watermelon","Herbie Hancock · Takin’ Off","https://www.herbiehancock.com/music/discography/album/takin-off/","https://www.herbiehancock.com/wp-content/uploads/2016/04/137333.jpg"]];
+function cover133(box,t){
+ box.querySelector('.cover133')?.remove();
+ if(!t||t.recording76)return;
+ const album=covers133.find(a=>a[0].split(' ').includes(t.id));
+ if(!album)return;
+ const a=document.createElement('a'),img=document.createElement('img');
+ a.className='cover133';a.href=album[2];a.target='_blank';a.rel='noopener noreferrer';
+ a.title='Version à découvrir · '+album[1];img.alt=a.title;
+ img.decoding='async';img.referrerPolicy='no-referrer';
+ img.onerror=()=>a.remove();img.onload=()=>{a.style.visibility='visible'};
+ a.append(img);box.prepend(a);img.src=album[3];
+}
 function mountHistory76(where,after=false){
  const el=document.createElement('div');el.className='jc76-song-note';el.hidden=true;el.setAttribute('aria-label','Histoire du morceau');
  const title=document.createElement('strong'),date=document.createElement('span'),fact=document.createElement('p'),src=document.createElement('a');
@@ -2275,7 +2291,7 @@ function mountHistory76(where,after=false){
 function writeHistory76(row,t){
  if(!row)return;
  row.el.hidden=!t;const changed=row.t?.id!==t?.id||row.t?.title!==t?.title;if(!changed&&t)return;
- if(changed&&activeVideo79?.button===row.button)closeVideo79();row.t=t;row.button.hidden=!canShowVideo79(t);if(!t)return;
+ if(changed&&activeVideo79?.button===row.button)closeVideo79();cover133(row.el,t);row.t=t;row.button.hidden=!canShowVideo79(t);if(!t)return;
  const x=history76(t);row.title.textContent=t.title;row.date.textContent=x.date;row.fact.textContent=x.kind+' : '+x.fact;
  let href='';try{const u=new URL(x.source);if(u.protocol==='https:')href=u.href;}catch{}
  row.src.hidden=!href;if(href)row.src.href=href;else row.src.removeAttribute('href');
@@ -2364,7 +2380,7 @@ function clubBreakFrame(now){
  if(!clubBreak||!clubStage)return false;
  if(now<clubBreak.start)return false;
  if(now>=clubBreak.end){if(!clubBreak.scheduled)return true;$('clubBreak').hidden=true;clubBreak=null;return false;}
- if($('clubBreak').hidden){let c=clubBreak.chart,f=clubInfo(c);$('clubNext').textContent=c.t.title;$('clubMeta').textContent=fr[c.k]+' · '+c.bpm+' BPM · Premier accord : '+c.g[0].name+' ('+romanDegree(c.g[0],c.k)+')';$('clubFactLabel').textContent=f.label;$('clubFact').textContent=f.text;
+ if($('clubBreak').hidden){let c=clubBreak.chart,f=clubInfo(c);$('clubNext').textContent=c.t.title;cover133($('clubNext'),c.t);$('clubMeta').textContent=fr[c.k]+' · '+c.bpm+' BPM · Premier accord : '+c.g[0].name+' ('+romanDegree(c.g[0],c.k)+')';$('clubFactLabel').textContent=f.label;$('clubFact').textContent=f.text;
  if(/^https:\/\//.test(f.source||'')){let a=document.createElement('a');a.textContent=' Source';a.href=f.source;a.target='_blank';a.rel='noopener';$('clubFact').append(a);}
  $('clubBreak').hidden=false;clubPaint(null,false);$('barLabel').textContent='Entracte · le prochain morceau arrive';setBeat(-1);}
  $('clubSeconds').textContent=Math.max(0,Math.ceil(clubBreak.end-now))+' s';
@@ -3083,6 +3099,7 @@ function connectedPiano107(ch,bar,close,shell,wide){
 function pianoCompBar(ch,bar,gate){
  if(bar.idx===0){pianoPrevious=[];pianoHands107.delete(bar.chart)}
  const connected=liveFeel62(),notes=connected?[]:pianoVoicing(ch),d=bar.d,style=bar.chart.style,b=bar.beats,arr=clubArrangement(ch,bar);
+ if(bar.pickup115?.refrain)arr.hits=arr.hits.filter(h=>(h.a??h)<2.4);
  if(bar.end127)arr.hits=[{a:0,touch:'hold'}];
  for(let [i,item] of arr.hits.entries()){
   const a=typeof item==='number'?item:item.a, close=!!(item.close||item.light);
@@ -3095,7 +3112,7 @@ function pianoCompBar(ch,bar,gate){
   const touch=bar.end127?2.9:item.touch==='cut'?.28:item.touch==='hold'?(sustained?1.66:.88):item.touch==='tap'?.43:null;
   const ballad=liveFeel62()?(item.reply?1.65:arr.hits.length===1?3.5:2.35):(item.reply?1.34:2.15);
   const maxBeats=sustained||style==='ballad'?Math.min(b-a,after-a-(next?.09:0)):b-a;
-  const dur=Math.min((touch??(style==='ballad'?ballad:style==='bossa'?.39:item.reply?.53:arr.final?.66:.51))*d,Math.max(.045,maxBeats*d-(touch==null?0:delay+.012)));
+  const dur=Math.min(bar.pickup115?.refrain?bar.start+bar.pickup115.notes[0].local-at-.035:Infinity,(touch??(style==='ballad'?ballad:style==='bossa'?.39:item.reply?.53:arr.final?.66:.51))*d,Math.max(.045,maxBeats*d-(touch==null?0:delay+.012)));
   const voicing=(close&&notes.length>3&&!arr.final)?notes.slice(0,3):notes;
   const flavor=profile60(bar.chart), open=flavor==='velvet'&&i===0&&!close, shell=(flavor==='pedal'||flavor==='electric')&&close;
   const notesNow=connected?connectedPiano107(ch,bar,close&&!arr.final,shell,open||item.stack):shell?voicing.slice(-2):(open||item.stack)&&voicing.length>=3?[voicing[0]-12,...voicing.slice(1)]:voicing;

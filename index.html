@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V122 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V123 — le trio qui s'adapte à toi</title>
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
 .jc105-signature[hidden]{display:none!important}.jc105-signature svg{display:block;color:#f6dfa6}.jc105-lines{opacity:.72}
@@ -262,7 +262,7 @@ body.recording-mode .play-panel{height:auto!important;overflow:visible!important
 <script src="tenor-acoustic-4.js?v=38"></script><script src="performances-jazz.js?v=41"></script>
 <script>
 'use strict';
-const lyrics56={evening:{tempo:104,offset:0,seconds:31.35,file:"evening-vocal.mp3"},"saints":{"tempo":116,"offset":104.7303401,"seconds":34.60344827586207},"chariot":{"tempo":65,"offset":94.03537410000001,"seconds":31.03846153846154},"uva3822":{"tempo":111,"file":"uva3822-vocal-low-v121.mp3","offset":0,"seconds":44.49324324324324},"uva3691":{"tempo":92,"offset":129.92737499999998,"seconds":42.98913043478261},"uva4037":{"tempo":88,"offset":135.619125,"seconds":44.88636363636363},"uva4107":{"tempo":111,"offset":108.4937813,"seconds":35.8445945945946},"uva3753":{"tempo":118,"offset":206.06596869999998,"seconds":68.36864406779661,"bundle":"t47-09.bin","start":0,"end":1373084},"uva4345":{"tempo":96,"offset":94.71,"seconds":31.25,"bundle":"t47-23.bin","start":1721068,"end":2351832}};
+const lyrics56={evening:{tempo:104,offset:0,seconds:31.35,file:"evening-vocal.mp3"},"saints":{"tempo":116,"offset":104.7303401,"seconds":34.60344827586207},"chariot":{"tempo":65,"offset":94.03537410000001,"seconds":31.03846153846154},"uva3822":{"tempo":111,"file":"uva3822-vocal-v123.mp3","offset":0,"seconds":44.49324324324324},"uva3691":{"tempo":92,"offset":129.92737499999998,"seconds":42.98913043478261},"uva4037":{"tempo":88,"offset":135.619125,"seconds":44.88636363636363},"uva4107":{"tempo":111,"offset":108.4937813,"seconds":35.8445945945946},"uva3753":{"tempo":118,"offset":206.06596869999998,"seconds":68.36864406779661,"bundle":"t47-09.bin","start":0,"end":1373084},"uva4345":{"tempo":96,"offset":94.71,"seconds":31.25,"bundle":"t47-23.bin","start":1721068,"end":2351832}};
 function vocalTake122(id,bpm){
  if(id==='uva4345'&&+bpm===72)return {tempo:72,file:'st-louis-vocal-72.mp3',offset:0,seconds:40.5};
  return lyrics56[id]?.tempo===+bpm?lyrics56[id]:null;

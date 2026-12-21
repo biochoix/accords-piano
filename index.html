@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V133 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V134 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -1363,7 +1363,7 @@ function returnPickup115(bar,rehearsal){
  return {voice:phaseVoice({...bar,round,idx}),notes,refrain};
 }
 function studioLeadBar(bar,gate){
- if(!$('solo').checked)return;
+ if(bar.omit134||!$('solo').checked)return;
  const round=prepareStudioArrangement(bar.chart).rounds[bar.round];if(!round)return;const instrument=phaseVoice(bar);
  if(instrument==='vocalFemale'&&bar.chart.sung56){
    if(handy99(bar.chart)&&bar.chart.g[bar.idx].measure===12){
@@ -1382,7 +1382,12 @@ function studioLeadBar(bar,gate){
  }
  // Select the instrument before applying the wind articulation. Pickups belong
  // to the incoming soloist, including those just before the section boundary.
- const notes=round.byCell[bar.idx]||[],m=bar.chart.g[bar.idx].measure;
+ let notes=round.byCell[bar.idx]||[];
+ const m=bar.chart.g[bar.idx].measure;
+ if(bar.back134){
+  const cut=bar.back134.notes[0].local-.04;
+  notes=notes.filter(e=>e.local<cut-.06).map(e=>({...e,len:Math.min(e.len,cut-e.local),phraseEnd:true,linked:false}));
+ }
  const handyHead=handy99(bar.chart)&&['theme','return'].includes(phaseKind(bar.round,bar.chart))&&['trumpet','vocalFemale'].includes(round.voice);
  const voiceAt=e=>handyHead&&m===12&&e.local>=1.9*bar.d?'clarinet':
     handyHead&&m===28&&e.local>=2.4*bar.d?'trumpet':instrument;
@@ -1436,8 +1441,28 @@ function queueIntro60(chart,i,newTune){
 function drumTake60(name,t,amp,gate){
  return window.JCDrumTake60?.(name,t,amp,gate)===true;
 }
+// Some lead sheets place the opening anacrusis in the last bar for looping.
+// Reuse only a matching phrase from the loaded head, in its actual register.
+function pickup134(bar,r=bar.round){
+ const c=bar.chart,last=c.g.at(-1);
+ if(c.t?.id!=='leaves'||!personalScores.leaves||c.style!=='swing'||last.measure!==32||last.beats!==4||
+    !$('solo').checked||$('mode').value==='wait'||$('input').value==='mic'||rehearsalRange63(c)||
+    !['theme','return'].includes(phaseKind(r,c)))return null;
+ const round=prepareStudioArrangement(c).rounds[r],notes=round?.byCell.at(-1),first=round?.byCell[0]?.[0];
+ if(!first||notes?.length!==3||!notes.every((e,i)=>Math.abs(e.local/bar.d-i-1)<.16&&
+   (i===0||[1,2].includes(e.n-notes[i-1].n)))||first.n-notes[2].n!==5)return null;
+ return {notes,voice:round.voice};
+}
+function playPickup134(p,t,d,gate){
+ for(const [i,e] of p.notes.entries()){
+  const gap=(p.notes[i+1]?.local??4*d)-e.local;
+  leadTone(e.n,t+e.local,Math.min(e.len,gap-.012),e.vel*(.82+.08*i),gate,p.voice,{...e,nextGap:gap});
+ }
+}
 function intro60(bar,gate){
  const c=bar.chart,{i,total}=bar.intro60,d=bar.d,t=bar.start,flavor=profile60(c),last=i===total-1;
+ const leadIn=last&&phaseSpan(c,bar.round).start===0&&pickup134(bar);
+ if(leadIn)playPickup134(leadIn,t,d,gate);
  const cells=studioLayout(c),raw=c.t?.chart?parseChart(c.t.chart):null;
  const coord=flavor==='velvet'||flavor==='pedal'?0:i*4;
  const pos=Math.max(0,cells.findLastIndex(x=>x.start<=coord)),a=raw?.[pos],ch=a?chordFor(pc(a.r+c.k-c.t.key),a.q,c.l):c.g[pos],jump=raw?.[0];
@@ -1451,7 +1476,7 @@ function intro60(bar,gate){
   if(last&&jump)pluck(pc(jump.r+c.k-c.t.key-ch.root+7),3,.60);
  }
  const notes=pianoVoicing(ch);
- const hits=flavor==='velvet'?[0,2]:flavor==='stomp'?(i===0?[]:[1,2.67]):flavor==='latin'?[.5,2.25,3.5]:flavor==='electric'?[1.5,3]:[.67,2.67];
+ const hits=leadIn?[0]:flavor==='velvet'?[0,2]:flavor==='stomp'?(i===0?[]:[1,2.67]):flavor==='latin'?[.5,2.25,3.5]:flavor==='electric'?[1.5,3]:[.67,2.67];
  for(const [j,b] of hits.entries()){
   if(flavor==='velvet'&&j===0)notes.forEach((v,k)=>pianoTone(v,t+(b+k*.095)*d,Math.min(1.7,3.8-b-k*.095)*d,.155,gate));
   else (j===0?notes:notes.slice(1)).forEach((v,k)=>pianoTone(v,t+b*d+k*.011,(flavor==='velvet'?.8:.46)*d,.136+(last?.018:0),gate));
@@ -1461,6 +1486,7 @@ function intro60(bar,gate){
   flavor==='stomp'?[['kick',0,.32],['stick',1,.33],['ride',2,.31],['buzz',2.65,.23],['stick',3,.37]]:
   [['flat',0,.23],['foot',1,.22],['ghost',2.65,.20],['ride',3,.32]];
  if(last&&flavor!=='velvet')taps=[...taps,['ghost',3.65,.20]];
+ if(leadIn)taps=taps.filter(([,a])=>a%1===0);
  for(const [name,b,v] of taps)if(!drumTake60(name,t+b*d,v,gate))drum(t+b*d,Math.floor(b),c.style,d,gate,true);
 }
 function sectionPulse65(bar,arr){
@@ -1543,7 +1569,7 @@ function sectionPulse65(bar,arr){
    }
   }
   // Leave the last two beats to the chromatic pickup into the habanera.
-  if(beat>=2&&(bar.pickup115||(m===11&&handy99(c)&&$('solo').checked&&
+  if(bar.back134&&beat>=1||beat>=2&&(bar.pickup115||(m===11&&handy99(c)&&$('solo').checked&&
      (phrase==='theme'||phrase==='return')))){
    cells=cells.filter(([k,a])=>a<.1&&['flat','foot','ride','hat','kick'].includes(k));
   }
@@ -1857,11 +1883,18 @@ function writtenSolo60(chart,i){
 }
 
 function scheduleBar(bar){if(bar.count||bar.idx===0)prepareStudioArrangement(bar.chart);let d=60/(bar.chart.bpm||+$('bpm').value),style=bar.chart.style,gate=sessionGain,ch=bar.chart.g[bar.idx];bar.dynamic93=response93(bar);bar.d=d;bar.beats=bar.count?4:ch.beats;bar.end=bar.start+bar.beats*d;if(bar.intro60){intro60(bar,gate);return}if(bar.count){for(let i=0;i<4;i++)drum(bar.start+i*d,i,style,d,gate,true);return}let span=phaseSpan(bar.chart,bar.round),nextIndex=bar.idx+1<span.end?bar.idx+1:bar.round<phaseTotal(bar.chart)?phaseSpan(bar.chart,bar.round+1).start:0;let next=bar.chart.g[nextIndex];let full=bar.chart.t&&(hasAuthenticTheme(bar.chart.t)||solosOnly112(bar.chart.t)||bar.chart.l>7||bar.chart.adapted===false)?(bar.chart.realHarmony??=parseChart(bar.chart.t.chart)):null;let harm=full?.[bar.idx],harmNext=full?.[nextIndex];let bandChord=harm?{...ch,root:pc(harm.r+bar.chart.k-bar.chart.t.key),q:harm.q}:ch;let bandNext=harmNext?{...next,root:pc(harmNext.r+bar.chart.k-bar.chart.t.key),q:harmNext.q}:next;const rehearsal=rehearsalRange63(bar.chart);if(rehearsal&&bar.idx+1===rehearsal.end)bandNext=actualChord(bar.chart,rehearsal.start);if(minor99(bar)){habanera99(bandChord,bar,gate);return}
+ if(bar.chart.t?.id==='leaves'&&bar.idx===bar.chart.g.length-1&&phaseKind(bar.round,bar.chart)==='band'&&
+    trioPlan(bar.chart)[bar.round]?.kind==='return'&&phaseSpan(bar.chart,bar.round+1).start===0){
+  bar.back134=pickup134(bar,bar.round+1);
+  if(bar.back134)playPickup134(bar.back134,bar.start,d,gate);
+ }
  bar.pickup115=returnPickup115(bar,rehearsal);
  if(bar.pickup115)for(const e of bar.pickup115.notes){
   leadTone(e.n,bar.start+e.local,e.len,e.vel,gate,bar.pickup115.voice,e);
  }const written103=walkLine103(bandChord,bandNext,bar);let line=written103||bassLine(bandChord,bandNext,style,bar.beats);const electric=phaseVoice(bar)==='electricBass'&&$('solo').checked&&+$('soloVol').value>0&&(window.JazzMixer44?.stats?.().factor?.electricBass??1)>.004;const electricBack=electricBacking90(bar.chart);const c=bar.chart;
- bar.end127=!!c.t&&!personalScores[c.t.id]&&!importedThemes[c.t.id]&&!rehearsal&&!electric&&!electricBack&&bar.beats===4&&bar.idx===c.g.length-1&&bar.round===phaseTotal(c)&&bandChord.root===c.k&&style!=='bossa'&&liveFeel62()&&$('repeat').value!=='loop'&&$('input').value!=='mic';
+ const tail134=c.t?.id==='leaves'&&bar.idx===c.g.length-1&&bar.round===phaseTotal(c)&&$('repeat').value!=='loop'&&pickup134(bar);
+ if(tail134)bar.omit134=true;
+ bar.end127=!!c.t&&((!personalScores[c.t.id]&&!importedThemes[c.t.id])||!!tail134)&&!rehearsal&&!electric&&!electricBack&&bar.beats===4&&bar.idx===c.g.length-1&&bar.round===phaseTotal(c)&&bandChord.root===c.k&&style!=='bossa'&&liveFeel62()&&$('repeat').value!=='loop'&&$('input').value!=='mic';
  if(bar.end127)line=[bassLast=written103?.[0]??bassMidi(c.k),null,null,null];
  const arranged=clubArrangement(bandChord,bar),shape=phraseShape62(bar);
  const approach=!written103&&liveFeel62()&&!electric&&!electricBack&&style==='swing'&&bar.beats===4&&shape.turn&&shape.arc%2===0&&phaseKind(bar.round,bar.chart)!=='theme'&&nextIndex!==bar.idx;
@@ -3099,6 +3132,7 @@ function connectedPiano107(ch,bar,close,shell,wide){
 function pianoCompBar(ch,bar,gate){
  if(bar.idx===0){pianoPrevious=[];pianoHands107.delete(bar.chart)}
  const connected=liveFeel62(),notes=connected?[]:pianoVoicing(ch),d=bar.d,style=bar.chart.style,b=bar.beats,arr=clubArrangement(ch,bar);
+ if(bar.back134)arr.hits=[{a:0,touch:'tap'}];
  if(bar.pickup115?.refrain)arr.hits=arr.hits.filter(h=>(h.a??h)<2.4);
  if(bar.end127)arr.hits=[{a:0,touch:'hold'}];
  for(let [i,item] of arr.hits.entries()){

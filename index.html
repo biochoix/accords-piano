@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V128 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V129 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -698,7 +698,16 @@ async function githubAudioFetch(path,repo,token,accept='application/vnd.github+j
  $('privateGitConnect').onclick=()=>connectPrivateGit($('privateGitRepo').value.trim(),$('privateGitToken').value.trim(),$('privateGitRemember').checked);
  $('privateGitRemember').onchange=()=>{if(!$('privateGitRemember').checked){$('privateGitStatus').textContent=forgetGit()?'Mémorisation désactivée.':'Impossible d’effacer le stockage.';}};
  $('privateGitDisconnect').onclick=()=>{++gitGeneration;++selectionGeneration;gitConnecting=false;$('privateGitConnect').disabled=false;gitToken='';gitRepo='';remote.clear();$('privateGitToken').value='';$('privateGitRemember').checked=false;let ok=forgetGit();unload();refresh();$('privateGitStatus').textContent=ok?'Déconnecté. Jeton oublié sur cet appareil.':'Déconnecté. Efface le stockage du site dans les paramètres du navigateur.';};
- document.getElementById('openPrivateLibrary').addEventListener('click',()=>{if(gitToken||gitConnecting)return;let v=rememberedGit();if(v){$('privateGitRepo').value=v.repo;$('privateGitRemember').checked=true;connectPrivateGit(v.repo,v.token,true);}});
+ function restore129(){
+  if(gitToken||gitConnecting)return;
+  const v=rememberedGit();
+  if(!v)return;
+  $('privateGitRepo').value=v.repo;$('privateGitRemember').checked=true;
+  return connectPrivateGit(v.repo,v.token,true);
+ }
+ document.getElementById('openPrivateLibrary').addEventListener('click',restore129);
+ // Wait for local scores before merging. Never reconnect after an explicit disconnect.
+ queueMicrotask(async()=>{await personalReady;if(!gitGeneration)restore129()});
   $('privateAudioFiles').onchange=async e=>{let files=Array.from(e.target.files),errors=[];for(let f of files){try{if(f.size>100*1024*1024)throw Error('Fichier trop volumineux');await privateAudioStore('readwrite',s=>s.put({name:f.name,blob:f}));loaded.add(f.name);}catch(err){errors.push(f.name+': '+err.message);}}e.target.value='';refresh();if(errors.length)status.textContent+=' · '+errors.join(' ; ');};
  player.onplay=()=>{if(running)stop();};player.onloadedmetadata=()=>{player.playbackRate=+$('privateAudioSpeed').value;};$('privateAudioSpeed').onchange=()=>{player.preservesPitch=true;player.playbackRate=+$('privateAudioSpeed').value;};$('privateAudioA').onclick=()=>{if(!player.src)return;A=player.currentTime;if(B!==null&&B<=A){B=null;loop=false;}loopUI();};$('privateAudioB').onclick=()=>{if(player.src&&player.currentTime>A+.2)B=player.currentTime;loopUI();};$('privateAudioLoop').onclick=()=>{if(B!==null&&B>A){loop=!loop;if(loop)player.currentTime=A;}loopUI();};player.ontimeupdate=()=>{if(loop&&B!==null&&player.currentTime>=B)player.currentTime=A;};$('privateAudioClear').onclick=async()=>{if(!confirm('Retirer les copies locales des MP3 ? Les fichiers originaux ne seront pas supprimés.'))return;unload();try{await privateAudioStore('readwrite',s=>s.clear());await readList();}catch(e){status.textContent=e.message;}};dlg.addEventListener('close',()=>{if(!document.body.classList.contains('recording-mode'))player.pause();});refresh();readList();loopUI();
 }

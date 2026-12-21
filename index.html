@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V130 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V131 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -633,6 +633,40 @@ for(const raw99 of [...(window.JC46_SCORES||[]),...(window.JC47_SCORES||[]),...(
  library.push(tune(s.id,s.title,s.key,s.style,s.bpm,s.form,s.chart));
 }
 const baseLibrary=library.slice();
+// The link opens a session-only repertoire. Never persist its contents or send the fragment.
+const club131=location.hash.startsWith('#jc=');
+async function readClub131(){
+ const secret=location.hash.slice(4);
+ if(!/^[A-Za-z0-9_-]{43}$/.test(secret))throw Error('link');
+ const raw=Uint8Array.from(atob(secret.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+ const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+ const response=await fetch('themes-0dcc312c.bin',{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
+ if(!response.ok)throw Error('network');
+ const bytes=new Uint8Array(await response.arrayBuffer());
+ const packed=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+ const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
+ const records=(await new Response(stream).json()).map(validatePersonalScore);
+ if(!records.length)throw Error('empty');
+ return Object.fromEntries(records.map(t=>[t.id,t]));
+}
+async function openClub131(){
+ const dlg=$('privateLibrary'),picker=$('trioLibraryTune').closest('section'),message=$('soundStatus64');
+ picker.inert=true;
+ message.textContent='Préparation du répertoire…';
+ try{
+  const records=await readClub131();
+  personalScores={...records,...personalScores};
+  refreshPersonalLibrary();
+  personalImportRefresh();
+  const id=new URLSearchParams(location.search).get('titre')==='blue-bossa'?'bossa':'leaves';
+  const sel=$('trioLibraryTune');
+  if(Array.from(sel.options).some(o=>o.value===id))sel.value=id;
+  sel.dispatchEvent(new Event('change'));
+  message.textContent='';
+ }catch{
+  message.textContent='Répertoire incomplet. Rouvre le lien entier dans un navigateur à jour.';
+ }finally{picker.inert=false}
+}
 let personalScores={};
 function validatePersonalScore(s){
  if(!s||typeof s.id!=='string'||! /^[a-zA-Z0-9_-]{1,80}$/.test(s.id)||typeof s.title!=='string'||!s.title.trim()||s.title.length>160)throw Error('Identifiant ou titre invalide.');
@@ -702,6 +736,7 @@ async function githubAudioFetch(path,repo,token,accept='application/vnd.github+j
  $('privateGitRemember').onchange=()=>{if(!$('privateGitRemember').checked){$('privateGitStatus').textContent=forgetGit()?'Mémorisation désactivée.':'Impossible d’effacer le stockage.';}};
  $('privateGitDisconnect').onclick=()=>{++gitGeneration;++selectionGeneration;gitConnecting=false;$('privateGitConnect').disabled=false;gitToken='';gitRepo='';remote.clear();$('privateGitToken').value='';$('privateGitRemember').checked=false;let ok=forgetGit();unload();refresh();$('privateGitStatus').textContent=ok?'Déconnecté. Jeton oublié sur cet appareil.':'Déconnecté. Efface le stockage du site dans les paramètres du navigateur.';};
  function restore129(){
+  if(club131)return;
   if(gitToken||gitConnecting)return;
   const v=rememberedGit();
   if(!v)return;
@@ -712,7 +747,7 @@ async function githubAudioFetch(path,repo,token,accept='application/vnd.github+j
  // Wait for local scores before merging. Never reconnect after an explicit disconnect.
  themesReady130=Promise.resolve().then(async()=>{
   await personalReady;
-  if(!gitGeneration)await restore129();
+  if(club131)await openClub131();else if(!gitGeneration)await restore129();
  }).finally(()=>{
   loading130=false;
   $('trioLibraryTune')?.dispatchEvent(new Event('change'));
@@ -3475,7 +3510,17 @@ function startupJazzCompanion(){const dlg=$('privateLibrary'),select=$('privateA
  const msg=document.createElement('p');msg.id='soundStatus64';msg.className='small';msg.setAttribute('role','status');
  strip.append(check);strip.after(msg);
  const query112=new URLSearchParams(location.search).get('titre');
- if(query112==='blue-bossa'||query112==='autumn-leaves'){
+ if(club131){
+  for(const node of Array.from(dlg.children)){
+   if(node!==header&&node!==strip&&node!==instructions&&!node.contains($('trioLibraryTune')))node.style.display='none';
+  }
+  instructions.textContent='Choisis ton morceau et joue avec le trio ou écoute sans clavier.';
+  $('trioPrivateLoad').style.display=$('trioPrivateCount').style.display='none';
+  $('trioAll58').checked=true;$('lyricsOnly56').checked=false;
+  $('trioLibraryStyle').value='';$('trioLibrarySearch').value='';
+  $('trioLibrarySearch').dispatchEvent(new Event('input'));
+  if(!dlg.open)dlg.showModal();
+ }else if(query112==='blue-bossa'||query112==='autumn-leaves'){
   const blue=query112==='blue-bossa';
   $('trioLibraryStyle').value='';$('lyricsOnly56').checked=false;
   $('trioLibrarySearch').value=blue?'Blue Bossa':'Autumn Leaves';

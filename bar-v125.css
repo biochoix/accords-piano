@@ -1,0 +1,47 @@
+/* Warm pools of light behind the band. Keep the score and controls outside. */
+.jc50-scene[data-motion]{
+ background:
+  radial-gradient(ellipse 26% 74% at 29% 14%,#c77d393b,transparent),
+  radial-gradient(ellipse 27% 68% at 74% 19%,#cd7a3533,transparent),
+  linear-gradient(100deg,#190f17,transparent 30% 70%,#170d13),
+  linear-gradient(#2c1920,#100d14 76%,#27161a);
+ box-shadow:inset 0 0 24px #08040a9e,inset 0 0 0 2px #deae5e25;
+}
+.jc50-scene .jc75-haze{inset:0 -12% 8%}
+.jc50-scene .jc75-haze::before{
+ content:"";position:absolute;inset:0 0 61%;
+ background:
+  radial-gradient(36% 20% at 27% 22%,#dacbc339,transparent),
+  radial-gradient(37% 23% at 64% 38%,#e0c3aa38,transparent),
+  radial-gradient(24% 31% at 80% 6%,#cac8d347,transparent),
+  linear-gradient(#bcb5bd26,#cdb8aa10 53%,transparent);
+}
+.jc50-scene .jc75-haze i{
+ inset:-13% -12% 39%;
+ background:radial-gradient(31% 13% at 40% 42%,#e1d3c348,transparent),
+            radial-gradient(25% 19% at 67% 28%,#cec9d65c,transparent);
+ animation-duration:23s;
+}
+.jc50-scene .jc75-haze i+i{animation-duration:34s;animation-delay:-16s}
+.jc50-scene .club-band .jc50-player:not(.jc66-hit):not(.lead){
+ background:radial-gradient(ellipse at 50% 12%,#db90352b,transparent 75%),#110d1673;
+}
+.jc50-scene .jc50-player>svg{filter:brightness(.88) sepia(.12)}
+.jc50-scene .jc50-player.lead>svg,.jc50-scene .jc66-hit>svg{filter:none}
+.jc50-scene .jc75-haze::after{
+ content:"";position:absolute;inset:0 6% 58%;opacity:.48;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 85' preserveAspectRatio='none'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .057' numOctaves='3' seed='8'/%3E%3CfeColorMatrix values='0 0 0 0 .94 0 0 0 0 .88 0 0 0 0 .83 1.65 0 0 0 -.58'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23w)' d='M0 0H640V85H0z'/%3E%3C/svg%3E") center/100% 100% no-repeat;
+ -webkit-mask-image:linear-gradient(#000 5%,#000b 43%,transparent 98%);
+ mask-image:linear-gradient(#000 5%,#000b 43%,transparent 98%);
+}
+.jc50-scene .jc80-lamp{
+ background:linear-gradient(#b47a45,#ffd18c);box-shadow:0 2px 6px #ffbc65aa,0 8px 22px 9px #dc842e35;
+}
+.jc50-scene .jc80-room{
+ background:radial-gradient(ellipse 20% 120% at 50% 0,#e395424f,transparent),
+ linear-gradient(#1b101a55,#200f1a94);
+}
+.jc50-scene .jc80-lamp::after{
+ content:"";position:absolute;top:3px;left:-42px;width:102px;height:26px;
+ background:conic-gradient(from 100deg at 50% -35%,transparent,#ffb85330 65deg,#ffcc813a 80deg,#ffb85330 95deg,transparent 160deg);
+}

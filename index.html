@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V134 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V135 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -2985,6 +2985,24 @@ function phraseComp62(bar,hits,guide){
  const cells=grid.filter(x=>x<=b-.29);
  const source=c.sung56?[]:guide; // an original-tempo sung phrase keeps the established soft backing
  if(c.sung56)return hits.map(x=>({a:x,close:onsets(x)}));
+ if(style==='bossa'&&ph!=='you'&&$('input').value!=='mic'){
+  const ch=c.g[bar.idx],m=ch.measure,blue=c.t?.id==='bossa',bridge=blue&&m>=9&&m<=12;
+  // Alternate a ringing chord and dry answers. Leave the last eighth to the bass.
+  const pair=bridge?[[.5,2,3],[0,1.5,2.5]]:
+   ph==='band'&&a.arc%2?[[0,1.5,3],[.5,2]]:[[0,1.5,2.5],[.5,2.5]];
+  let slots=b===2?[0]:pair[(m-1)%2];
+  if(b===4&&(a.turn||blue&&m===15))slots=bridge?[0,1.5]:[0,2];
+  const out=[];
+  for(const x of slots){
+   const first=!out.length;
+   if(!first&&(onsets(x)||x===1.5&&soundAt(x)&&slots.length>2))continue;
+   const soft=soundAt(x),answer=!first&&!soft;
+   out.push({a:x,close:onsets(x),light:soft,reply:answer,
+    touch:first?'hold':x===1.5||x===3?'cut':'tap',
+    power:first?.93:answer?.95:.76});
+  }
+  return out;
+ }
  const tail=source.reduce((n,x)=>Math.max(n,(x.local+x.len)/d),0);
  const duet=source.length>0&&(ph==='theme'||ph==='return'||ph==='band');
  const occupied=duet?cells.filter(soundAt).length:0, breathing=occupied>=Math.max(3,Math.floor(cells.length*.66));

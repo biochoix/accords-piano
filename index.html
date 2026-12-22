@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V137 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V138 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -655,7 +655,7 @@ async function readClub131(){
  const stream=new Blob([packed]).stream().pipeThrough(new DecompressionStream('gzip'));
  const records=(await new Response(stream).json()).map(validatePersonalScore);
  if(!records.length)throw Error('empty');
- return Object.fromEntries(records.map(t=>[t.id,t]));
+ return Object.fromEntries(records.map(t=>[t.id,{...t,club138:true}]));
 }
 async function openClub131(){
  const dlg=$('privateLibrary'),picker=$('trioLibraryTune').closest('section'),message=$('soundStatus64');
@@ -1281,7 +1281,7 @@ function chorus108(chart,entry,rank){
 function saxRegister120(chart,voice,line){
  const id=chart.t?.id;
  if(!line.length||!id||(voice!=='sax'&&voice!=='alto')||
-    personalScores[id]||importedThemes[id]||chart.t.soloBank)return 0;
+    importedThemes[id]||(!chart.t.club138&&(personalScores[id]||chart.t.soloBank)))return 0;
  const tenor=voice==='sax',floor=tenor?44:49,top=tenor?76:80;
  let low=Infinity,high=-Infinity,sum=0,time=0;
  for(const e of line){

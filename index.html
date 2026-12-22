@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V142 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V143 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -2598,6 +2598,43 @@ function windPhrasing(e,prev,next,d,i){
    shape:.5+.5*Math.sin(.82+i*.93), noteIndex:i};
 }
 const wind48={tenor:0,trumpet:0,linked:0,ends:0};
+// Sustain only notes that outlast the recording. Keep attacks and short takes untouched.
+const heldWinds143=new WeakMap();
+function windLoop143(buf){
+ if(heldWinds143.has(buf))return heldWinds143.get(buf);
+ const sr=buf.sampleRate;
+ if(buf.numberOfChannels!==1||buf.duration<1.6)return null;
+ const x=buf.getChannelData(0),fade=Math.round(.036*sr);
+ const end=Math.floor(x.length*.78),step=Math.max(1,Math.floor(sr/11025));
+ let start=0,best=.55;
+ // Find similar waveforms at the two ends of the loop, then blend into the earlier one.
+ for(let a=Math.floor(x.length*.28);a<x.length*.61;a+=Math.round(sr*.032)){
+  let anchor=a;
+  while(anchor<a+.012*sr&&(x[anchor-1]>0||x[anchor]<=0))anchor++;
+  for(let b=end-Math.round(.006*sr);b<=end+Math.round(.006*sr);b++){
+   if(x[b-1]>0||x[b]<=0)continue;
+   for(let delta=-step;delta<=step;delta+=step){
+   let err=0,power=0;
+   for(let j=1;j<=fade;j+=step){
+    const u=x[anchor+delta-j],v=x[b-j];
+    err+=(u-v)*(u-v);power+=u*u+v*v;
+   }
+   if(power>fade*.0001/step&&err<best*power){best=err/power;start=anchor+delta+end-b}
+   }
+  }
+ }
+ let result=null;
+ if(start){
+  const copy=ctx.createBuffer(1,end,sr),y=copy.getChannelData(0);
+  y.set(x.subarray(0,end));
+  for(let j=1;j<=fade;j++){
+   const w=.5+.5*Math.cos(Math.PI*(j-1)/fade);
+   y[end-j]=x[end-j]*(1-w)+x[start-j]*w;
+  }
+  result={buffer:copy,start:start/sr,end:end/sr};
+ }
+ heldWinds143.set(buf,result);return result;
+}
 function playPhrasedWind(name,bank,n,t,len,amp,gate,bus,expr={}){
  if(!bank?.length)return false;
  const color=$('soloColor').value,accent=clamp(expr.accent??.45,0,1),tenor=name==='sax';
@@ -2613,10 +2650,12 @@ function playPhrasedWind(name,bank,n,t,len,amp,gate,bus,expr={}){
  const available=(rec.buf.duration-skip)/rate-.025;
  const separation=expr.repeated?.014:0;
  const hold=Math.max(.028,Math.min(len, (expr.nextGap??Infinity)-separation));
- let duration=Math.min(available,hold+(end?.15:linked?.027:short?.017:.060));
+ const loop143=hold>available?windLoop143(rec.buf):null;
+ let duration=Math.min(loop143?Infinity:available,hold+(end?.15:linked?.027:short?.017:.060));
  if(Number.isFinite(expr.nextGap)&&!end)duration=Math.min(duration,expr.nextGap+(linked?.014:.006)-separation);
  if(duration<=.025)return false;
- const src=ctx.createBufferSource(), gain=ctx.createGain(), tone=ctx.createBiquadFilter();src.buffer=rec.buf;src.playbackRate.value=rate;
+ const src=ctx.createBufferSource(), gain=ctx.createGain(), tone=ctx.createBiquadFilter();src.buffer=loop143?.buffer??rec.buf;src.playbackRate.value=rate;
+ if(loop143){src.loopStart=loop143.start;src.loopEnd=loop143.end;src.loop=true}
  const bend=linked?clamp(-5*(expr.interval||0),-17,17):start?-(tenor?12:8)-shape*7:expr.repeated?0:-3;
  src.detune.setValueAtTime(bend,t);
  src.detune.linearRampToValueAtTime(shape*4-2,t+Math.min(duration*.35,linked?.042:.064));

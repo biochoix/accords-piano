@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V140 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V141 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -421,6 +421,32 @@ async function warm56(bpm){
   await prepare56(id,bpm);
  }
 }
+// Short original replies under the three long sung Gs, before the next lyric or clarinet pickup.
+function vocalReply141(bar,gate,gain){
+ const c=bar.chart;
+ if(!handy99(c)||!liveFeel62()||$('input').value==='mic'||$('mode').value==='wait'||
+    rehearsalRange63(c)||!['theme','return'].includes(phaseKind(bar.round,c))||
+    ![72,96].includes(+c.bpm)||bar.beats!==4||!clubAcoustic.trumpet?.length)return;
+ const m=c.g[bar.idx].measure,d=bar.d,t=bar.start;
+ const line=m===4?[[1.65,70,.27],[2,71,.52],[2.65,74,.26],[3,72,.54]]:
+  m===8?[[1,74,.49],[1.65,71,.26],[2,70,.53],[2.65,69,.24],[3,67,.46]]:
+  m===12?[[.65,71,.24],[1,67,.53]]:null;
+ if(!line)return;
+ const mix=window.JazzMixer44?.stats?.().factor;
+ if((mix?.trumpet??1)<.005||(mix?.vocal??1)<.005)return;
+ const first=line[0][0];
+ gain.setValueAtTime(.78,t);
+ gain.linearRampToValueAtTime(.56,t+first*d);
+ gain.linearRampToValueAtTime(.36,t+(m===12?1.42:2.55)*d);
+ gain.linearRampToValueAtTime(.78,t+(m===12?2.36:3.85)*d);
+ for(let i=0;i<line.length;i++){
+  const [a,n,len]=line[i],last=i===line.length-1,linked=i>0;
+  leadTone(n,t+a*d,len*d,last?.175:i===0?.14:.16,gate,'trumpet',{
+   linked,phraseStart:!linked,phraseEnd:last,interval:linked?n-line[i-1][1]:0,
+   nextGap:last?Infinity:(line[i+1][0]-a)*d,accent:last?.53:.4,shape:.44,noteIndex:i
+  });
+ }
+}
 function sing56(bar,gate){
  const c=bar.chart,b=c.sung56,span=phaseSpan(c,bar.round);
  if(!b||c.voiceOff58||pendingTempo58?.id===c.t?.id||!nativeVoice58(c.t,c.bpm,c.k))return;
@@ -429,6 +455,7 @@ function sing56(bar,gate){
  if(start>=b.duration)return;
  const src=ctx.createBufferSource(),gain=ctx.createGain(),t=bar.start;
  src.buffer=b;gain.gain.value=.78;
+ vocalReply141(bar,gate,gain.gain);
  if(bar.idx===span.start||$('mode').value==='wait'){gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.78,t+.014)}
  if(bar.idx===span.end-1||(handy99(c)&&c.g[bar.idx].measure===12)||$('mode').value==='wait'){gain.gain.setValueAtTime(.78,t+len-.04);gain.gain.linearRampToValueAtTime(0,t+len)}
  src.connect(gain).connect(window.JazzMixer44?.vocalBus56?.(gate)||out('solo',gate));const item={src,gain};voiceNodes58.add(item);src.onended=()=>voiceNodes58.delete(item);src.start(t,start,len);

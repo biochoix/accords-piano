@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V136 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V137 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -1071,11 +1071,26 @@ function walkLine103(ch,next,bar){
   if(phase==='return'||phaseTotal(c)===1){notes[0]=bassMidi(ch.root);notes.fill(null,1)}
   else notes[last]=nearestPitch(next.root-1,notes[last-1],28,48);
  }
+ if(id==='leaves'&&notes[1]!=null)for(let i=0;i<notes.length;i++)
+  notes[i]=nearestPitch(notes[i],i?notes[i-1]:bassLast,28,48);
  bassLast=notes.findLast(n=>n!=null);
  return notes;
 }
-function bassLine(ch,next,style,beats){
+function bassLine(ch,next,style,beats,bar){
  let r=ch.root,a=qualities[ch.q].n,follow=(next||ch).root,third=a[1]??3,fifth=a[2]??7;
+ if(style==='swing'&&bar&&liveFeel62()&&$('input').value!=='mic'&&!bar.chart.sung56&&
+    (bar.chart.t?.id==='leaves'||bar.chart.bpm<80)&&[2,4].includes(beats)){
+  const near=(p,n)=>nearestPitch(p,n,28,47),start=near(r,bassLast);
+  const line=[start],up=(ch.measure+bar.round)%2;
+  if(beats===4){
+   const b=near(r+(up?2:third),start);
+   line.push(b,near(r+(up?third:fifth),b));
+  }
+  const last=line.at(-1),to=near(follow,last);
+  const step=to===28||to!==47&&(last>to+1||last===to-1)?1:-1;
+  bassLast=follow===r?near(r+(beats===2?fifth:up?2:third),last):to+step;
+  return [...line,bassLast];
+ }
  let approach=follow+(Math.random()<.50?-1:1),v=Math.floor(Math.random()*4),part=ch.part||0;
  let notes=beats===2?(style==='swing'?[r,approach]:[r,fifth+r]):style==='swing'?[[r,third+r,fifth+r,approach],[r,fifth+r,third+r,approach],[r,third+r,(a.includes(10)?10:9)+r,approach],[r,r+2,third+r,approach]][v]:style==='bossa'?[r,null,r+fifth,null]:[r,null,r+fifth,null];
  return notes.map((p,i)=>{if(p===null)return null;let n=$('input').value==='mic'?bassMidi(p):nearestPitch(p,bassLast,28,47);if(i===0&&n>43)n-=12;bassLast=n;return n});
@@ -1898,7 +1913,7 @@ function scheduleBar(bar){if(bar.count||bar.idx===0)prepareStudioArrangement(bar
  bar.pickup115=returnPickup115(bar,rehearsal);
  if(bar.pickup115)for(const e of bar.pickup115.notes){
   leadTone(e.n,bar.start+e.local,e.len,e.vel,gate,bar.pickup115.voice,e);
- }const written103=walkLine103(bandChord,bandNext,bar);let line=written103||bassLine(bandChord,bandNext,style,bar.beats);const electric=phaseVoice(bar)==='electricBass'&&$('solo').checked&&+$('soloVol').value>0&&(window.JazzMixer44?.stats?.().factor?.electricBass??1)>.004;const electricBack=electricBacking90(bar.chart);const c=bar.chart;
+ }const written103=walkLine103(bandChord,bandNext,bar);let line=written103||bassLine(bandChord,bandNext,style,bar.beats,bar);const electric=phaseVoice(bar)==='electricBass'&&$('solo').checked&&+$('soloVol').value>0&&(window.JazzMixer44?.stats?.().factor?.electricBass??1)>.004;const electricBack=electricBacking90(bar.chart);const c=bar.chart;
  const tail134=c.t?.id==='leaves'&&bar.idx===c.g.length-1&&bar.round===phaseTotal(c)&&$('repeat').value!=='loop'&&pickup134(bar);
  if(tail134)bar.omit134=true;
  bar.end127=!!c.t&&((!personalScores[c.t.id]&&!importedThemes[c.t.id])||!!tail134)&&!rehearsal&&!electric&&!electricBack&&bar.beats===4&&bar.idx===c.g.length-1&&bar.round===phaseTotal(c)&&bandChord.root===c.k&&style!=='bossa'&&liveFeel62()&&$('repeat').value!=='loop'&&$('input').value!=='mic';
@@ -1907,7 +1922,7 @@ function scheduleBar(bar){if(bar.count||bar.idx===0)prepareStudioArrangement(bar
  const approach=!written103&&liveFeel62()&&!electric&&!electricBack&&style==='swing'&&bar.beats===4&&shape.turn&&shape.arc%2===0&&phaseKind(bar.round,bar.chart)!=='theme'&&nextIndex!==bar.idx;
  const pulse=bar.sectionPulse65=sectionPulse65(bar,arranged);
  const sparse=pulse?.two??arranged.sparse;
- if(sparse&&line.length>=4){line[1]=null;line[3]=null;}
+ if(sparse&&line.length>=4){line[1]=null;line[3]=null;if(line[2]!=null&&c.t?.id==='leaves'&&liveFeel62()&&$('input').value!=='mic')bassLast=line[2];}
  if(!written103&&pulse?.two&&line[2]!=null){const fifth=qualities[bandChord.q].n.find(n=>n===6||n===7||n===8)??7;
   line[2]=$('input').value==='mic'?bassMidi(bandChord.root+fifth):nearestPitch(bandChord.root+fifth,line[0],28,47);
   bassLast=line[2];

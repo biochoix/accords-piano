@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V143 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V144 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -276,14 +276,17 @@ try{
  const p=JSON.parse(localStorage.getItem(rotationKey81));
  if(p&&Number.isFinite(p.gap)&&Array.isArray(p.used))rotation56={gap:Math.max(0,Math.min(16,p.gap)),last:p.last||null,used:p.used.slice(-12)};
 }catch{}
-function vocalFrequency(){
+function vocalMode144(){
  try{
   const val=localStorage.getItem(voiceFrequencyKey81);
-  if(val!==null&&[0,.25,.5,1].includes(+val))return +val;
-  const previous=+(localStorage.getItem('jazzcompanion-vocal-frequency-v53')||'.25');
-  return previous===.5||previous===1?previous:.25;
- }catch{return .25;}
+  if(val==='random')return val;
+  if(val!==null&&[0,.25,.5,1].includes(+val))return String(+val);
+  const old=localStorage.getItem('jazzcompanion-vocal-frequency-v53');
+  return old!==null&&[0,.25,.5,1].includes(+old)?String(+old):'random';
+ }catch{return 'random';}
 }
+function vocalFrequency(){const mode=vocalMode144();return mode==='random'?1:Number(mode)}
+
 function vocalDue81(){
  const n=vocalFrequency();return n>0&&rotation56.gap>=Math.ceil(1/n)-1;
 }
@@ -294,7 +297,7 @@ function planVoice81(chart){
  return !chart.voiceOff58&&chart.allowVoice81&&(chart.forceVoice81||vocalFrequency()>0);
 }
 function pick56(pool,current,random,target){
- if(!vocalDue81())return null;
+ if(vocalMode144()==='random'||!vocalDue81())return null;
  const avail=a=>a.filter(t=>t.id!==current&&nativeVoice58(t,t.bpm));
  let a=avail(pool);
  if(!a.length&&Number.isFinite(target))a=avail(playableTrioTunes()).filter(t=>Math.abs(t.bpm-target)<=15);
@@ -462,10 +465,10 @@ function sing56(bar,gate){
 }
 function initJazzVocalControl(){
  const section=document.createElement('div');
- section.innerHTML='<label class="field">Chant avec paroles en anglais<select id="vocalFrequency"><option value="0">Désactivé</option><option value="0.25">Un sur quatre</option><option value="0.5">Un sur deux</option><option value="1">Tous les titres chantables</option></select></label><p class="small" id="vocalStatus">Le trio réserve une place au chant quand une version existe au tempo et dans la tonalité d’origine.</p>';
+ section.innerHTML='<label class="field">Chant avec paroles en anglais<select id="vocalFrequency"><option value="0">Désactivé</option><option value="random">Chant aléatoire</option><option value="0.25">Un sur quatre</option><option value="0.5">Un sur deux</option><option value="1">Tous les titres chantables</option></select></label><p class="small" id="vocalStatus">En aléatoire, les titres sont tirés sans priorité au chant ; un titre chantable garde la tonalité et le tempo d’origine. Les autres restent instrumentaux.</p>';
  $('songDuration')?.after(section);
  if(!$('vocalFrequency'))return;
- $('vocalFrequency').value=String(vocalFrequency());
+ $('vocalFrequency').value=vocalMode144();
  $('vocalFrequency').onchange=e=>{try{localStorage.setItem(voiceFrequencyKey81,e.target.value)}catch{}rotation56.gap=Math.max(0,Math.ceil(1/(vocalFrequency()||1))-1);void warm56(+$('bpm').value)};
  if(vocalFrequency())void warm56(+$('bpm').value);
 }
@@ -799,13 +802,25 @@ function chartGrid(t,k,l){return parseChart(t.chart).map(x=>{let q=$('harmony').
 function makeChart(t,k,l){let g=t?chartGrid(t,k,l):patterns[l][gridVariant%patterns[l].length].map(([r,q],i)=>({...chordFor(pc(k+r),q,l),beats:4,measure:i+1,part:0}));return {t,k,l,g,style:$('style').value,adapted:$('harmony').value==='level'};}
 function selectedTune(){return selectable112().find(x=>x.id===$('song').value)||playableTrioTunes()[0]||null;}
 function silentChart(k,l){let pool=patterns[l].flat().filter((x,i,a)=>a.findIndex(y=>y[0]===x[0]&&y[1]===x[1])===i);if(l===1)pool=[[0,'M'],[2,'m'],[4,'m'],[5,'M'],[7,'M'],[9,'m']];let g=[],last=null;for(let i=0;i<8;i++){let choices=pool.filter(x=>x[0]+x[1]!==last);let [r,q]=choices[Math.floor(Math.random()*choices.length)];last=r+q;let ch=chordFor(pc(k+r),levelQuality(q,l),l);g.push({...ch,beats:4,measure:i+1,part:0})}return {t:null,k,l,g,style:$('style').value};}
-function chartForSelection(){if($('mode').value==='silent'){let k=$('key').value==='original'?0:$('key').value==='random'?Math.floor(Math.random()*12):+$('key').value;return silentChart(k,+$('level').value)}let t=selectedTune(), k=$('key').value==='original'?(t?.key??0):$('key').value==='random'?Math.floor(Math.random()*12):+$('key').value;return makeChart(t,k,+$('level').value);}
+function rotationKey144(step){return pc(step*5);}
+function selectedKey144(t,step,bpm){
+ const choice=$('key').value;
+ if(vocalOverride81===t?.id&&t)return t.key;
+ if(choice==='original')return t?.key??0;
+ if(choice==='cycle'){
+  if(t&&nativeVoice58(t,bpm)&&vocalDue81())return t.key;
+  return rotationKey144(step);
+ }
+ if(choice==='random')return Math.floor(Math.random()*12);
+ return +choice;
+}
+function chartForSelection(){if($('mode').value==='silent')return silentChart(selectedKey144(null,gridVariant,0),+$('level').value);let t=selectedTune(),k=selectedKey144(t,gridVariant,+$('bpm').value);return makeChart(t,k,+$('level').value);}
 function applyChart(c,reset=true){if(guided&&c.guideStep!==undefined){guideStep=c.guideStep;try{localStorage.setItem("jazzcompanion-guide-step",String(guideStep))}catch{}syncGuideChart(c);}if(c.t?.id&&c.t.id!==activeTune?.id)rememberTrioTune(c.t.id);activeTune=c.t;tonic=c.k;level=c.l;grid=c.g;activeIndex=0;marks=grid.map(()=>null);if(reset)chorus=1;$('levelName').textContent=levels[level-1][0];$('levelDesc').textContent=levels[level-1][1];$('sessionLabel').textContent=c.t?c.t.title:'Exercice · '+displayTonic(c.t,tonic);$('songInfo').textContent=$('mode').value==='silent'?'8 accords à ton rythme · aucune musique.':c.t?c.t.form+(personalScores[c.t.id]?' · thème de ta partition':' · thème arrangé et solo'):'Exercices progressifs originaux.';$('result').classList.remove('show');$('grid').scrollTop=0;renderGrid();showChord();updateStats();refreshGuide();window.JCSongNotes76?.live(c.t);}
 
 let saved={unlocked:3,streak:0,total:0,best:0,curriculum:21};try{let s=JSON.parse(localStorage.getItem('jazzcompanion-v1')||'null');if(s&&Number.isFinite(s.unlocked))saved={...saved,...s,unlocked:s.curriculum===21?clamp(Math.round(s.unlocked),1,10):3,streak:s.curriculum===21?s.streak||0:0,curriculum:21};}catch{};
 function store(){try{localStorage.setItem('jazzcompanion-v1',JSON.stringify(saved))}catch{}}function progress(){ $('unlocked').textContent=`${saved.unlocked} / 10`;$('streak').textContent=`${saved.streak}/3 réussites`;$('progress').style.width=`${saved.unlocked*10}%`;$('history').textContent=saved.total?`${saved.total} grille(s) terminée(s) · meilleur score ${saved.best}%`:'Aucune séance terminée.';if(document.getElementById('guideStyle'))refreshGuide();}
 for(let i=1;i<=10;i++){$('level').add(new Option(`${i} · ${levels[i-1][0]}`,i));$('levelsList').insertAdjacentHTML('beforeend',`<p><b>${i}. ${levels[i-1][0]}</b> — ${levels[i-1][1]}</p>`)}
-$('key').add(new Option('Tonalité du morceau','original'));$('key').add(new Option('Aléatoire','random'));$('song').add(new Option('Exercices progressifs','practice'));library.forEach(t=>$('song').add(new Option(t.title,t.id)));$('song').value=library[0].id;names.forEach((n,i)=>$('key').add(new Option(`${fr[i]} (${n})`,i)));$('key').value='original';$('level').value=saved.unlocked;progress();
+$('key').add(new Option('Rotation · 12 tonalités','cycle'));$('key').add(new Option('Tonalité du morceau','original'));$('key').add(new Option('Aléatoire','random'));$('song').add(new Option('Exercices progressifs','practice'));library.forEach(t=>$('song').add(new Option(t.title,t.id)));$('song').value=library[0].id;names.forEach((n,i)=>$('key').add(new Option(`${fr[i]} (${n})`,i)));$('key').value='cycle';$('level').value=saved.unlocked;progress();
 let paused70=false,pauseTask70=false,pauseLabel70='',pauseCycle70=0;
 let sessionChart=null;let grid=[],tonic=0,gridVariant=0,activeIndex=0,marks=[],level=1,running=false,calibrating=false,connecting=false,sessionId=0,activeBar=null,bars=[],nextStart=0,scheduler=null,raf=0,results=[],lastAnalysis=0,lastInput=[],stableSince=0,stableSignature='',lastFeedback='',micStream=null,source=null,analyser=null,fft=null,timeData=null,micPeaks=[],micValidSince=null,baseline=null,bandProfile=null,calSignature='',midiAccess=null,midiHeld=new Set(),midiSustained=new Set(),pedal=false,virtual=new Set(),lastBassEvents=[],micEnabled=false,ctx=null,masterGain=null,bassGain=null,drumGain=null,soloGain=null,pianoGain=null,sessionGain=null,noiseBuffer=null;
 const settingsIds=['level','mode','key','style','bpm','adaptive','input','echo','sensitivity','connect','calibrate','newGrid','reset','bass','drums','master','solo','song','repeat','chorusCount','playlistTempo','harmony','soloVoice','soloFeel','soloColor','soloVol','pianoComp','pianoVol','importChart','customChart'];
@@ -2026,7 +2041,7 @@ function scheduleBar(bar){if(bar.count||bar.idx===0)prepareStudioArrangement(bar
  for(let i=0;i<bar.beats;i++){let t=bar.start+i*d,beat=i+ch.part*2;kit60(bar,t,beat,d,gate);if(electricBack||bar.bossa118)continue;if(electric){if(i===0||bar.beats===4&&i===2)bassNote(i===0?bassMidi(bandChord.root):(line[i]??bassMidi(bandChord.root+7)),t,d*Math.min(.92,bar.beats-i),gate,.55);}else if(line[i]!=null)bassNote(line[i],t,d*(bar.end127?3.35:written103&&i===0&&bar.beats===4&&line.slice(1).every(n=>n==null)?3.35:sparse?Math.min(1.42,bar.beats-i):style==='swing'?(approach&&i===3?.51:.82):Math.min(1.55,bar.beats-i)),gate,bar.dynamic93);if(!electric&&style==='bossa'&&i===1&&bar.beats===4&&(written103?ch.measure%4!==0:Math.random()<.75))bassNote(nearestPitch(ch.root,bassLast,28,47),t+d*.5,d*.38,gate)}
  if(approach&&!sparse&&!bar.end127){const to=pc(bandNext.root+(shape.arc===0?-1:1)),pitch=nearestPitch(to,line[3]??bassLast,30,51);bassNote(pitch,bar.start+(3+upbeat61(style,bar.chart.bpm))*d,.24*d,gate);}
  if(phaseKind(bar.round,bar.chart)==='you')soloComp(bandChord,bar,gate);else{pianoCompBar(bandChord,bar,gate);studioLeadBar(bar,gate);}}
-function nextChart(prev,last){if((last?.round||1)<phaseTotal(prev))return prev;let repeat=$('repeat').value;if(repeat==='once')return null;let l=$('adaptive').checked?Math.max(prev.l,saved.unlocked):prev.l;if($('mode').value!=='free'&&$('adaptive').checked&&(!prev.t||$('harmony').value==='level')&&l===saved.unlocked&&saved.streak>=2&&l<10&&last){let completed=results.filter(x=>x.hit).length+(last.finalized?0:Number(last.hit)),n=results.length+(last.finalized?0:1);if(n&&completed/n>=.90)l++;}if(guided&&$('mode').value==='time'){let step=(prev.guideStep??guideStep)+1;let pool=tempoPool(preferredTempo,l),next=repeat==='loop'?prev.t:nextTrioTune(pool,prev.t?.id,Math.random,preferredTempo);trioPinnedId=null;const c=guidedChart(l,step,next?.id);return repeat==='loop'&&prev.voiceOff58?{...c,bpm:prev.bpm,voiceOff58:true}:c;}if(repeat==='playlist'&&prev.t&&prev.t!==customTune){let pool=tempoPool(preferredTempo,l),t=nextTrioTune(pool,prev.t.id)||prev.t;let k=$('key').value==='original'?t.key:$('key').value==='random'?Math.floor(Math.random()*12):+$('key').value;return {...makeChart(t,k,l),style:t.style,bpm:$('playlistTempo').value==='fixed'?prev.bpm:t.bpm};}return {...makeChart(prev.t,prev.k,l),style:prev.style,bpm:prev.bpm,voice:prev.voice};}
+function nextChart(prev,last){if((last?.round||1)<phaseTotal(prev))return prev;let repeat=$('repeat').value;if(repeat==='once')return null;let l=$('adaptive').checked?Math.max(prev.l,saved.unlocked):prev.l;if($('mode').value!=='free'&&$('adaptive').checked&&(!prev.t||$('harmony').value==='level')&&l===saved.unlocked&&saved.streak>=2&&l<10&&last){let completed=results.filter(x=>x.hit).length+(last.finalized?0:Number(last.hit)),n=results.length+(last.finalized?0:1);if(n&&completed/n>=.90)l++;}if(guided&&$('mode').value==='time'){let step=(prev.guideStep??guideStep)+1;let pool=tempoPool(preferredTempo,l),next=repeat==='loop'?prev.t:nextTrioTune(pool,prev.t?.id,Math.random,preferredTempo);trioPinnedId=null;const c=guidedChart(l,step,next?.id);return repeat==='loop'&&prev.voiceOff58?{...c,bpm:prev.bpm,voiceOff58:true}:c;}if(repeat==='playlist'&&prev.t&&prev.t!==customTune){let pool=tempoPool(preferredTempo,l),t=nextTrioTune(pool,prev.t.id)||prev.t;let bpm=$('playlistTempo').value==='fixed'?prev.bpm:t.bpm,step=(prev.keyStep144??gridVariant)+1,k=selectedKey144(t,step,bpm);return {...makeChart(t,k,l),style:t.style,bpm,keyStep144:step};}return {...makeChart(prev.t,prev.k,l),style:prev.style,bpm:prev.bpm,voice:prev.voice};}
 function rehearsalRange63(chart){
  const box=$('rehearsal63');
  if(!box?.checked||box.dataset.tune!==chart.t?.id||$('mode').value==='silent')return null;
@@ -2134,7 +2149,7 @@ function loop(){raf=0;if(running&&(paused70||pauseTask70)){raf=requestAnimationF
   }
   raf=requestAnimationFrame(loop);return;
  }
- if(bar&&bar!==activeBar){finalizeBar(activeBar);if(bar.finished){stop(true);return;}activeBar=bar;if(bar.round===1&&!bar.count)mark56(bar.chart);if(bar.newChorus&&bar.round===1){publishRhythm71();resetCoach(true);}if(bar.newChorus&&(bar.round===1||phaseKind(bar.round,bar.chart)==='you'))resetSoloCoach();if(bar.newChorus){let n=results.length,h=results.filter(x=>x.hit).length;if(n){let score=Math.round(h/n*100);guideLastScore=score;saved.total++;saved.best=Math.max(saved.best,score);if($('adaptive').checked&&(!activeTune||$('harmony').value==='level')&&level===saved.unlocked){saved.streak=score>=90?saved.streak+1:0;if(saved.streak>=3&&saved.unlocked<10){saved.unlocked++;saved.streak=0;}}store();progress();}results=[];chorus++;if(bar.chart.t)$('song').value=bar.chart.t.id;$('level').value=bar.chart.l;$('style').value=bar.chart.style;if(bar.chart.bpm){$('bpm').value=bar.chart.bpm;refreshSliders();}applyChart(bar.chart,false);$('result').textContent=phaseKind(bar.round,bar.chart)==='you'?'À toi ! Improvise, sans devoir valider les accords.':('Chorus '+(chorus-1)+' terminé'+(n?' · '+h+'/'+n+' accords':'')+' · on continue !');$('result').classList.add('show');bars=bars.filter(x=>x.start>=bar.start);}if(bar.finished){stop(true);return}phaseDisplay(bar);livePianoCue61(bar);bar.carrySignature=[...new Set(lastInput.map(pc))].sort((a,b)=>a-b).join(',');bar.changedSinceStart=false;stableSignature='';stableSince=now;micValidSince=null;if(bar.count)showMode66();if(bar.intro60){$('barLabel').textContent='Introduction · '+(bar.intro60.i+1)+' / '+bar.intro60.total;feedback('Écoute le groupe : le thème arrive.')}else if(bar.count){$('barLabel').textContent='Décompte';feedback('Prépare-toi : 4 temps de départ.')}else{activeIndex=bar.idx;$('barLabel').textContent=`${phaseName(activeBar.round,activeBar.chart)} · Mesure ${grid[activeIndex].measure} / ${grid.at(-1).measure}${grid[activeIndex].beats===2?' · accord '+(grid[activeIndex].part+1):''}`;renderGrid();showChord();feedback(phaseKind(bar.round,bar.chart)==='you'?'À toi d’improviser !':$('mode').value==='free'?'Accompagne librement le trio.':'À toi de jouer.')}}if(activeBar&&!activeBar.finished)setBeat(clamp(Math.floor((now-activeBar.start)/activeBar.d)+(activeBar.count?0:grid[activeIndex].part*2),0,3));showNext63();updateSoloCue(activeBar,now);}
+ if(bar&&bar!==activeBar){finalizeBar(activeBar);if(bar.finished){stop(true);return;}activeBar=bar;if(bar.round===1&&!bar.count)mark56(bar.chart);if(bar.newChorus&&bar.round===1){publishRhythm71();resetCoach(true);}if(bar.newChorus&&(bar.round===1||phaseKind(bar.round,bar.chart)==='you'))resetSoloCoach();if(bar.newChorus){let n=results.length,h=results.filter(x=>x.hit).length;if(n){let score=Math.round(h/n*100);guideLastScore=score;saved.total++;saved.best=Math.max(saved.best,score);if($('adaptive').checked&&(!activeTune||$('harmony').value==='level')&&level===saved.unlocked){saved.streak=score>=90?saved.streak+1:0;if(saved.streak>=3&&saved.unlocked<10){saved.unlocked++;saved.streak=0;}}store();progress();}results=[];chorus++;if(bar.chart.t)$('song').value=bar.chart.t.id;$('level').value=bar.chart.l;$('style').value=bar.chart.style;if(bar.chart.bpm){$('bpm').value=bar.chart.bpm;refreshSliders();}applyChart(bar.chart,false);$('result').textContent=phaseKind(bar.round,bar.chart)==='you'?'À toi ! Improvise, sans devoir valider les accords.':('Chorus '+(chorus-1)+' terminé'+(n?' · '+h+'/'+n+' accords':'')+' · on continue !');$('result').classList.add('show');bars=bars.filter(x=>x.start>=bar.start);}if(bar.finished){stop(true);return}phaseDisplay(bar);livePianoCue61(bar);bar.carrySignature=[...new Set(lastInput.map(pc))].sort((a,b)=>a-b).join(',');bar.changedSinceStart=false;stableSignature='';stableSince=now;micValidSince=null;if(bar.count)showMode66();if(bar.intro60){if(bar.intro60.i===0){applyChart(bar.chart,false);$('barLabel').textContent='Introduction';} $('barLabel').textContent='Introduction · '+(bar.intro60.i+1)+' / '+bar.intro60.total;feedback('Prépare le premier accord : '+grid[0].name+' · le thème arrive.');}else if(bar.count){$('barLabel').textContent='Décompte';feedback('Prépare-toi : 4 temps de départ.')}else{activeIndex=bar.idx;$('barLabel').textContent=`${phaseName(activeBar.round,activeBar.chart)} · Mesure ${grid[activeIndex].measure} / ${grid.at(-1).measure}${grid[activeIndex].beats===2?' · accord '+(grid[activeIndex].part+1):''}`;renderGrid();showChord();feedback(phaseKind(bar.round,bar.chart)==='you'?'À toi d’improviser !':$('mode').value==='free'?'Accompagne librement le trio.':'À toi de jouer.')}}if(activeBar&&!activeBar.finished)setBeat(clamp(Math.floor((now-activeBar.start)/activeBar.d)+(activeBar.count?0:grid[activeIndex].part*2),0,3));showNext63();updateSoloCue(activeBar,now);}
 if(!calibrating&&now-lastAnalysis>.065){lastAnalysis=now;let notes=analyseInput(now);lastInput=notes;const ch=grid[activeIndex];showDetected(notes,ch);paintKeys();if(running&&$('mode').value!=='free'&&activeBar&&!activeBar.count&&!activeBar.finished&&phaseKind(activeBar.round,activeBar.chart)!=='you'){let sig=[...new Set(notes.map(pc))].sort((a,b)=>a-b).join(',');if(sig!==activeBar.carrySignature)activeBar.changedSinceStart=true;if(sig!==stableSignature){stableSignature=sig;stableSince=now}let isMic=$('input').value==='mic',ev=isMic?evaluateMic(notes,ch,micPeaks):evaluate(notes,ch);if(isMic){if(ev.ok){if(micValidSince===null)micValidSince=now}else micValidSince=null}let minStable=isMic?.08:.06,validSince=isMic?micValidSince:stableSince;if(!activeBar.hit&&ev.ok&&validSince!==null&&now-validSince>=minStable){activeBar.hit=true;let elapsed=Math.max(0,validSince-activeBar.start-($('input').value==='mic'?.12:0)),b=elapsed/activeBar.d;let targets=rhythmTargets61(activeBar,false);activeBar.timing=activeBar.changedSinceStart?targets.some(t=>Math.abs(t-b)<=.23):null;marks[activeBar.idx]=true;renderGrid();feedback('✓ Accord validé','good');}else if(!activeBar.hit){if(!notes.length)feedback('À toi de jouer.');else if(ev.ok)feedback('Accord détecté…');else if(ev.extra.length)feedback(`Note hors accord : ${ev.extra.map(n=>fr[n]).join(', ')}`,'bad');else if(ev.missing.length)feedback(`Manque : ${ev.missing.map(n=>fr[n]).join(', ')}`);else feedback('Ajoute une note de l’accord.')}}}
 raf=requestAnimationFrame(loop)}
 function setMicStatus(t,on=false){const lib=$('libraryMidiStatus');if(lib){lib.textContent=t;lib.style.color=on?'var(--green)':'var(--muted)';} $('quickStatus').textContent=t;$('quickConnect').textContent=$('input').value==='mic'?(on?'Couper le micro':'Activer le micro'):$('input').value==='midi'?'Connecter MIDI':'Clavier de test';$('micStatus').textContent=t;$('micDot').classList.toggle('on',on)}function notice(t,err=false){if(err&&$('libraryMidiStatus')){$('libraryMidiStatus').textContent=t;$('libraryMidiStatus').style.color='var(--red)';} $('micNotice').textContent=t;$('micNotice').classList.toggle('error',err)}
@@ -2842,11 +2857,11 @@ function tempoPool(bpm,l){
  const best=all.reduce((n,t)=>Math.min(n,Math.abs(t.bpm-bpm)),Infinity);
  return all.filter(t=>Math.abs(t.bpm-bpm)<=best+5);
 }
-function guidedChart(l,step,requestedId=null){let pool=tempoPool(preferredTempo,l),t=selectable112().find(x=>x.id===(requestedId||trioPinnedId))||nextTrioTune(pool,activeTune?.id,Math.random,preferredTempo,preferredTempo!==null||!!activeTune),k=t.key,style=t.style,bpm=t.bpm;let raw=chartGrid(t,k,l);if(l>=10&&!hasAuthenticTheme(t)&&!solosOnly112(t))raw=raw.map((c,i)=>{let nx=raw[(i+1)%raw.length];if((c.q==='13'||c.q==='7')&&pc(nx.root-c.root)===5&&i%3===step%3){let q=['7b9','7#5','7#9'][(i+step)%3];return {...c,...chordFor(c.root,q,l)};}return c;});let g=raw;return {t,k,l,g,style,bpm,guideStep:step,voice:guideVoice(style,step)};}
+function guidedChart(l,step,requestedId=null){let pool=tempoPool(preferredTempo,l),t=selectable112().find(x=>x.id===(requestedId||trioPinnedId))||nextTrioTune(pool,activeTune?.id,Math.random,preferredTempo,preferredTempo!==null||!!activeTune),style=t.style,bpm=t.bpm,k=selectedKey144(t,step,bpm);let raw=chartGrid(t,k,l);if(l>=10&&!hasAuthenticTheme(t)&&!solosOnly112(t))raw=raw.map((c,i)=>{let nx=raw[(i+1)%raw.length];if((c.q==='13'||c.q==='7')&&pc(nx.root-c.root)===5&&i%3===step%3){let q=['7b9','7#5','7#9'][(i+step)%3];return {...c,...chordFor(c.root,q,l)};}return c;});let g=raw;return {t,k,l,g,style,bpm,guideStep:step,voice:guideVoice(style,step)};}
 
 function syncGuideChart(c){$('song').value=c.t?.id||'practice';$('style').value=c.style;$('bpm').value=c.bpm;$('level').value=c.l;$('soloFeel').value=c.style==='ballad'?'lyric':c.l>=9&&c.style==='swing'?'bop':'melodic';$('harmony').value='level';refreshSliders();}
 let sampleStatus='Sons · chargement au démarrage';
-function refreshGuide(status){if(status)sampleStatus=status;if(!$('guideStyle'))return;let silent=$('mode').value==='silent',sty=$('style').value,l=+$('level').value||1;$('guideStyle').textContent=silent?'Accords seuls':styleLabels[sty];$('guideTempo').textContent=silent?'Sans tempo':$('bpm').value+' BPM · morceau';$('guidePiece').textContent=silent?'Série de 8 accords':(activeTune?activeTune.title+(l<=7?' · sans extensions':''):'Grille originale · '+fr[tonic]);if($('tempoChoice')){{const shown=running?(pendingTempo58?.bpm||+$('bpm').value):preferredTempo;
+function refreshGuide(status){if(status)sampleStatus=status;if(!$('guideStyle'))return;let silent=$('mode').value==='silent',sty=$('style').value,l=+$('level').value||1;$('guideStyle').textContent=silent?'Accords seuls':styleLabels[sty];$('guideTempo').textContent=silent?'Sans tempo':$('bpm').value+' BPM · morceau';$('guidePiece').textContent=silent?'Série de 8 accords':(activeTune?activeTune.title+' · '+displayTonic(activeTune,tonic)+(l<=7?' · sans extensions':''):'Grille originale · '+fr[tonic]);if($('tempoChoice')){{const shown=running?(pendingTempo58?.bpm||+$('bpm').value):preferredTempo;
  const slider=$('tempoChoice'), label=shown===null?'Tous les tempos':shown+' BPM';
  slider.min=running?40:39;slider.value=shown??39;
  $('tempoChoiceLabel').textContent=label;$('tempoPurpose70').textContent=running?'Tempo du morceau':'Choix des morceaux';
@@ -3444,7 +3459,7 @@ function initThemeImport(){let card=document.querySelector('.training-panel deta
 
 try{guideStep=Math.max(0,Math.floor(Number(localStorage.getItem('jazzcompanion-guide-step'))||0))}catch{}setupWorkspace();setupGuided();initThemeImport();initPersonalLibrary();refreshTrioSongOptions();buildPiano();$('mode').value='time';$('harmony').value='level';$('repeat').value='playlist';$('style').value='swing';chooseGrid();refreshSliders();changeInput();refreshGuide();personalReady=loadPersonalDB();
 // Pure helpers are exposed for local automated tests, not for network communication.
-window.JazzCompanionTest={bankNames:()=>Object.keys(sampleBanks),parseLeadSheetXML,validatePersonalScore,importScorePack,savePersonalScores,themeEvents,phaseName,phaseKind,scaleInfo,updateSoloCue,soloAdvice,hasAuthenticTheme,rhythmObservation,rhythmAdvice,parseMelodyMidi,romanDegree,tempoPool,guidedChart,guideTip,drumBeat72,playSample,loadSamples,soloBar,scheduleBar,coach16Local,coachGroups,pianoVoicing,pianoCompBar,clubArrangement,phraseComp62,upbeat61,soloMap63,modeLine63,guessNext63,coachingCopy61,livePianoCue61,chordFor,evaluate,evaluateMic,detectSpectrum,bassMidi,levels,patterns,library,parseChart,chartGrid,chordScale,nextChart};
+window.JazzCompanionTest={rotationKey144,selectedKey144,vocalMode144,planVoice81,pick56,bankNames:()=>Object.keys(sampleBanks),parseLeadSheetXML,validatePersonalScore,importScorePack,savePersonalScores,themeEvents,phaseName,phaseKind,scaleInfo,updateSoloCue,soloAdvice,hasAuthenticTheme,rhythmObservation,rhythmAdvice,parseMelodyMidi,romanDegree,tempoPool,guidedChart,guideTip,drumBeat72,playSample,loadSamples,soloBar,scheduleBar,coach16Local,coachGroups,pianoVoicing,pianoCompBar,clubArrangement,phraseComp62,upbeat61,soloMap63,modeLine63,guessNext63,coachingCopy61,livePianoCue61,chordFor,evaluate,evaluateMic,detectSpectrum,bassMidi,levels,patterns,library,parseChart,chartGrid,chordScale,nextChart};
 
 /* MP3 practice: no audio transfer. Clock is the actual media element. */
 function recordingCoachAdvice(events,role,root,windowSeconds){
@@ -4441,10 +4456,11 @@ void audio(true).then(warmElectric60).catch(()=>{});
    studioStop();
    const midiOk=$('mode').value==='free'||$('input').value!=='midi'||(midiAccess&&midiAccess.inputs.size);
    const micOk=$('mode').value==='free'||$('input').value!=='mic'||micEnabled;
-   const tune=activeTune, choice=(options.interactive84&&ytBridgeUrl84()&&midiOk&&micOk&&$('clubIntro60')?.checked&&['time','free'].includes($('mode').value)&&!rehearsalRange63({t:tune,g:grid}))?cueSet84(tune):[];
+   const tune=activeTune, choice=(tonic===tune?.key&&options.interactive84&&ytBridgeUrl84()&&midiOk&&micOk&&$('clubIntro60')?.checked&&['time','free'].includes($('mode').value)&&!rehearsalRange63({t:tune,g:grid}))?cueSet84(tune):[];
    if(!choice.length)return base.start(options);
+   activeIndex=0;renderGrid();showChord();$('barLabel').textContent='Introduction vidéo · prépare le premier accord';
    const status=await offerIntro84(choice);
-   if(status==='cancel'||activeTune?.id!==tune?.id)return;
+   if(status==='cancel'||activeTune?.id!==tune?.id){$('barLabel').textContent='Prêt';return;}
    return base.start({...options,ytIntroPlayed84:status==='complete'});
  };
  // Keep MIDI and grading independent.

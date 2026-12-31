@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V149 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V150 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -1787,7 +1787,15 @@ function sectionPulse65(bar,arr){
   return true;
  }
  function drumTake83(play,k,t,v,gate){
-  if(drumNotes85[k])return extraHit85(k,t,v,gate);
+  if(drumNotes85[k]){
+    if(extraHit85(k,t,v,gate))return true;
+    const n=drumNotes85[k];
+    if(sampleBanks.drums?.[n]&&playSample('drums',n,t,k==='crash'?.7:.3,v*.72,gate,'drum')){
+     if(gate===sessionGain)window.JCDrumGesture59?.(n,t,v,k);
+     return true;
+    }
+    return play(k==='crash'?'ride':'ghost',t,v*.85,gate);
+  }
   if(k!=='hatOpen')return play(k,t,v,gate);
   if(sampleBanks.drums?.[46]&&playSample('drums',46,t,.16,v*.68,gate,'drum')){
     if(gate===sessionGain)window.JCDrumGesture59?.(46,t,v,k);
@@ -1796,6 +1804,21 @@ function sectionPulse65(bar,arr){
   return play('hat',t,v,gate);
  }
 
+// Keep bass-drum and pedal locked; use a different touch for each acoustic strike.
+function drumFeel150(bar,beat,name,b,v,index,d,enabled){
+ const offset=b<=.035?0:b,base=offset*d;
+ if(!enabled)return {time:base,velocity:v};
+ const m=bar.chart.g[bar.idx].measure,r=bar.round||1,style=bar.chart.style;
+ const seed=(m*31+r*19+beat*11+index*7+sessionId*13)%17;
+ const unit=(seed/16-.5)*2,anchor=name==='kick'||name==='foot';
+ const cym=['ride','flat','hat','hatOpen','crash'].includes(name);
+ const drift=anchor?0:cym?.005+unit*.0045:.012+unit*.007;
+ const max=Math.min(.019,d*.055);
+ const time=Math.max(0,Math.min(d-.006,base+Math.min(max,Math.max(0,drift))));
+ const phrase=beat===1||beat===3?1.035:.97;
+ const dynamic=anchor?1+unit*.035:cym?phrase*(1+unit*.085):1+unit*.13;
+ return {time,velocity:Math.max(.015,Math.min(.7,v*dynamic))};
+}
 function kit60(bar,t,beat,d,gate){
  const c=bar.chart,flavor=profile60(c),ch=c.g[bar.idx],m=ch.measure-1,ph=phaseKind(bar.round,c);
  const light=ph==='theme'&&bar.round===1, out=ph==='return', turn=m%4===3, back=beat===1||beat===3;
@@ -1845,9 +1868,14 @@ function kit60(bar,t,beat,d,gate){
  if(bar.end127)taps=beat?[]:[['flat',0,.32],['kick',0,.27]];
  if(!taps.length)return;
  if(!play){drum(t,beat,c.style,d,gate);return;}
- let core=false;for(const [name,b,v] of taps){const offset=b<=.035?0:b;
-  const hit=drumTake83(play,name,t+offset*d,v*(bar.dynamic93??1),gate);if(hit&&!drumNotes85[name])core=true;}
- if(!core)drum(t,beat,c.style,d,gate);
+ let played=false;
+ const natural=liveFeel62()&&!c.sung56&&!bar.end127&&$('input').value!=='mic';
+ for(const [index,[name,b,v]] of taps.entries()){
+  const x=drumFeel150(bar,beat,name,b,v,index,d,natural);
+  const hit=drumTake83(play,name,t+x.time,x.velocity*(bar.dynamic93??1),gate);
+  if(hit)played=true;
+ }
+ if(!played)drum(t,beat,c.style,d,gate);
 }
 let electricBass60=null,electricLoading60=null;
 function warmElectric60(){

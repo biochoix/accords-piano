@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V152 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V153 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -2128,6 +2128,50 @@ function bassFeel152(bar,line,i,base,trim,enabled){
     i===0?1.03:later?(phrase===2?.86:.94):.98;
  return {beats:Math.min(gap-.045,Math.max(.15,nominal),base===.51?.51:Infinity),trim:trim*weight};
 }
+// Trade fours on the band chorus, using the sounding harmony.
+function trade153(bar,ch,next,gate){
+ const c=bar.chart;
+ if(phaseKind(bar.round,c)!=='band'||phaseVoice(bar)==='electricBass'||bar.omit134||bar.back134||!$('solo').checked||
+    +$('soloVol').value<=0||+$('pianoVol').value<=0||$('input').value==='mic'||
+    !(window.JazzMixer44?.canTrade153?.()??$('pianoComp').checked))return false;
+ const span=phaseSpan(c,bar.round),m=c.g[bar.idx].measure,first=c.g[span.start].measure;
+ const offset=m-first,step=offset%8;
+ if(offset<0||step>=4||c.g[span.end-1].measure-m+step<5)return false;
+ const {d,beats}=bar,part=(c.g[bar.idx].part||0)*2,slow=c.bpm<80;
+ const u=c.style==='swing'?upbeat61(c.style,c.bpm):.5;
+ const turn=(Math.floor(offset/8)+bar.round)%2;
+ const tones=qualities[ch.q].n,third=pc(ch.root+tones[1]);
+ const scale=soloMap63(c,bar.idx).recommended.pcs;
+ const pool=[];
+ for(let n=55;n<=88;n++)if(scale.includes(pc(n))||tones.some(x=>pc(x+ch.root)===pc(n)))pool.push(n);
+ const anchor=nearestPitch(third,turn?71:67,63,76);
+ const goal=nearestPitch(next.root+qualities[next.q].n[1],anchor,61,79);
+ const degree=i=>pool[Math.max(0,Math.min(pool.length-1,pool.indexOf(anchor)+i))];
+ // Displace the call, expand it in thirds, then resolve and breathe.
+ const call=turn?[0,2,1,-1]:[0,-1,1,3];
+ const rows=[
+ [[u,call[0],.25],[1,call[1],.17],[1+u,call[2],.19],[2,call[3],.24],[3+u,2,.15]],
+ [[0,call[0],.22],[u,call[1],.16],[1,call[2],.20],[1+u,call[3],.24],[2+u,1,.17],[3,0,.2]],
+ [[0,-2,.19],[u,0,.17],[1,2,.23],[1+u,1,.18],[2,3,.24],[2+u,5,.21],[3,4,.26],[3+u,2,.17]],
+ [[0,1,.22],[u,-1,.16],[1,0,.21],[2,0,.15]]
+ ];
+ const line=rows[step];
+ if(slow&&step===2)line.splice(4,2,[2,2,.19],[2.25,3,.20],[2.5,5,.23],[2.75,6,.26]);
+ if(step===3&&beats===4)line.pop();
+ const end=part+beats;
+ for(let j=0;j<line.length;j++){
+  const [a,k,v]=line[j];if(a<part||a>=end)continue;
+  const gap=Math.min(end-a,(line[j+1]?.[0]??4)-a);
+  const dur=Math.min(gap*.91,step===3?1.52:step===0?.81:.66);
+  const n=step===2&&a===3+u?goal+(goal>degree(4)?-1:1):degree(k);
+  const at=bar.start+(a-part)*d+(v<.2?.009:.002);
+  pianoTone(n,at,dur*d,v*(c.style==='ballad'?.88:1),gate,v>=.24?'accent':v<.18?'gentle':undefined,true);
+ }
+ if(!part&&(step===0||step===3)){
+  for(const x of [tones[1],tones.at(-1)])pianoTone(nearestPitch(ch.root+x,52,45,58),bar.start+.006,.63*d,.106,gate,'gentle',true);
+ }
+ bar.trade153=true;return true;
+}
 function scheduleBar(bar){if(bar.count||bar.idx===0)prepareStudioArrangement(bar.chart);let d=60/(bar.chart.bpm||+$('bpm').value),style=bar.chart.style,gate=sessionGain,ch=bar.chart.g[bar.idx];bar.dynamic93=response93(bar);bar.d=d;bar.beats=bar.count?4:ch.beats;bar.end=bar.start+bar.beats*d;if(bar.intro60){intro60(bar,gate);return}if(bar.count){for(let i=0;i<4;i++)drum(bar.start+i*d,i,style,d,gate,true);return}let span=phaseSpan(bar.chart,bar.round),nextIndex=bar.idx+1<span.end?bar.idx+1:bar.round<phaseTotal(bar.chart)?phaseSpan(bar.chart,bar.round+1).start:0;let next=bar.chart.g[nextIndex];let full=bar.chart.t&&(hasAuthenticTheme(bar.chart.t)||solosOnly112(bar.chart.t)||bar.chart.l>7||bar.chart.adapted===false)?(bar.chart.realHarmony??=parseChart(bar.chart.t.chart)):null;let harm=full?.[bar.idx],harmNext=full?.[nextIndex];let bandChord=harm?{...ch,root:pc(harm.r+bar.chart.k-bar.chart.t.key),q:harm.q}:ch;let bandNext=harmNext?{...next,root:pc(harmNext.r+bar.chart.k-bar.chart.t.key),q:harmNext.q}:next;const rehearsal=rehearsalRange63(bar.chart);if(rehearsal&&bar.idx+1===rehearsal.end)bandNext=actualChord(bar.chart,rehearsal.start);if(minor99(bar)){habanera99(bandChord,bar,gate);return}
  if(bar.chart.t?.id==='leaves'&&bar.idx===bar.chart.g.length-1&&phaseKind(bar.round,bar.chart)==='band'&&
     trioPlan(bar.chart)[bar.round]?.kind==='return'&&phaseSpan(bar.chart,bar.round+1).start===0){
@@ -2159,7 +2203,7 @@ function scheduleBar(bar){if(bar.count||bar.idx===0)prepareStudioArrangement(bar
  bassNote(line[i],t,d*feel.beats,gate,feel.trim);
  }if(!electric&&style==='bossa'&&i===1&&bar.beats===4&&(written103?ch.measure%4!==0:Math.random()<.75))bassNote(nearestPitch(ch.root,bassLast,28,47),t+d*.5,d*.38,gate)}
  if(approach&&!sparse&&!bar.end127){const to=pc(bandNext.root+(shape.arc===0?-1:1)),pitch=nearestPitch(to,line[3]??bassLast,30,51);bassNote(pitch,bar.start+(3+upbeat61(style,bar.chart.bpm))*d,.24*d,gate);}
- if(phaseKind(bar.round,bar.chart)==='you')soloComp(bandChord,bar,gate);else{pianoCompBar(bandChord,bar,gate);studioLeadBar(bar,gate);}}
+ if(phaseKind(bar.round,bar.chart)==='you')soloComp(bandChord,bar,gate);else if(!trade153(bar,bandChord,bandNext,gate)){pianoCompBar(bandChord,bar,gate);studioLeadBar(bar,gate);}}
 function nextChart(prev,last){if((last?.round||1)<phaseTotal(prev))return prev;let repeat=$('repeat').value;if(repeat==='once')return null;let l=$('adaptive').checked?Math.max(prev.l,saved.unlocked):prev.l;if($('mode').value!=='free'&&$('adaptive').checked&&(!prev.t||$('harmony').value==='level')&&l===saved.unlocked&&saved.streak>=2&&l<10&&last){let completed=results.filter(x=>x.hit).length+(last.finalized?0:Number(last.hit)),n=results.length+(last.finalized?0:1);if(n&&completed/n>=.90)l++;}if(guided&&$('mode').value==='time'){let step=(prev.guideStep??guideStep)+1;let pool=tempoPool(preferredTempo,l),next=repeat==='loop'?prev.t:nextTrioTune(pool,prev.t?.id,Math.random,preferredTempo);trioPinnedId=null;const c=guidedChart(l,step,next?.id);return repeat==='loop'&&prev.voiceOff58?{...c,bpm:prev.bpm,voiceOff58:true}:c;}if(repeat==='playlist'&&prev.t&&prev.t!==customTune){let pool=tempoPool(preferredTempo,l),t=nextTrioTune(pool,prev.t.id)||prev.t;let bpm=$('playlistTempo').value==='fixed'?prev.bpm:t.bpm,step=(prev.keyStep144??gridVariant)+1,k=selectedKey144(t,step,bpm);return {...makeChart(t,k,l),style:t.style,bpm,keyStep144:step};}return {...makeChart(prev.t,prev.k,l),style:prev.style,bpm:prev.bpm,voice:prev.voice};}
 function rehearsalRange63(chart){
  const box=$('rehearsal63');
@@ -3240,7 +3284,8 @@ function phaseDisplay(bar){clubPaint(bar&&(!bar.count||bar.intro60)?phaseVoice(b
  const m=bar.chart.g[bar.idx].measure;
  e.textContent=(kind==='return'?'REPRISE · ':'')+(m<=12?'BLUES':m<=28?'HABANERA':'REFRAIN');
  }
- e.dataset.phase=kind==='you'?'you':kind==='band'?'solo':'theme';refreshTrackDuration(bar);$('themeSource').textContent=silent?'Sans musique':themeLabel(bar?.chart?.t||activeTune);if(bar&&!bar.count&&bar.chart&&$('guideInstrument'))$('guideInstrument').textContent=kind==='you'?'Ton piano · contrebasse, batterie et guitare':(voiceLabels[phaseVoice(bar)]||phaseVoice(bar))+(phaseVoice(bar)==='electricBass'?' · batterie · chorus ':' · contrebasse · batterie · chorus ')+bar.round+'/'+phaseTotal(bar.chart);}
+ if(bar?.trade153)e.textContent='SOLO · PIANO DU TRIO';
+ e.dataset.phase=kind==='you'?'you':kind==='band'?'solo':'theme';refreshTrackDuration(bar);$('themeSource').textContent=silent?'Sans musique':themeLabel(bar?.chart?.t||activeTune);if(bar&&!bar.count&&bar.chart&&$('guideInstrument'))$('guideInstrument').textContent=bar.trade153?'Piano du trio · contrebasse · batterie':kind==='you'?'Ton piano · contrebasse, batterie et guitare':(voiceLabels[phaseVoice(bar)]||phaseVoice(bar))+(phaseVoice(bar)==='electricBass'?' · batterie · chorus ':' · contrebasse · batterie · chorus ')+bar.round+'/'+phaseTotal(bar.chart);}
 // Scale suggestions use the actual band's harmony rather than the simplified exercise voicing.
 function actualChord(chart,i){let ch=chart.g[i];if(!chart.t||(!hasAuthenticTheme(chart.t)&&!solosOnly112(chart.t)&&chart.l<=7&&chart.adapted!==false))return ch;let h=(chart.realHarmony??=parseChart(chart.t.chart))[i];return h?chordFor(pc(h.r+chart.k-chart.t.key),h.q,Math.max(chart.l,5)):ch;}
 function scaleInfo(chart,i){let ch=actualChord(chart,i),q=ch.q,r=ch.root,l=chart.l,deg=pc(r-chart.k),name,ints;
@@ -4667,7 +4712,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
    return base.start({...options,ytIntroPlayed84:status==='complete'});
  };
  // Keep MIDI and grading independent.
- window.JazzMixer44={vocalBus56:gate=>voiceOutput(gate,"vocal").solo,warm,stopStudio:studioStop,stats:()=>({ready:assets.size,focused,playing:!!activeStudio,loaded:[...assets.keys()],catalog:catalog.size,readyId,preparedSolos:Object.keys(suiteIndex).length,activePhases:activeStudio?.program.map(x=>x.label)||[],soloReady:!!soloAssets,rearranged:!!returnTracks,variationCount:Object.keys(variations49).length,factor:Object.fromEntries(Object.keys(names).map(k=>[k,factor(k)])),virtual:Array.from(voiceSessions.values()).map(m=>Array.from(m.keys())), volumes:activeStudio?Object.fromEntries([...activeStudio.tracks].map(([k,v])=>[k,v.g.gain.value])):null})};
+ window.JazzMixer44={canTrade153:()=>pianoEnabled()&&factor("piano")>0,vocalBus56:gate=>voiceOutput(gate,"vocal").solo,warm,stopStudio:studioStop,stats:()=>({ready:assets.size,focused,playing:!!activeStudio,loaded:[...assets.keys()],catalog:catalog.size,readyId,preparedSolos:Object.keys(suiteIndex).length,activePhases:activeStudio?.program.map(x=>x.label)||[],soloReady:!!soloAssets,rearranged:!!returnTracks,variationCount:Object.keys(variations49).length,factor:Object.fromEntries(Object.keys(names).map(k=>[k,factor(k)])),virtual:Array.from(voiceSessions.values()).map(m=>Array.from(m.keys())), volumes:activeStudio?Object.fromEntries([...activeStudio.tracks].map(([k,v])=>[k,v.g.gain.value])):null})};
  updateMix();void warm();
 })();
 
@@ -5683,6 +5728,10 @@ void audio(true).then(warmElectric60).catch(()=>{});
  function fire(view,k,accent=1,ev){
   if(!enabled())return;
   const card=view.row.querySelector('[data-instrument="'+k+'"]');if(!card||card.classList.contains('jc50-off'))return;
+  if(k==='piano'&&ev?.kit==='trade153'&&view===live&&!paused70){
+   const key=$id('piano')?.querySelector('[data-n="'+ev.note+'"]');
+   key?.animate?.([{boxShadow:'inset 0 -12px #f6aa45'},{boxShadow:'inset 0 -4px transparent'}],{duration:Math.min(650,Math.max(120,ev.len*1050))});
+  }
   gesture59(card,k,ev);
   if(k==='drums'&&view===live&&ev&&!paused70&&liveLevels(liveVoice).drums>.004&&+$id('master').value>0){
    const bar=bars.findLast(b=>b.start<=ev.t+.01)||activeBar,tick=drumBeat72(ev,bar);
@@ -5747,7 +5796,7 @@ void audio(true).then(warmElectric60).catch(()=>{});
   if(b===1||b===3){pulse('drums',t,.6,38);if(s==='swing')pulse('drums',t+d*2/3,.55,51);}
  }return r;};
  bassNote=function(n,t,d,g,trim=1){const r=old.bass(n,t,d,g,trim);pulse('bass',t,.75*trim,n,d);return r;};
- pianoTone=function(n,t,d,a,g,hint){const r=old.piano(n,t,d,a,g,hint);pulse('piano',t,a*4,n,d);return r;};
+ pianoTone=function(n,t,d,a,g,hint,trade){const r=old.piano(n,t,d,a,g,hint);pulse('piano',t,a*4,n,d,trade?'trade153':undefined);return r;};
  leadTone=function(n,t,d,a,g,v,ex){const r=old.lead(n,t,d,a,g,v,ex);pulse(v||$id('soloVoice').value,t,ex?.accent??a*2,n,d);return r;};
  clubStop=function(){old.stop();reset59(live.scene);queue=[];if(ticket)cancelAnimationFrame(ticket);ticket=0;runningView=false;};
  clubPaint(null,false);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V157.1 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V158 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc156-pick{display:block;min-width:0;margin:9px 0 3px;color:var(--ink);font-weight:600;font-size:13px}
@@ -250,7 +250,7 @@ body.recording-mode .play-panel{height:auto!important;overflow:visible!important
 @media(max-width:360px){.settings-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <style>.jc76-song-note a.cover133,#clubNext a.cover133{visibility:hidden;display:inline-block;width:clamp(34px,5vh,46px);aspect-ratio:1;margin:0 9px 2px 0;vertical-align:middle;border-radius:4px;background:#191516;box-shadow:0 0 0 1px #e8ba764d,0 2px 5px #0005}.jc76-song-note a.cover133{float:left}.cover133 img{display:block;width:100%;height:100%;object-fit:contain;border-radius:inherit}.cover133:focus-visible{outline:2px solid #ffc96e;outline-offset:2px}#clubNext a.cover133{width:clamp(32px,5vh,48px)}</style><style>.transport button[hidden]{display:none!important}.play-panel .transport #restart154{flex-basis:112px;padding-inline:3px}@media(max-width:600px){.play-panel .transport #restart154{flex:0 0 44px;font-size:21px}#restart154 span{display:none}}</style></head><body><main>
-<header><div class="brand"><div class="logo" aria-hidden="true">J♫</div><div><h1>Jazz Companion</h1><p>Apprends les accords en jouant avec le groupe.</p></div></div><span class="pill header-tag">JAZZ CLUB · VERSION 157.1</span></header>
+<header><div class="brand"><div class="logo" aria-hidden="true">J♫</div><div><h1>Jazz Companion</h1><p>Apprends les accords en jouant avec le groupe.</p></div></div><span class="pill header-tag">JAZZ CLUB · VERSION 158</span></header>
 <div class="layout"><section class="stack"><div class="panel play-panel"><div class="row"><span id="phaseLabel" class="phase-label" data-phase="theme">THÈME D’ENTRÉE</span><span id="keySignature105" class="jc105-signature" role="group" hidden title="Armure de référence. Les accords peuvent demander des altérations supplémentaires : regarde les notes à viser."><span></span><span><strong></strong><small></small></span></span><span class="pill" id="sessionLabel">Do majeur · Swing</span></div><div class="grid" id="grid" aria-label="Grille d'accords"></div><div id="soloCue" class="solo-cue" hidden aria-live="polite"><strong id="soloCueTitle"></strong><div id="soloCueScale" class="scale-notes"></div><p id="soloCueAdvice"></p></div><div class="hero"><div class="eyebrow" id="barLabel">Prêt à jouer</div><div class="playing-now63"><h3 id="currentChord">C</h3><div id="currentDegree" class="degree-hero">I</div></div><div id="nextChord" class="next63"></div><div id="modeGuide66" hidden><strong id="modeMain66"></strong><p id="modeExplain66"></p></div><div class="hint" id="hint"></div><div class="row" id="voicingControls" hidden style="justify-content:center;gap:6px"><button id="prevVoicing" type="button" style="padding:3px 8px">‹</button><span id="voicingLabel" class="small"></span><button id="nextVoicing" type="button" style="padding:3px 8px">›</button></div><div class="beatline" id="beats" aria-label="Temps de la mesure"><span class="beat"></span><span class="beat"></span><span class="beat"></span><span class="beat"></span></div><div class="feedback" id="feedback" role="status">Connecte ton piano MIDI ou choisis une autre entrée.</div><div class="detected" id="detected" aria-label="Notes reconnues"></div><div class="small" id="rhythmHint">Joue librement pendant la mesure.</div></div><div class="piano-wrap"><div class="row"><span class="small">Clavier Do2–Do7 · notes MIDI en direct</span><label class="check"><input type="checkbox" id="hints" checked> Indices</label><button id="study157" type="button" aria-pressed="false">Préparer mon solo</button><span id="studyNav157" hidden><button type="button" id="studyBack157" aria-label="Accord précédent du solo">←</button><button type="button" id="studyNext157" aria-label="Accord suivant du solo">→</button></span></div><div class="piano" id="piano" aria-label="Clavier interactif"></div><div class="row" style="margin-top:5px"><button id="midiPanic" type="button" style="padding:4px 8px;font-size:11px">Libérer les touches MIDI</button><span id="midiWatchStatus" class="small" role="status"></span></div><div class="small test-help" style="margin-top:6px">En mode test : touche une note pour l'ajouter ou la retirer. <button id="clearKeys" style="padding:3px 8px;font-size:11px">Effacer</button></div></div><div class="row" style="margin-top:11px"><span class="small" id="quickStatus">Micro éteint</span><button id="quickConnect" style="font-size:12px;padding:6px 10px">Activer le micro</button></div><div class="transport"><button class="primary" id="start">▶ Jouer</button><button id="restart154" class="primary" type="button" hidden title="Recommencer le morceau ou le passage sélectionné" aria-label="Recommencer le morceau">↺ <span>Recommencer</span></button><button id="stop" disabled>■ Arrêter</button><button id="newGrid" title="Passer immédiatement au morceau suivant (Entrée)">Morceau suivant <kbd>↵</kbd></button></div><div class="stats"><div class="stat"><small>Justesse</small><b id="accuracy">—</b></div><div class="stat"><small>Accords réussis</small><b id="hits">0/0</b></div><div class="stat"><small>Rythme</small><b id="rhythm">—</b></div></div><div class="end" id="result" role="status"></div><div class="small play-help">Entrée : accord / grille suivante · * Placement indicatif.</div></div>
 <div class="panel training-panel"><div class="row"><span class="eyebrow">02 / Ton entraînement</span><span class="pill" id="levelName">Triades</span></div><div class="controls" style="margin-top:12px"><label>Difficulté des accords<select id="level"></select></label><label>Mode<select id="mode"><option value="silent">Accords seuls · sans musique</option><option value="wait">Apprentissage (répéter jusqu’à réussite)</option><option value="time" selected>Temps réel (avec correction)</option><option value="free">Jam libre (sans correction)</option></select></label><label>Difficulté des tonalités<select id="key"></select></label><label>Style<select id="style"><option value="swing">Swing</option><option value="bossa">Bossa nova</option><option value="ballad">Ballade</option></select></label><label style="grid-column:1/-1">Répertoire<select id="song"></select></label><label>Enchaînement<select id="repeat"><option value="loop">Même morceau en boucle</option><option value="playlist" selected>Playlist aléatoire</option><option value="once">Ce morceau puis arrêt</option></select></label><label>Durée du morceau<select id="chorusCount"><option value="full">Complet · avec ton solo</option><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><label>Tempo en playlist<select id="playlistTempo"><option value="song">Tempo de chaque morceau</option><option value="fixed">Garder le tempo de lecture</option></select></label><label>Harmonie<select id="harmony"><option value="chart">Accords de la grille</option><option value="rich">Accords enrichis</option><option value="level" selected>Adaptée au niveau</option></select></label></div><div class="notice" id="songInfo"></div><details><summary>Importer ta propre grille (accords)</summary><p>Une mesure par | ; deux accords dans une mesure = deux temps chacun. Ex. Cmaj7 | Am7 D7 | Dm7 G7 | Cmaj7</p><textarea id="customChart" rows="3" style="width:100%;background:#13231f;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px" placeholder="Dm7 | G7 | Cmaj7 | Cmaj7"></textarea><button id="importChart">Charger la grille</button><span class="small" id="importStatus"></span></details><div class="range-row" style="margin-top:13px"><span>Tempo</span><b id="bpmLabel">80 BPM</b></div><input id="bpm" type="range" min="40" max="200" value="108" step="1" aria-label="Tempo" aria-describedby="tempoNotice58"><span class="small" id="tempoNotice58">Changer le tempo coupe le chant. Le trio continue en instrumental.</span><label class="check"><input type="checkbox" id="adaptive" checked> Augmenter le niveau après 3 grilles à 90 %</label><p class="small" id="levelDesc" style="margin-bottom:0"></p></div></section>
 <aside class="side"><div class="panel input-panel"><span class="eyebrow">03 / Écoute</span><h2 style="margin-top:8px">Ton piano</h2><label class="field">Entrée<select id="input"><option value="midi" selected>Clavier MIDI</option><option value="mic">Microphone acoustique</option><option value="virtual">Clavier de test</option></select></label><div class="row" style="margin-top:10px"><div class="inputstatus"><span class="dot" id="micDot"></span><span id="micStatus">Micro éteint</span></div><button id="connect" style="font-size:12px">Activer</button></div><label class="field">Sécurité notes MIDI bloquées<select id="midiTimeout"><option value="5">5 secondes</option><option value="8" selected>8 secondes</option><option value="15">15 secondes</option><option value="0">Désactivée</option></select></label><p class="small">Une note sans message de relâchement est oubliée au bout de ce délai. Augmente-le si tu tiens des notes longues.</p><div class="meter"><div id="meter"></div></div><div class="small" id="micLevel">Niveau micro : —</div><div class="small" id="micDevice">Micro : automatique</div><label class="check"><input type="checkbox" id="echo"> Réduction de l'écho du navigateur</label><button id="calibrate" style="width:100%;margin-top:11px" disabled>Calibrer sans casque</button><div class="notice" id="micNotice">Le micro est analysé sur ton appareil. Aucun enregistrement ni envoi de son. Pour calibrer, laisse jouer le trio sans toucher au piano.</div><div class="range-row" style="margin-top:12px"><span>Sensibilité micro</span><b id="sensitivityLabel">Forte</b></div><input id="sensitivity" type="range" min="0" max="2" value="2" step="1" aria-label="Sensibilité micro"><details><summary>Conseils de reconnaissance</summary><p>Teste d’abord une note à la fois, sans lancer le trio. Privilégie Do3–Si5, sans pédale. Rapproche le Mac du piano, baisse la basse et le soliste. Le micro utilise par défaut le signal sans traitement vocal. Essaie la réduction d’écho seulement si le trio perturbe les notes. Recalibre après chaque modification du volume ou de l’écho.</p><p>La détection polyphonique est expérimentale. Le clavier MIDI est plus fiable, si disponible. Le clavier virtuel permet de vérifier les exercices sans microphone.</p></details></div>
@@ -1135,7 +1135,7 @@ function showNext63(){
  const label=$('mode').value==='silent'?'Accord '+(activeIndex+1)+' / '+grid.length:x?.label||($('repeat').value==='once'?'Dernier accord':'Fin de la grille');
  const chord=$('mode').value==='silent'||!x?'':x.ch.name+' · '+romanDegree(x.ch,x.k);
  const path=study157?.chart||(isMySolo()?activeBar.chart:null);
- const future=path&&x&&x.idx!=null?soloMap63(path,x.idx):null;
+ const future=study157&&x&&x.idx!=null?soloMap63(path,x.idx):null;
  const common=chord&&$('hints').checked&&!path&&grid[activeIndex]?grid[activeIndex].req.filter(n=>x.ch.req.includes(n)).map(n=>fr[n]):[];
  const target=future?' · vise '+future.label(future.aim):'';
  const cache=label+'|'+chord+'|'+common+target;if(e.dataset.contents63===cache)return;e.dataset.contents63=cache;
@@ -1219,11 +1219,20 @@ function showSignature105(){
  el.setAttribute('aria-label',(fifths===null?'':'Clé de sol. ')+name+'. '+text+(altered.length?' : '+altered.join(', '):'')+(section?'. '+section:''));
  el.title=(altered.length?'Notes à l’armure : '+altered.join(', ')+'. ':'')+'Armure de référence. Les notes à viser peuvent changer selon l’accord.';
 }
-function showChord(){showSignature105();let ch=grid[activeIndex];if(!ch)return;const guide=guideNow157();if(guide)ch=guide.ch;$('currentChord').textContent=ch.name;$('currentDegree').textContent=romanDegree(ch,tonic);$('currentDegree').setAttribute('aria-label','Degré '+romanDegree(ch,tonic));showNext63();showMode66();$('hint').textContent=$('hints').checked?`Notes clés : ${ch.req.map(n=>fr[n]).join(' · ')}${ch.min>ch.req.length?' + une note de l’accord':''}`:'Indices masqués';$('rhythmHint').textContent=$('mode').value==='silent'?'Prends le temps de placer tes doigts.':guidePulse61(activeBar?.chart||{t:activeTune,style:$('style').value,bpm:+$('bpm').value}).title;if(guide){
- $('hint').textContent='Notes de '+guide.ch.name+' · '+guide.tones.map(guide.label).join(' · ');
- if(study157)drawGuide157(study157.chart,activeIndex,0,true);
- else { const i=activeBar.idx; $('rhythmHint').textContent=movingTip157(guide,i>phaseSpan(activeBar.chart,activeBar.round).start?soloMap63(activeBar.chart,i-1):null); }
-}if(typeof showLesson132==='function')showLesson132(ch);updateVoicing(ch);paintKeys();showDetected(lastInput,ch)}
+function showChord(){showSignature105();let ch=grid[activeIndex];if(!ch)return;const guide=guideNow157();if(guide)ch=guide.ch;$('currentChord').textContent=ch.name;$('currentDegree').textContent=romanDegree(ch,tonic);$('currentDegree').setAttribute('aria-label','Degré '+romanDegree(ch,tonic));showNext63();showMode66();
+ if(guide&&!study157){
+  const legend=$('hints').checked?'En vert, la gamme en cours. En doré, la note d’appui.':'';
+  if($('hint').textContent!==legend)$('hint').textContent=legend;
+  if($('rhythmHint').textContent)$('rhythmHint').textContent='';
+ }else if(study157){
+  $('hint').textContent='Notes de '+guide.ch.name+' · '+guide.tones.map(guide.label).join(' · ');
+  drawGuide157(study157.chart,activeIndex,0);
+ }else{
+  $('hint').textContent=$('hints').checked?'Notes clés : '+ch.req.map(n=>fr[n]).join(' · ')+(ch.min>ch.req.length?' + une note de l’accord':''):'Indices masqués';
+  $('rhythmHint').textContent=$('mode').value==='silent'?'Prends le temps de placer tes doigts.':guidePulse61(activeBar?.chart||{t:activeTune,style:$('style').value,bpm:+$('bpm').value}).title;
+  if(typeof showLesson132==='function')showLesson132(ch);
+ }
+ updateVoicing(ch);paintKeys();showDetected(lastInput,ch)}
 function showDetected(notes,ch){
  const e=$('detected'),sc=guideNow157(),label=n=>sc?sc.label(pc(n)):fr[pc(n)];
  const pcs=[...new Set(notes.map(pc))].sort((a,b)=>a-b);e.replaceChildren();
@@ -2571,7 +2580,8 @@ function coach16Local(rows){let all=[],solo=[],comp=[],attacks=[],voicings=[],ta
 function coach16Finalize(bar){if($('input').value!=='midi')return;let ch=bar.chart.g[bar.idx],harm=actualChord(bar.chart,bar.idx);if(!ch||!harm)return;let scale=chordScale(harm).map(x=>pc(x+harm.root)),notes=(bar.coach16Notes||[]).map(({_t,...n})=>n),q=qualities[ch.q],guide=q.g.map(x=>pc(x+ch.root));coach16.rows.push({morceau:bar.chart.t?.title||'Grille',chorus:bar.round,mesure:ch.measure,part:ch.part||0,beats:bar.beats,bpm:bar.chart.bpm||+$('bpm').value,style:bar.chart.style,phase:phaseKind(bar.round,bar.chart),accord:harm.name,accordExercice:ch.name,guide,tones:qualities[harm.q].n.map(x=>pc(x+harm.root)),scale,notes});coach16.beats+=bar.beats;coach16.measures=Math.floor(coach16.beats/4);$('coach16Count').textContent=coach16.measures+' / 16 mesures';if(coach16.beats>=64){let rows=coach16.rows;coach16.rows=[];coach16.beats=0;coach16.measures=0;coach16.block++;coach16Analyze(rows,coach16);}}
 function coach16HistoryUI(){let el=$('coach16History');if(!el)return;let recent=coachHistory.slice(-12),sessions=new Set(coachHistory.map(x=>x.session)).size;el.textContent=coachHistory.length?coachHistory.length+' blocs mémorisés · '+sessions+' séance(s) · 80 blocs maximum.':'Aucun bilan enregistré.';let list=$('coach16Recent');list.replaceChildren();for(let x of recent.reverse()){let p=document.createElement('p');p.className='small';let m=x.metrics;p.textContent=new Date(x.at).toLocaleDateString('fr-FR')+' · '+x.style+' · '+x.bpm+' BPM · '+(m.rhythm==null?'rythme non évalué':m.rhythm+' % près subdivision')+' · '+(x.focus||'');list.append(p);}}
 function coach16Analyze(rows,state){let {metrics:m,advice,focus}=coach16Local(rows);let style=rows[0].style,bpm=rows[0].bpm,phases=[...new Set(rows.map(r=>r.phase))].sort().join(','),trend='';
- $('coach16Advice').textContent=advice+trend;$('coach16Metrics').textContent=[m.notes+' notes',m.attacks+' attaques',m.timed>=8?m.rhythm+' % près subdivision':null,m.guideN>=8?m.guide+' % notes repères':null,m.targetN>=5?m.target+' % cibles temps forts':null,m.soloDensity!=null?m.soloDensity+' attaques/temps solo':null].filter(Boolean).join(' · ');
+ if(isMySolo())afterSolo158=advice+trend;else $('coach16Advice').textContent=advice+trend;
+ $('coach16Metrics').textContent=[m.notes+' notes',m.attacks+' attaques',m.timed>=8?m.rhythm+' % près subdivision':null,m.guideN>=8?m.guide+' % notes repères':null,m.targetN>=5?m.target+' % cibles temps forts':null,m.soloDensity!=null?m.soloDensity+' attaques/temps solo':null].filter(Boolean).join(' · ');
  $('coach16Count').textContent='Bilan '+state.block+' · 0 / 16 mesures suivantes';if(m.notes){coachHistory.push({at:Date.now(),session:state.session,style,bpm,phases,focus,metrics:m,advice});coachHistory=coachHistory.slice(-80);try{localStorage.setItem(coachHistoryKey,JSON.stringify(coachHistory));}catch{$('coach16Metrics').textContent+=' · historique non sauvegardé (stockage indisponible)';}}coach16HistoryUI();}
 async function coach16Export(){let prompt='Analyse cet historique de blocs MIDI de Jazz Companion. Compare des tempos, styles et phases similaires; distingue indicateurs et jugement musical, propose trois exercices personnalisés. Ne déduis pas le doigté ou la qualité du son. Données locales :\n'+JSON.stringify(coachHistory);try{await navigator.clipboard.writeText(prompt);$('coach16History').textContent='Historique copié : colle-le dans ChatGPT.';}catch{let t=document.createElement('textarea');t.value=prompt;$('coach16History').after(t);t.select();}}
 function beginJazzReport(){coach16Reset();jazzHeld.clear();jazzReport={source:$('input').value,style:$('style').value,bpm:+$('bpm').value,level:+$('level').value,start:performance.now(),notes:[],truncated:false};jazzReportUI();}
@@ -3278,8 +3288,8 @@ function refreshGuide(status){if(status)sampleStatus=status;if(!$('guideStyle'))
  $('tempoChoiceLabel').textContent=label;$('tempoPurpose70').textContent=running?'Tempo du morceau':'Choix des morceaux';
  slider.setAttribute('aria-label',running?'Tempo du morceau':'Filtrer par BPM');slider.setAttribute('aria-valuetext',label);
  $('tempoAny89').hidden=running;$('tempoAny89').setAttribute('aria-pressed',String(preferredTempo===null));
- $('guideNear58').textContent=preferredTempo===null?'Voir le répertoire':'Voir les morceaux proches';}refreshTempo58();document.querySelectorAll('.tempo-presets button').forEach(b=>b.classList.toggle('active',+b.dataset.bpm===preferredTempo));}$('guideInstrument').textContent=silent?'Sans accompagnement':running&&activeBar&&!activeBar.count?(voiceLabels[phaseVoice(activeBar)]||phaseVoice(activeBar))+' · contrebasse · batterie · chorus '+activeBar.round+'/'+phaseTotal(activeBar.chart):voiceLabels[guided?guideVoice(sty,guideStep):$('soloVoice').value]+' · contrebasse · batterie';$('guideAdvice').textContent=silent?'Joue la suite à ton rythme. Garde les notes communes et déplace le moins possible tes doigts. Écoute le retour à l’accord de tonique.':coachingCopy61(running&&activeBar?activeBar.chart:{t:activeTune,style:sty,bpm:+$('bpm').value},l);$('guideLevel').textContent='Niveau '+l+' / 10 · '+levels[l-1][0];$('guideLevelInfo').textContent=levels[l-1][1];$('guideLevelPick').value=l;$('guideAuto').checked=$('adaptive').checked;$('guideProgress').style.width=(saved.unlocked*10)+'%';$('guideScore').textContent=(guideLastScore!==null?'Dernière grille : '+guideLastScore+' % · ':'')+saved.streak+'/3 réussites à 90 %';$('guideAudio').textContent=silent?'':sampleStatus;$('guidePlay').setAttribute('aria-pressed',String(!silent));$('guideSilent').setAttribute('aria-pressed',String(silent));$('guideVol').value=$('master').value;const nextButton=$('newGrid');nextButton.innerHTML=silent?'Accord suivant <kbd>↵</kbd>':'Morceau suivant <kbd>↵</kbd>';nextButton.title=silent?'Passer à l’accord suivant (Entrée)':'Passer au morceau suivant (Entrée)';if(!running){livePianoCue61(null);phaseDisplay();}}
-function setupGuided(){let shell=document.querySelector('.settings-shell'),parent=document.createElement('aside');parent.className='guided-shell';shell.before(parent);parent.append(shell);let card=document.createElement('section');card.className='panel guide-card';card.innerHTML=`<div class="eyebrow">TON PARCOURS ALÉATOIRE</div><div class="guide-mode"><button id="guidePlay" aria-pressed="true">Jouer avec le groupe</button><button id="guideSilent" aria-pressed="false">Accords seuls</button></div><label class="jc156-pick">Difficulté des tonalités<select id="guideKey156" aria-describedby="guideKeyHint156"></select></label><p class="small" id="guideKeyHint156"></p><div class="tempo-picker"><div class="range-row"><strong id="tempoPurpose70">Choix des morceaux</strong><b id="tempoChoiceLabel">Tous les tempos</b></div><input id="tempoChoice" type="range" min="39" max="200" step="1" value="39" aria-label="Filtrer par BPM" aria-valuetext="Tous les tempos" aria-describedby="guideTempoNotice58"><div class="tempo-presets"><button id="tempoAny89" type="button" aria-pressed="true">Tous les tempos</button><button data-bpm="50">50</button><button data-bpm="60">60</button><button data-bpm="70">70</button><button data-bpm="90">90</button><button data-bpm="120">120</button><button data-bpm="150">150</button></div><p id="guideTempoNotice58" class="small" style="margin:5px 0">Sans filtre, les morceaux sont tirés au hasard. Si tu choisis un BPM, le tirage privilégie les morceaux proches. Chacun démarre à son propre tempo ; le modifier pendant la lecture coupe le chant.</p><button id="guideNear58" type="button" class="small">Voir les morceaux proches</button><span id="tempoLive58" class="small" role="status"></span></div><div class="guide-meta"><h2 id="guideStyle">Swing</h2><span class="pill" id="guideTempo">80 BPM</span></div><p id="guidePiece"></p><label class="field music-control">Durée<select id="guideSongForm"><option value="full">Complet · avec ton solo</option><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><p class="small" id="songDuration" aria-live="polite"></p><p class="guide-instrument" id="guideInstrument"></p><p class="guide-sub" id="themeSource"></p><div class="eyebrow" style="margin-top:8px">CONSEIL PIANO</div><p class="guide-tip" id="guideAdvice"></p><p class="guide-tip" id="coachAdvice" style="color:var(--ink)">Le bilan MIDI s’affiche à la fin du morceau.</p><div class="eyebrow" style="margin-top:8px">PROGRESSION</div><p id="guideLevel" style="color:var(--accent);font-weight:bold"></p><label class="field">Difficulté des accords<select id="guideLevelPick"></select></label><label class="check"><input id="guideAuto" type="checkbox" checked> Progression automatique des accords</label><p id="guideLevelInfo" style="display:block"></p><div class="guide-meter"><div id="guideProgress"></div></div><p id="guideScore" class="guide-sub"></p><label class="range-row">Volume du groupe<input id="guideVol" type="range" min="0" max="100" value="100" style="max-width:48%"></label><label class="check"><input id="guidePiano" type="checkbox"> Piano accompagnateur</label><label class="range-row">Volume piano<input id="guidePianoVol" type="range" min="0" max="100" value="35" style="max-width:48%"></label><section style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><strong>Coach jazz · toutes les 16 mesures</strong><p id="coach16Count" class="small" role="status">0 / 16 mesures</p><p id="coach16Advice" class="guide-tip" style="white-space:pre-wrap" aria-live="polite">Joue avec ton clavier MIDI pour recevoir un conseil.</p><p id="coach16Metrics" class="small"></p><p class="small">Coach local gratuit · aucune transmission de notes. Les indicateurs ne sont pas des notes artistiques.</p><details><summary>Mon historique et mes progrès</summary><p id="coach16History" class="small"></p><div id="coach16Recent"></div><div class="row"><button id="coach16Export" type="button">Copier l’historique pour ChatGPT</button><button id="coach16Clear" type="button">Effacer l’historique</button></div></details></section><details style="margin-top:8px"><summary>Coach ChatGPT · bilan MIDI</summary><p class="small">Les notes de ta séance restent dans ce navigateur. Copie le bilan puis colle-le dans ChatGPT pour obtenir des conseils personnalisés.</p><div class="row"><button id="jazzReportCopy" type="button" disabled>Copier le bilan</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ouvrir ChatGPT</a></div><p class="small" id="jazzReportStatus" role="status">Connecte ton clavier MIDI et joue.</p></details><p class="guide-sub" id="guideAudio"></p><p class="guide-sub" style="font-size:9px"><a style="color:inherit" href="credits-sons.txt" target="_blank" rel="noopener">Crédits banques acoustiques</a> · <a style="color:inherit" href="https://abcnotation.com/" target="_blank" rel="noopener">Mélodies traditionnelles</a> · <a style="color:inherit" href="https://freedjazz.org/" target="_blank" rel="noopener">Standards anciens : Freed Jazz</a></p><p class="guide-sub">Entrée ↵ : passer à la grille suivante. Les accords progressent après trois grilles à 90 %. La difficulté des tonalités reste celle que tu as choisie. Tu peux désactiver la progression ou revenir à un niveau précédent.</p>`;parent.prepend(card);attachKey156('guideKey156');for(let i=1;i<=10;i++)$('guideLevelPick').add(new Option(i+' · '+levels[i-1][0],i));$('guideLevelPick').onchange=()=>{if(running)return;let n=+$('guideLevelPick').value;$('level').value=n;saved.unlocked=n;saved.streak=0;store();chooseGrid();progress();};try{$('adaptive').checked=localStorage.getItem('jazzcompanion-auto-level')!=='0';}catch{}$('guideAuto').checked=$('adaptive').checked;function saveAutoLevel(){try{localStorage.setItem('jazzcompanion-auto-level',$('adaptive').checked?'1':'0')}catch{}}$('guideAuto').onchange=()=>{$('adaptive').checked=$('guideAuto').checked;saveAutoLevel();};$('adaptive').onchange=()=>{$('guideAuto').checked=$('adaptive').checked;saveAutoLevel();};let bottom=document.createElement('div');bottom.className='guide-bottom';bottom.innerHTML='<span class="small">Jazz Companion v157.1</span><button id="guideAdvanced">Réglages avancés</button>';parent.append(bottom);$('guideAdvanced').onclick=()=>{let open=parent.classList.toggle('advanced');$('guideAdvanced').textContent=open?'Retour au parcours':'Réglages avancés';if(!open){if(!running){guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=$('mode').value==='silent'?'silent':'time';$('mode').dispatchEvent(new Event('change'));}refreshGuide();}else if(!running)guided=false;};function mode(m){if(running)stop();guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=m;$('mode').dispatchEvent(new Event('change'));refreshGuide();} $('guidePlay').onclick=()=>mode('time');$('guideSilent').onclick=()=>mode('silent');$('guideSongForm').value=$('chorusCount').value=trioForm;$('guideSongForm').onchange=e=>setSongForm(e.target.value);$('chorusCount').onchange=e=>setSongForm(e.target.value);function setTempo(n,draw=false){
+ $('guideNear58').textContent=preferredTempo===null?'Voir le répertoire':'Voir les morceaux proches';}refreshTempo58();document.querySelectorAll('.tempo-presets button').forEach(b=>b.classList.toggle('active',+b.dataset.bpm===preferredTempo));}$('guideInstrument').textContent=silent?'Sans accompagnement':running&&activeBar&&!activeBar.count?(voiceLabels[phaseVoice(activeBar)]||phaseVoice(activeBar))+' · contrebasse · batterie · chorus '+activeBar.round+'/'+phaseTotal(activeBar.chart):voiceLabels[guided?guideVoice(sty,guideStep):$('soloVoice').value]+' · contrebasse · batterie';$('guideAdvice').textContent=isMySolo()&&sessionSummary158?sessionSummary158.summary.tip:silent?'Joue la suite à ton rythme. Garde les notes communes et déplace le moins possible tes doigts. Écoute le retour à l’accord de tonique.':coachingCopy61(running&&activeBar?activeBar.chart:{t:activeTune,style:sty,bpm:+$('bpm').value},l);$('guideLevel').textContent='Niveau '+l+' / 10 · '+levels[l-1][0];$('guideLevelInfo').textContent=levels[l-1][1];$('guideLevelPick').value=l;$('guideAuto').checked=$('adaptive').checked;$('guideProgress').style.width=(saved.unlocked*10)+'%';$('guideScore').textContent=(guideLastScore!==null?'Dernière grille : '+guideLastScore+' % · ':'')+saved.streak+'/3 réussites à 90 %';$('guideAudio').textContent=silent?'':sampleStatus;$('guidePlay').setAttribute('aria-pressed',String(!silent));$('guideSilent').setAttribute('aria-pressed',String(silent));$('guideVol').value=$('master').value;const nextButton=$('newGrid');nextButton.innerHTML=silent?'Accord suivant <kbd>↵</kbd>':'Morceau suivant <kbd>↵</kbd>';nextButton.title=silent?'Passer à l’accord suivant (Entrée)':'Passer au morceau suivant (Entrée)';if(!running){livePianoCue61(null);phaseDisplay();}}
+function setupGuided(){let shell=document.querySelector('.settings-shell'),parent=document.createElement('aside');parent.className='guided-shell';shell.before(parent);parent.append(shell);let card=document.createElement('section');card.className='panel guide-card';card.innerHTML=`<div class="eyebrow">TON PARCOURS ALÉATOIRE</div><div class="guide-mode"><button id="guidePlay" aria-pressed="true">Jouer avec le groupe</button><button id="guideSilent" aria-pressed="false">Accords seuls</button></div><label class="jc156-pick">Difficulté des tonalités<select id="guideKey156" aria-describedby="guideKeyHint156"></select></label><p class="small" id="guideKeyHint156"></p><div class="tempo-picker"><div class="range-row"><strong id="tempoPurpose70">Choix des morceaux</strong><b id="tempoChoiceLabel">Tous les tempos</b></div><input id="tempoChoice" type="range" min="39" max="200" step="1" value="39" aria-label="Filtrer par BPM" aria-valuetext="Tous les tempos" aria-describedby="guideTempoNotice58"><div class="tempo-presets"><button id="tempoAny89" type="button" aria-pressed="true">Tous les tempos</button><button data-bpm="50">50</button><button data-bpm="60">60</button><button data-bpm="70">70</button><button data-bpm="90">90</button><button data-bpm="120">120</button><button data-bpm="150">150</button></div><p id="guideTempoNotice58" class="small" style="margin:5px 0">Sans filtre, les morceaux sont tirés au hasard. Si tu choisis un BPM, le tirage privilégie les morceaux proches. Chacun démarre à son propre tempo ; le modifier pendant la lecture coupe le chant.</p><button id="guideNear58" type="button" class="small">Voir les morceaux proches</button><span id="tempoLive58" class="small" role="status"></span></div><div class="guide-meta"><h2 id="guideStyle">Swing</h2><span class="pill" id="guideTempo">80 BPM</span></div><p id="guidePiece"></p><label class="field music-control">Durée<select id="guideSongForm"><option value="full">Complet · avec ton solo</option><option value="short">Courte · thème, deux solos courts, reprise</option><option value="jam">Longue · 2 thèmes, 2–3 solos, 2 reprises</option><option value="mySolo">Avec mon solo · thème, groupe, à toi, reprise</option><option value="head">Thème seul · une fois</option></select></label><p class="small" id="songDuration" aria-live="polite"></p><p class="guide-instrument" id="guideInstrument"></p><p class="guide-sub" id="themeSource"></p><div class="eyebrow" style="margin-top:8px">CONSEIL PIANO</div><p class="guide-tip" id="guideAdvice"></p><p class="guide-tip" id="coachAdvice" style="color:var(--ink)">Le bilan MIDI s’affiche à la fin du morceau.</p><div class="eyebrow" style="margin-top:8px">PROGRESSION</div><p id="guideLevel" style="color:var(--accent);font-weight:bold"></p><label class="field">Difficulté des accords<select id="guideLevelPick"></select></label><label class="check"><input id="guideAuto" type="checkbox" checked> Progression automatique des accords</label><p id="guideLevelInfo" style="display:block"></p><div class="guide-meter"><div id="guideProgress"></div></div><p id="guideScore" class="guide-sub"></p><label class="range-row">Volume du groupe<input id="guideVol" type="range" min="0" max="100" value="100" style="max-width:48%"></label><label class="check"><input id="guidePiano" type="checkbox"> Piano accompagnateur</label><label class="range-row">Volume piano<input id="guidePianoVol" type="range" min="0" max="100" value="35" style="max-width:48%"></label><section style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px"><strong>Coach jazz · toutes les 16 mesures</strong><p id="coach16Count" class="small" role="status">0 / 16 mesures</p><p id="coach16Advice" class="guide-tip" style="white-space:pre-wrap" aria-live="polite">Joue avec ton clavier MIDI pour recevoir un conseil.</p><p id="coach16Metrics" class="small"></p><p class="small">Coach local gratuit · aucune transmission de notes. Les indicateurs ne sont pas des notes artistiques.</p><details><summary>Mon historique et mes progrès</summary><p id="coach16History" class="small"></p><div id="coach16Recent"></div><div class="row"><button id="coach16Export" type="button">Copier l’historique pour ChatGPT</button><button id="coach16Clear" type="button">Effacer l’historique</button></div></details></section><details style="margin-top:8px"><summary>Coach ChatGPT · bilan MIDI</summary><p class="small">Les notes de ta séance restent dans ce navigateur. Copie le bilan puis colle-le dans ChatGPT pour obtenir des conseils personnalisés.</p><div class="row"><button id="jazzReportCopy" type="button" disabled>Copier le bilan</button><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">Ouvrir ChatGPT</a></div><p class="small" id="jazzReportStatus" role="status">Connecte ton clavier MIDI et joue.</p></details><p class="guide-sub" id="guideAudio"></p><p class="guide-sub" style="font-size:9px"><a style="color:inherit" href="credits-sons.txt" target="_blank" rel="noopener">Crédits banques acoustiques</a> · <a style="color:inherit" href="https://abcnotation.com/" target="_blank" rel="noopener">Mélodies traditionnelles</a> · <a style="color:inherit" href="https://freedjazz.org/" target="_blank" rel="noopener">Standards anciens : Freed Jazz</a></p><p class="guide-sub">Entrée ↵ : passer à la grille suivante. Les accords progressent après trois grilles à 90 %. La difficulté des tonalités reste celle que tu as choisie. Tu peux désactiver la progression ou revenir à un niveau précédent.</p>`;parent.prepend(card);attachKey156('guideKey156');for(let i=1;i<=10;i++)$('guideLevelPick').add(new Option(i+' · '+levels[i-1][0],i));$('guideLevelPick').onchange=()=>{if(running)return;let n=+$('guideLevelPick').value;$('level').value=n;saved.unlocked=n;saved.streak=0;store();chooseGrid();progress();};try{$('adaptive').checked=localStorage.getItem('jazzcompanion-auto-level')!=='0';}catch{}$('guideAuto').checked=$('adaptive').checked;function saveAutoLevel(){try{localStorage.setItem('jazzcompanion-auto-level',$('adaptive').checked?'1':'0')}catch{}}$('guideAuto').onchange=()=>{$('adaptive').checked=$('guideAuto').checked;saveAutoLevel();};$('adaptive').onchange=()=>{$('guideAuto').checked=$('adaptive').checked;saveAutoLevel();};let bottom=document.createElement('div');bottom.className='guide-bottom';bottom.innerHTML='<span class="small">Jazz Companion v158</span><button id="guideAdvanced">Réglages avancés</button>';parent.append(bottom);$('guideAdvanced').onclick=()=>{let open=parent.classList.toggle('advanced');$('guideAdvanced').textContent=open?'Retour au parcours':'Réglages avancés';if(!open){if(!running){guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=$('mode').value==='silent'?'silent':'time';$('mode').dispatchEvent(new Event('change'));}refreshGuide();}else if(!running)guided=false;};function mode(m){if(running)stop();guided=true;$('harmony').value='level';$('repeat').value='playlist';$('mode').value=m;$('mode').dispatchEvent(new Event('change'));refreshGuide();} $('guidePlay').onclick=()=>mode('time');$('guideSilent').onclick=()=>mode('silent');$('guideSongForm').value=$('chorusCount').value=trioForm;$('guideSongForm').onchange=e=>setSongForm(e.target.value);$('chorusCount').onchange=e=>setSongForm(e.target.value);function setTempo(n,draw=false){
  if(running){liveTempo58(n);return;}
  preferredTempo=n===null||+n<40?null:clamp(+n,40,200);
  clearTimeout(window.warmTimer56);if(preferredTempo!==null)window.warmTimer56=setTimeout(()=>warm56(preferredTempo),350);
@@ -3459,6 +3469,7 @@ function refreshTrackDuration(bar){
 }
 function setSongForm(value){
  if(running||!['full','short','jam','head','mySolo'].includes(value))return;
+ endStudy157();
  trioForm=value;try{localStorage.setItem('jazzcompanion-duration-v51',value);}catch{}
  for(const id of ['guideSongForm','chorusCount','trioHeadForm'])if($(id))$(id).value=value;
  refreshTrackDuration();
@@ -3592,12 +3603,14 @@ function livePianoCue61(bar){
  const out=$('pianoRhythm61');if(!out)return;
  const chart=bar?.chart||(running?(activeBar?.chart||sessionChart):activeTune?{t:activeTune,style:$('style').value}:null);
  if($('mode').value==='silent'||!chart?.t){out.hidden=true;return;}
- const current=study157?.chart||(bar&&!bar.count&&!bar.finished&&phaseKind(bar.round,bar.chart)==='you'?bar.chart:null);
- const plan=current?guideDetail157(current,study157?activeIndex:bar.idx):pianoPlan71(chart),key=chart.t.id+'|'+plan.title+'|'+plan.tip;
+ const live=summaryForBar158(bar);
+ const overview=live?.summary||study157?.summary;
+ const plan=overview?{title:overview.heading,tip:study157?overview.tip+' '+overview.detail:overview.detail}:pianoPlan71(chart);
+ const key=chart.t.id+'|'+plan.title+'|'+plan.tip;
  out.hidden=false;
  if(out.dataset.plan71===key)return;
  out.dataset.plan71=key;
- const title=document.createElement('strong');title.textContent=current?plan.title:'Piano · '+plan.title;
+ const title=document.createElement('strong');title.textContent=overview?(study157?plan.title:'Repères du solo'):'Piano · '+plan.title;
  out.replaceChildren(title,document.createElement('br'),document.createTextNode(plan.tip));
 }
 
@@ -3827,6 +3840,89 @@ function pianoCompBar(ch,bar,gate){
  }
 }
 function soloComp(ch,bar,gate){let tones=qualities[ch.q].n.map(pc),rel=[...new Set(qualities[ch.q].g.map(pc))].filter(n=>n!==0);if(rel.length<2)rel=tones.filter(n=>n!==0).slice(0,2);let notes=rel.slice(0,3).map(n=>nearestPitch(pc(ch.root+n),55,48,62));let d=bar.d,style=bar.chart.style,attacks=bar.end127?[0]:style==='swing'&&bar.beats===4?[0,2+upbeat61('swing',bar.chart.bpm)]:style==='bossa'&&bar.beats===4?[0,1.5]:[0];for(let b of (bar.busy93?attacks.slice(0,1):attacks))for(let [j,n] of notes.entries())leadTone(n,bar.start+b*d+j*.004,Math.min((style==='ballad'?1.5:.6)*d,(bar.beats-b)*d),.105,gate,'guitar');}
+// The text describes a complete solo. Chord-by-chord advice belongs to manual practice.
+const summaries158=new WeakMap();
+let displayedSummary158=null,sessionSummary158=null,afterSolo158=null;
+function leaveSummary158(){
+ displayedSummary158=null;sessionSummary158=null;
+ if(afterSolo158!==null){$('coach16Advice').textContent=afterSolo158;afterSolo158=null}
+}
+function soloSummary158(chart,span){
+ const {start,end}=span,g=chart.g;
+ let summaries=summaries158.get(g);
+ if(!summaries){summaries=new Map();summaries158.set(g,summaries)}
+ const id=[chart.k,chart.style,start,end].join('/');
+ if(summaries.has(id))return summaries.get(id);
+ // Count beats, so two chords in one measure never count twice as much as a held chord.
+ const parts=[],weights=new Map();
+ let total=0;
+ for(let i=start;i<end;i++){
+  const sc=soloMap63(chart,i),code=sc.scale.pcs.reduce((mask,p)=>mask|(1<<p),0);
+  const beats=g[i].beats||4;
+  const group=weights.get(code)||{scale:sc.scale,code,beats:0};
+  weights.set(code,group);group.beats+=beats;total+=beats;
+  parts.push({sc,group,measure:g[i].measure});
+ }
+ const first=parts[0],last=parts.at(-1),count=last.measure-first.measure+1;
+ const top=[...weights.values()].sort((a,b)=>b.beats-a.beats)[0];
+ const base=top.beats>=total*.6?top:first.group,scale=base.scale;
+ const label=weights.size===1?'Gamme':top.beats>=total*.6?'Repère principal':'Gamme de départ';
+ const entry=first.sc.label(first.sc.aim);
+ const finish=last.sc.label(last.sc.tones.includes(chart.k)?chart.k:last.sc.aim);
+ const gesture=chart.style==='ballad'?'Tiens tes notes et laisse des silences.':chart.style==='bossa'?'Reprends le même rythme en croches égales.':'Répète un motif de deux ou trois notes.';
+ const tip=count===1?'Pars de '+entry+' et laisse sonner.':'Pars de '+entry+'. '+gesture+' Termine sur '+finish+'.';
+ const outside=parts.filter(p=>p.group!==base);
+ let detail='Les mêmes notes conviennent à tous les accords de ce solo.';
+ if(outside.length){
+  const a=outside[0],b=outside.at(-1);
+  const during=parts.slice(parts.indexOf(a),parts.indexOf(b)+1);
+  const whole=parts.every(p=>p.measure<a.measure||p.measure>b.measure||p.group===a.group);
+  const oneChange=weights.size===2&&during.length===outside.length&&whole;
+  const other=a.group.scale;
+  const add=other.labels.filter((_,i)=>!scale.pcs.includes(other.pcs[i]));
+  const omit=scale.labels.filter((_,i)=>!other.pcs.includes(scale.pcs[i]));
+  if(oneChange){
+   const when=a.measure===b.measure?'Mesure '+a.measure:'Mesures '+a.measure+' à '+b.measure;
+   const move=add.length===1&&omit.length===1?'remplace '+omit[0]+' par '+add[0]:'passe en '+other.name;
+   detail=when+', '+move+'.'+(b.measure<last.measure?' Puis reviens en '+scale.name+'.':'');
+   if(a.measure===first.measure)detail='Commence en '+other.name+' puis passe en '+scale.name+' à la mesure '+(b.measure+1)+'.';
+  }else if(weights.size===2&&add.length===1&&omit.length===1&&outside.every(p=>p.sc.ch.name===a.sc.ch.name)&&parts.every(p=>p.sc.ch.name!==a.sc.ch.name||p.group===a.group)){
+   detail='Sur '+a.sc.ch.name+', remplace '+omit[0]+' par '+add[0]+'.';
+  }else{
+   detail='La gamme change au fil des accords. Le clavier indique les notes de chaque passage.';
+  }
+ }
+ const summary={title:label+' · '+scale.name,notes:scale.labels,heading:'Ton solo · '+count+(count===1?' mesure':' mesures'),tip,detail};
+ summaries.set(id,summary);
+ return summary;
+}
+function drawSummary158(summary){
+ const el=$('soloCue');
+ if(displayedSummary158===summary&&!el.hidden)return;
+ displayedSummary158=summary;el.hidden=false;el.dataset.kind='you';
+ $('soloCueTitle').textContent=summary.title;
+ $('soloCueScale').replaceChildren(...summary.notes.map(name=>{
+  const note=document.createElement('span');note.textContent=name;return note;
+ }));
+ const heading=document.createElement('strong');heading.textContent=summary.heading;
+ $('soloCueAdvice').replaceChildren(heading,document.createTextNode(summary.tip));
+}
+function summaryForBar158(bar){
+ if(!bar||bar.count||bar.finished||bar.intro60)return null;
+ const c=bar.chart,round=bar.round,plan=trioPlan(c);
+ const playing=phaseKind(round,c)==='you';
+ if(!playing&&plan[round]?.kind!=='you')return null;
+ if(!playing&&rehearsalRange63(c))return null;
+ const slot=playing?round:round+1;
+ const remaining=playing?0:c.g[phaseSpan(c,round).end-1].measure-c.g[bar.idx].measure+1;
+ // A live tempo adjustment replaces the chart, but keeps this performance's grid.
+ if(sessionSummary158?.grid!==c.g||sessionSummary158.slot!==slot){
+  if(!playing&&remaining>4)return null;
+  sessionSummary158={grid:c.g,slot,summary:soloSummary158(c,phaseSpan(c,slot))};
+ }
+ return {summary:sessionSummary158.summary,playing,remaining};
+}
+
 let study157=null;
 function guideNow157(){
  if(study157)return soloMap63(study157.chart,activeIndex);
@@ -3841,16 +3937,8 @@ function movingTip157(sc,previous){
  if(added.length&&added.length<=2)return 'Nouvelles notes · '+added.map(sc.label).join(' et ')+'.';
  return 'Changement de gamme · vise '+sc.label(sc.aim)+'.';
 }
-function soloTip157(chart,i,sc,live){
+function soloTip157(chart,i,sc){
  const bar=chart.g[i], note=sc.label(sc.aim), root=sc.label(sc.ch.root);
- const rows=live&&$('input').value==='midi'?soloCoach.rows.slice(-4):[];
- const played=rows.flatMap(r=>r.notes);
- if(rows.length>=2){
-  if(!played.length)return 'Joue seulement '+note+' au changement d’accord.';
-  if(played.length>rows.reduce((n,r)=>n+r.beats,0)*2)return 'Laisse un temps de silence après '+note+'.';
-  if(played.length>=4&&played.filter(n=>!n.inside).length>played.length/2)return 'Reviens aux notes de la gamme et termine sur '+note+'.';
-  if(played.length>=4&&!played.some(n=>n.tone))return 'Pose '+note+' sur le temps fort pour faire entendre l’accord.';
- }
  if(bar.beats<=2)return 'Une seule note suffit. Tiens '+note+' sur les deux temps.';
  if(chart.style==='ballad')return bar.measure%2?'Tiens '+note+' deux temps, puis laisse deux temps de silence.':'Pars de '+root+' et rejoins '+note+' en douceur.';
  if(chart.style==='bossa')return bar.measure%2?'Joue '+note+' sur le « et » de 2. Garde des croches égales.':'Répète '+note+' deux fois, puis laisse un temps de silence.';
@@ -3860,7 +3948,8 @@ function soloTip157(chart,i,sc,live){
   'Répète '+note+' sur le « et » de 2, puis marque une pause.',
   'Termine ta phrase sur '+note+' et laisse le dernier temps libre.'][(bar.measure-1)%4];
 }
-function drawGuide157(chart,i,begin,preview=false){
+function drawGuide157(chart,i,begin){
+ displayedSummary158=null;
  const sc=soloMap63(chart,i),prev=i>begin?soloMap63(chart,i-1):null;
  const el=$('soloCue');el.hidden=false;el.dataset.kind='you';
  document.querySelector('.hero').classList.add('solo-active');
@@ -3873,14 +3962,13 @@ function drawGuide157(chart,i,begin,preview=false){
  }));
  const heading=document.createElement('strong');
  heading.textContent='Sur '+sc.ch.name+' · vise '+sc.label(sc.aim);
- $('soloCueAdvice').replaceChildren(heading,document.createTextNode(soloTip157(chart,i,sc,!preview)));
+ $('soloCueAdvice').replaceChildren(heading,document.createTextNode(soloTip157(chart,i,sc)));
  $('rhythmHint').textContent=movingTip157(sc,prev);
 }
-function guideDetail157(chart,i){
- const sc=soloMap63(chart,i);
- const mode=sc.same&&sc.scale.name!==sc.recommended.name?' · '+sc.recommended.name:'';
- const extra=sc.modal?' La sixte du mode est '+sc.scale.labels[5]+'.':chart.style==='bossa'?' Laisse la basse marquer les temps 1 et 3.':chart.style==='ballad'?' Laisse sonner les fins de phrase.':' Écoute la cymbale pour placer tes contretemps.';
- return {title:'Improvisation'+mode,tip:($('hints').checked?'En vert, la gamme. En doré, la note à viser. ':'')+'Joue une note à la fois.'+extra};
+function studySummary158(chart){
+ const planned=trioPlan(chart).find(entry=>entry.kind==='you');
+ const span=planned?spanForEntry(chart,planned):{start:0,end:chart.g.length};
+ return soloSummary158(chart,span);
 }
 function endStudy157(redraw=true){
  if(!study157)return;
@@ -3890,7 +3978,7 @@ function endStudy157(redraw=true){
  $('study157').textContent='Préparer mon solo';
  $('studyNav157').hidden=true;
  $('barLabel').textContent='Prêt à jouer';
- $('soloCue').hidden=true;cueSignature='';
+ $('soloCue').hidden=true;cueSignature=null;
  document.querySelector('.hero').classList.remove('solo-active');
  if(redraw){renderGrid();showChord();livePianoCue61(null)}
 }
@@ -3906,7 +3994,8 @@ function initStudy157(){
  $('study157').onclick=()=>{
   if(study157){endStudy157();return}
   if(running||starting||connecting||calibrating||introActive84||!activeTune||!grid.length)return;
-  study157={chart:{t:activeTune,k:tonic,g:grid,l:level,style:$('style').value},start:activeIndex,message:$('feedback').textContent};
+  const chart={t:activeTune,k:tonic,g:grid,l:level,style:$('style').value,bpm:+$('bpm').value};
+  study157={chart,summary:studySummary158(chart),start:activeIndex,message:$('feedback').textContent};
   $('feedback').textContent='Parcours les accords avec les flèches au-dessus du clavier.';
   $('study157').setAttribute('aria-pressed','true');$('study157').textContent='Retour aux accords';
   $('studyNav157').hidden=false;studyStep157(0);
@@ -3915,32 +4004,43 @@ function initStudy157(){
  $('studyNext157').onclick=()=>studyStep157(1);
 }
 
-let soloCoach={notes:0,inside:0,targets:0,rows:[],last:null},cueSignature='';
-function resetSoloCoach(){soloCoach={notes:0,inside:0,targets:0,rows:[],last:null};cueSignature='';}
-function clearSoloCue(){cueSignature='';$('soloCue').hidden=true;document.querySelector('.hero').classList.remove('solo-active');phaseDisplay();paintKeys();}
+let soloCoach={notes:0,inside:0,targets:0,rows:[],last:null},cueSignature=null;
+function resetSoloCoach(){soloCoach={notes:0,inside:0,targets:0,rows:[],last:null};cueSignature=null;}
+function clearSoloCue(){leaveSummary158();cueSignature=null;$('soloCue').hidden=true;document.querySelector('.hero').classList.remove('solo-active');phaseDisplay();paintKeys();}
 function observeSoloNote(n,now){if(paused70||pauseTask70)return;let bar=bars.findLast(x=>!x.count&&!x.finished&&x.start<=now&&now<x.end);if(!bar||phaseKind(bar.round,bar.chart)!=='you')return;let sc=soloMap63(bar.chart,bar.idx),r=rhythmObservation(bar,now);(bar.soloNotes??=[]).push({n,inside:sc.recommended.pcs.includes(pc(n)),tone:sc.tones.includes(pc(n)),...r});}
 function finishSoloBar(bar){let a=bar.soloNotes||[];soloCoach.rows.push({notes:a,beats:bar.beats});if(soloCoach.rows.length>8)soloCoach.rows.shift();}
 function soloAdvice(style,l,chart={style}){let rows=soloCoach.rows,a=rows.flatMap(x=>x.notes);if(rows.length<3)return guidePulse61(chart).solo;if(!a.length)return 'Commence par une note de l’accord, puis réponds sur le temps suivant.';let beats=rows.reduce((n,x)=>n+x.beats,0);if(a.length>beats*2.5)return 'Beaucoup de notes : essaie un motif de deux temps, puis deux temps de silence.';if(a.length>=5&&a.filter(x=>x.inside).length/a.length<.5)return 'Essaie quelques notes de la gamme indiquée, puis résous tes notes de passage sur l’accord.';return guidePulse61(chart).solo;}
 function updateSoloCue(bar,now){
- if(!bar||bar.count||bar.finished||$('mode').value==='silent'){if(!$('soloCue').hidden)clearSoloCue();return;}
- let plan=trioPlan(bar.chart),entry=phaseEntry(bar.round,bar.chart),next=plan[bar.round],lastMeasure=bar.chart.g[phaseSpan(bar.chart,bar.round).end-1].measure,remaining=lastMeasure-bar.chart.g[bar.idx].measure+1;
- if(entry.kind==='you'){
-  const sig=[bar.chart.t?.id,bar.chart.k,bar.round,bar.idx,'you'].join(':');if(sig===cueSignature)return;cueSignature=sig;
-  drawGuide157(bar.chart,bar.idx,phaseSpan(bar.chart,bar.round).start);
-  if(remaining<=2&&next){
-   const label=next.kind==='return'||next.kind==='theme'?'Retour du thème':next.kind==='band'?'Solo du groupe':'Suite du solo';
-   feedback(label+' dans '+remaining+(remaining===1?' mesure.':' mesures.'));
+ if(!bar||bar.count||bar.finished||$('mode').value==='silent'){
+  if(!$('soloCue').hidden)clearSoloCue();
+  return;
+ }
+ // Only refresh phase indicators at a chord boundary. The same summary stays mounted
+ // for the lead-in and the whole solo, including during a pause or live tempo change.
+ if(cueSignature===bar)return;
+ cueSignature=bar;
+ const info=summaryForBar158(bar);
+ const hero=document.querySelector('.hero');
+ if(info){
+  drawSummary158(info.summary);
+  if(info.playing&&$('guideAdvice').textContent!==info.summary.tip)$('guideAdvice').textContent=info.summary.tip;
+  hero.classList.toggle('solo-active',info.playing);
+  if(!info.playing){
+   $('phaseLabel').dataset.phase='warning';
+   $('phaseLabel').textContent='TON SOLO DANS '+info.remaining+(info.remaining===1?' MESURE':' MESURES');
   }
   return;
  }
- let warning=remaining<=2&&!!next&&(entry.kind!==next.kind||entry.voice!==next.voice),endWarning=remaining<=2&&!next,show=warning||endWarning;
- let sig=[bar.chart.t?.id,bar.round,bar.idx,show].join(':');if(sig===cueSignature)return;cueSignature=sig;
- let el=$('soloCue');el.hidden=!show;document.querySelector('.hero').classList.remove('solo-active');if(!show)return;el.dataset.kind='warning';
- let upcoming=endWarning?($('repeat').value==='loop'?'NOUVEAU CYCLE':$('repeat').value==='once'?'FIN DU MORCEAU':'MORCEAU SUIVANT'):next.kind==='you'?'TON SOLO AU PIANO':next.kind==='band'?'SOLO · '+(voiceLabels[next.voice]||next.voice):'RETOUR DU THÈME';
+ leaveSummary158();
+ hero.classList.remove('solo-active');
+ const c=bar.chart,plan=trioPlan(c),entry=phaseEntry(bar.round,c),next=plan[bar.round];
+ const remaining=c.g[phaseSpan(c,bar.round).end-1].measure-c.g[bar.idx].measure+1;
+ const show=remaining<=2&&(!next||entry.kind!==next.kind||entry.voice!==next.voice)&&!rehearsalRange63(c)&&!bar.intro60;
+ const el=$('soloCue');el.hidden=!show;if(!show)return;el.dataset.kind='warning';
+ const upcoming=!next?($('repeat').value==='loop'?'NOUVEAU CYCLE':$('repeat').value==='once'?'FIN DU MORCEAU':'MORCEAU SUIVANT'):next.kind==='band'?'SOLO · '+(voiceLabels[next.voice]||next.voice):'RETOUR DU THÈME';
  $('soloCueTitle').textContent=upcoming+' DANS '+remaining+' MESURE'+(remaining>1?'S':'');
- const prep=next?.kind==='you'?soloMap63(bar.chart,phaseSpan(bar.chart,bar.round+1).start):null;
- $('soloCueScale').textContent=prep?'Gamme de départ · '+prep.scale.name+' · '+prep.scale.labels.join(' '):'Continue les accords affichés.';
- $('soloCueAdvice').textContent=prep?'Sur '+prep.ch.name+', commence par '+prep.label(prep.aim)+' et laisse sonner cette note.':next?.kind==='band'?'Accords courts et légers : laisse de la place au prochain soliste.':endWarning?'Prépare-toi à la prochaine grille.':'Retrouve la mélodie originale.';
+ $('soloCueScale').textContent='Continue les accords affichés.';
+ $('soloCueAdvice').textContent=next?.kind==='band'?'Accords courts et légers pour laisser de la place au prochain soliste.':!next?'Prépare-toi à la prochaine grille.':'Retrouve la mélodie originale.';
  $('phaseLabel').dataset.phase='warning';
 }
 
@@ -3982,7 +4082,7 @@ function initThemeImport(){let card=document.querySelector('.training-panel deta
 
 try{guideStep=Math.max(0,Math.floor(Number(localStorage.getItem('jazzcompanion-guide-step'))||0))}catch{}setupWorkspace();setupGuided();initStudy157();initThemeImport();initPersonalLibrary();refreshTrioSongOptions();buildPiano();$('mode').value='time';$('harmony').value='level';$('repeat').value='playlist';$('style').value='swing';chooseGrid();refreshSliders();changeInput();refreshGuide();personalReady=loadPersonalDB();
 // Pure helpers are exposed for local automated tests, not for network communication.
-window.JazzCompanionTest={keyPool156,trainingKey156,signatureFor105,rotationKey144,selectedKey144,vocalMode144,planVoice81,pick56,bankNames:()=>Object.keys(sampleBanks),parseLeadSheetXML,validatePersonalScore,importScorePack,savePersonalScores,themeEvents,phaseName,phaseKind,scaleInfo,updateSoloCue,soloAdvice,hasAuthenticTheme,rhythmObservation,rhythmAdvice,parseMelodyMidi,romanDegree,tempoPool,guidedChart,guideTip,drumBeat72,playSample,loadSamples,soloBar,scheduleBar,coach16Local,coachGroups,pianoVoicing,pianoCompBar,clubArrangement,phraseComp62,upbeat61,soloMap63,modeLine63,guessNext63,coachingCopy61,livePianoCue61,chordFor,evaluate,evaluateMic,detectSpectrum,bassMidi,levels,patterns,library,parseChart,chartGrid,chordScale,nextChart};
+window.JazzCompanionTest={soloSummary158,keyPool156,trainingKey156,signatureFor105,rotationKey144,selectedKey144,vocalMode144,planVoice81,pick56,bankNames:()=>Object.keys(sampleBanks),parseLeadSheetXML,validatePersonalScore,importScorePack,savePersonalScores,themeEvents,phaseName,phaseKind,scaleInfo,updateSoloCue,soloAdvice,hasAuthenticTheme,rhythmObservation,rhythmAdvice,parseMelodyMidi,romanDegree,tempoPool,guidedChart,guideTip,drumBeat72,playSample,loadSamples,soloBar,scheduleBar,coach16Local,coachGroups,pianoVoicing,pianoCompBar,clubArrangement,phraseComp62,upbeat61,soloMap63,modeLine63,guessNext63,coachingCopy61,livePianoCue61,chordFor,evaluate,evaluateMic,detectSpectrum,bassMidi,levels,patterns,library,parseChart,chartGrid,chordScale,nextChart};
 
 /* MP3 practice: no audio transfer. Clock is the actual media element. */
 function recordingCoachAdvice(events,role,root,windowSeconds){

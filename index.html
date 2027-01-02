@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V154 — le trio qui s'adapte à toi</title>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101b1a"><title>Jazz Companion V155 — le trio qui s'adapte à toi</title>
 <link rel="stylesheet" href="bar-v125.css">
 <style>
 .jc105-signature{display:inline-flex;align-items:center;gap:4px;padding:0 6px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#173128;flex:0 0 auto;min-width:0}
@@ -2876,24 +2876,52 @@ function windLoop143(buf){
  }
  heldWinds143.set(buf,result);return result;
 }
+// Match the recorded trumpet pitch first, then the dynamic layer. Cycle equally
+// suitable takes, especially on repeated notes, rather than replaying one attack.
+const brassTakes155=new WeakMap();
+function brassTake155(bank,n,layer){
+ const score=x=>Math.abs(x.note-n)+(x.layer===layer?0:1.55);
+ const best=Math.min(...bank.map(score)),pool=bank.filter(x=>score(x)<=best+.001);
+ let counts=brassTakes155.get(bank);if(!counts){counts=new Map();brassTakes155.set(bank,counts);}
+ const key=n+':'+layer,seq=counts.get(key)||0;counts.set(key,seq+1);
+ return pool[seq%pool.length];
+}
+// Tongue the repeated/staccato notes, soften the slurs, and bring the long
+// notes to life with a modest breath-driven swell. Times are in seconds.
+function brassArt155(duration,hold,accent,shape,linked,repeated,start,end){
+ const short=hold<.19,soft=accent<.44,held=duration>.52&&!short;
+ const attack=Math.min(duration*.28,
+   linked?.017+shape*.008:repeated?.008+shape*.006:
+   short?.008+shape*.007:start&&soft?.032+shape*.014:.015+shape*.013);
+ const release=Math.min(duration*(end?.47:short||repeated?.30:.35),
+   end?.10+shape*.055:linked?.025:short||repeated?.018:.047);
+ const initial=held?(soft?.72:.90):1;
+ const crest=held?(soft?1.07:1.03):1;
+ const swell=held?(soft?.54:.33):0;
+ const tail=end?.48+shape*.17:linked?.88:repeated?.70:.78+shape*.09;
+ const vibrato=held&&duration>.73&&!repeated&&(end||soft);
+ return {attack,release,initial,crest,swell,tail,vibrato};
+}
 function playPhrasedWind(name,bank,n,t,len,amp,gate,bus,expr={}){
  if(!bank?.length)return false;
  const color=$('soloColor').value,accent=clamp(expr.accent??.45,0,1),tenor=name==='sax';
  const layer=tenor?(accent>(color==='soft'?.79:.60)?3:2):(accent>(color==='soft'?.85:.72)?2:1);
  const matching=bank.filter(x=>x.layer===layer), pool=matching.length?matching:bank;
- const near=Math.min(...pool.map(x=>Math.abs(x.note-n)));if(near>8&&!(tenor&&n>=44&&n<46&&near<=10))return false;
+ const near=Math.min(...pool.map(x=>Math.abs(x.note-n)));
  const tied=pool.filter(x=>Math.abs(x.note-n)<=near+.01);
- const rec=tied[(expr.noteIndex??Math.floor(Math.random()*29))%tied.length];
+ const rec=tenor?tied[(expr.noteIndex??Math.floor(Math.random()*29))%tied.length]:brassTake155(bank,n,layer);
+ const distance=Math.abs(rec.note-n);
+ if(distance>8&&!(tenor&&n>=44&&n<46&&distance<=10))return false;
  const linked=!!expr.linked&&!expr.repeated, end=!!expr.phraseEnd, start=!!expr.phraseStart;
  const shape=expr.shape??Math.random(), body=Math.min(rec.buf.duration*.18,tenor?.096:.065);
- const short=len<.145, skip=linked?body*(.78+shape*.4):short?Math.min(body*.45,tenor?.052:.022):.002;
+ const short=len<.145, skip=linked?body*(.78+shape*.4):short&&tenor?Math.min(body*.45,.052):.002;
  const rate=2**((n-rec.note-(rec.tuning||0)/100)/12);
  const available=(rec.buf.duration-skip)/rate-.025;
  const separation=expr.repeated?.014:0;
  const hold=Math.max(.028,Math.min(len, (expr.nextGap??Infinity)-separation));
  const loop143=hold>available?windLoop143(rec.buf):null;
  let duration=Math.min(loop143?Infinity:available,hold+(end?.15:linked?.027:short?.017:.060));
- if(Number.isFinite(expr.nextGap)&&!end)duration=Math.min(duration,expr.nextGap+(linked?.014:.006)-separation);
+ if(Number.isFinite(expr.nextGap)&&(!end||!tenor))duration=Math.min(duration,expr.nextGap+(linked?.014:.006)-separation);
  if(duration<=.025)return false;
  const src=ctx.createBufferSource(), gain=ctx.createGain(), tone=ctx.createBiquadFilter();src.buffer=loop143?.buffer??rec.buf;src.playbackRate.value=rate;
  if(loop143){src.loopStart=loop143.start;src.loopEnd=loop143.end;src.loop=true}
@@ -2901,25 +2929,28 @@ function playPhrasedWind(name,bank,n,t,len,amp,gate,bus,expr={}){
  src.detune.setValueAtTime(bend,t);
  src.detune.linearRampToValueAtTime(shape*4-2,t+Math.min(duration*.35,linked?.042:.064));
  if(end&&duration>.36)src.detune.linearRampToValueAtTime(-4-shape*6,t+duration*.96);
- const attack=Math.min(duration*.28,linked?.022+shape*.006:short?.009+shape*.010:tenor?.031+shape*.013:.023+shape*.012);
- const release=Math.min(duration*(end?.50:.37),end?.12+shape*.06:linked?.030:short?.018:.051);
+ const brass=tenor?null:brassArt155(duration,hold,accent,shape,linked,!!expr.repeated,start,end);
+ const attack=brass?.attack??Math.min(duration*.28,linked?.022+shape*.006:short?.009+shape*.010:.031+shape*.013);
+ const release=brass?.release??Math.min(duration*(end?.50:.37),end?.12+shape*.06:linked?.030:short?.018:.051);
  const releaseAt=Math.max(t+attack+.001,t+duration-release);
  const peak=Math.max(.001,amp*(.76+accent*.38)*(linked?.92:1));
- const tail=peak*(end?.50+shape*.19:linked?.85:.73+shape*.13);
- gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(peak*(duration>.43?.84:1),t+attack);
- if(duration>.43)gain.gain.linearRampToValueAtTime(peak,t+attack+(releaseAt-t-attack)*(.37+shape*.22));
+ const tail=peak*(brass?.tail??(end?.50+shape*.19:linked?.85:.73+shape*.13));
+ gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(peak*(brass?.initial??(duration>.43?.84:1)),t+attack);
+ if(brass?.swell)gain.gain.linearRampToValueAtTime(peak*brass.crest,t+attack+(releaseAt-t-attack)*brass.swell);
+ else if(tenor&&duration>.43)gain.gain.linearRampToValueAtTime(peak,t+attack+(releaseAt-t-attack)*(.37+shape*.22));
  gain.gain.linearRampToValueAtTime(tail,releaseAt);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
  tone.type='lowpass';tone.Q.value=.15;
  const hz=(color==='soft'?.78:color==='bright'?1.26:1)*(tenor?5200:name==='muted'?5350:5750);
- if(!tenor&&end&&!linked&&!expr.repeated&&duration>.65){
-  const vib=ctx.createOscillator(),depth=ctx.createGain(),on=t+.22+shape*.05,off=t+duration-.075;
-  vib.frequency.value=4.75+shape*.63;depth.gain.setValueAtTime(0,t);
-  depth.gain.setValueAtTime(0,on);depth.gain.linearRampToValueAtTime(2.6+shape*2.7,on+.13);
+ if(brass?.vibrato){
+  const vib=ctx.createOscillator(),depth=ctx.createGain(),on=t+Math.min(duration*.48,.30+shape*.11),off=t+duration-.075;
+  vib.frequency.value=4.65+shape*.63;depth.gain.setValueAtTime(0,t);
+  depth.gain.setValueAtTime(0,on);depth.gain.linearRampToValueAtTime((end?3.2:1.8)+shape*2.5,on+.13);
   depth.gain.linearRampToValueAtTime(0,off);
   vib.connect(depth).connect(src.detune);vib.start(on);vib.stop(t+duration);
  }
  tone.frequency.setValueAtTime(hz*(.84+accent*.40)*(linked?.78:1),t);
  tone.frequency.linearRampToValueAtTime(hz*(.88+accent*.43),t+attack);
+ if(brass?.swell)tone.frequency.linearRampToValueAtTime(hz*(.91+accent*.40),t+attack+(releaseAt-t-attack)*brass.swell);
  tone.frequency.linearRampToValueAtTime(hz*(end?.60:.89),t+duration);
  src.connect(tone).connect(gain);clubMixNote(gain,bus,name,n,gate);src.start(t,skip);src.stop(t+duration+.006);
  if(tenor)wind48.tenor++;else wind48.trumpet++;if(linked)wind48.linked++;if(end)wind48.ends++;
